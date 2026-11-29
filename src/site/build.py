@@ -261,6 +261,9 @@ header.site .wrap,footer .wrap{max-width:1160px}
 .pcard:hover{border-color:var(--tc)}.pn{font-size:30px;font-weight:900;color:var(--ta);min-width:44px;text-align:center}.pm{font-size:14px;color:#4A5160}.pm b{color:var(--ink);font-size:16px}
 """
 
+from src.site.gameday import CSS as GD_CSS
+CSS += GD_CSS
+
 import hashlib
 CSS_V = hashlib.sha1(CSS.encode()).hexdigest()[:8]  # changes whenever the CSS changes, so browsers refetch it
 
@@ -803,8 +806,10 @@ def main():
     (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#00338D"/>'
                                       '<path d="M8 22h4V14H8zm6 0h4V9h-4zm6 0h4v-5h-4z" fill="#fff"/><rect x="7" y="24" width="18" height="2" fill="#C60C30"/></svg>')
     articles, texts = build_articles()
-    build_home(articles, texts)
-    build_ledger()
+    from src.site import gameday
+    m, _ = ledger_rows()
+    gameday.build_home(articles, texts, m, page, SITE)
+    gameday.build_ledger(m, page, SITE)
     build_about()
     build_cards()
     try:   # an NFL card problem must not stop the NHL cards or the stories from publishing
