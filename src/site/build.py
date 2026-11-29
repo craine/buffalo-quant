@@ -19,6 +19,9 @@ from src.ledger.ledger import GRADE_COLS, GRADE_CSV, PRED_COLS, PRED_CSV, _read
 SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
+    ("josh-allen-midseason-dip", "2026-11-29-allen-midseason.md", "2026-11-29", "Bills &middot; Josh Allen",
+     "Allen does cool off midseason, but so does almost every quarterback who starts that hot. This year's drop is bigger, and drops like it usually reverse.",
+     "allen-midseason-nov29-cooloff.png"),
     ("sabres-penguins-postgame-nov-27", "2026-11-27-sabres-pit-postgame.md", "2026-11-28", "Sabres &middot; Recap",
      "Buffalo had 62% of the chances and lost 6-3. Pittsburgh scored 5 on chances worth 1.8. Since 2023-24, a team has scored 5 or more on chances that thin only 21 times in 8,700 team-games.",
      "sabres-pit-nov27-postgame.png"),
