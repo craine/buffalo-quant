@@ -422,6 +422,9 @@ def build_notes():
     n = 0
     for f in sorted(NOTES.glob("*.md")) if NOTES.exists() else []:
         story_stem = f.stem.removesuffix("-notes")
+        if not any(Path(a[1]).stem == story_stem for a in ARTICLES):   # never publish notes for a story that isn't live
+            print(f"notes not published (story not on the site): {f.name}", file=sys.stderr)
+            continue
         if not notes_ready(f"{story_stem}.md"):
             print(f"notes not published (review not READY): {f.name}", file=sys.stderr)
             continue

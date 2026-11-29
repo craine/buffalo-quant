@@ -6,12 +6,49 @@
    "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
    "at_utc": "2026-11-29T14:06:50Z",
    "notes": "Game Notes for the Penguins preview. Three stat lines are word for word from the reviewed preview (asserted in game_notes.write); only the first letter of point 2 is capitalized. Call and record come from ledger CSVs: P0026 51%, logged 7:32 p.m. ET Nov. 27 before puck drop; 15 of 24 graded before it. New wording: the one-liner and the sourcing paragraph."
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
+   "at_utc": "2026-11-29T14:11:59Z",
+   "notes": "Numbers verified: 6 stat fragments word for word in the preview; P0026 51% logged 7:32 p.m. ET Nov 27, 27.5 min before 8 p.m. puck drop; record 15 of 24 re-derived. Share cards match hero JSON big[0]+note; dates Nov 27 (raw_nhl_games) and Thu Nov 26 (raw_schedules) right. FAIL: point 2 'They've' has no subject out of context (nearest team named is Buffalo) - add team labels outside quotes; sourcing paragraph wrongly says every number comes from play-by-play and appears in the story (record is Ledger-only). reports/notes cannot publish.",
+   "report": "2026-11-27-sabres-pit-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
+   "at_utc": "2026-11-29T14:11:59Z",
+   "notes": "Plain English, no rejected phrases, no betting language; both PNGs readable, no overlap, brand line clear. FAIL: one-liner 'haven't finished them or stopped them' - 'them' = Penguins' own chances, should be 'finished their own or stopped the other team's'; page publishes after a graded miss but says only 'Graded after, hit or miss' - add result and mark title as pregame.",
+   "report": "2026-11-27-sabres-pit-pregame-notes-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+   "at_utc": "2026-11-29T14:13:04Z",
+   "notes": "Round 2: every round-1 fix. Team labels on each stat line (quotes still word for word); sourcing paragraph split (play-by-play numbers vs Ledger call/record); one-liner 'finished their own or stopped the other team's'; title 'Pregame notes'; call line shows the graded result from grades.csv ('Result: miss (BUF 3, PIT 6)'). Also: notes publish only for stories on the site; share_card raises instead of cutting text and avoids an orphan word; docstring path fixed."
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+  "at_utc": "2026-11-29T14:13:04Z",
+  "notes": "Round 2: every round-1 fix. Team labels on each stat line (quotes still word for word); sourcing paragraph split (play-by-play numbers vs Ledger call/record); one-liner 'finished their own or stopped the other team's'; title 'Pregame notes'; call line shows the graded result from grades.csv ('Result: miss (BUF 3, PIT 6)'). Also: notes publish only for stories on the site; share_card raises instead of cutting text and avoids an orphan word; docstring path fixed."
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
-  "at_utc": "2026-11-29T14:06:50Z",
-  "notes": "Game Notes for the Penguins preview. Three stat lines are word for word from the reviewed preview (asserted in game_notes.write); only the first letter of point 2 is capitalized. Call and record come from ledger CSVs: P0026 51%, logged 7:32 p.m. ET Nov. 27 before puck drop; 15 of 24 graded before it. New wording: the one-liner and the sourcing paragraph."
+  "at_utc": "2026-11-29T14:11:59Z",
+  "notes": "Numbers verified: 6 stat fragments word for word in the preview; P0026 51% logged 7:32 p.m. ET Nov 27, 27.5 min before 8 p.m. puck drop; record 15 of 24 re-derived. Share cards match hero JSON big[0]+note; dates Nov 27 (raw_nhl_games) and Thu Nov 26 (raw_schedules) right. FAIL: point 2 'They've' has no subject out of context (nearest team named is Buffalo) - add team labels outside quotes; sourcing paragraph wrongly says every number comes from play-by-play and appears in the story (record is Ledger-only). reports/notes cannot publish.",
+  "report": "2026-11-27-sabres-pit-pregame-notes-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
+  "at_utc": "2026-11-29T14:11:59Z",
+  "notes": "Plain English, no rejected phrases, no betting language; both PNGs readable, no overlap, brand line clear. FAIL: one-liner 'haven't finished them or stopped them' - 'them' = Penguins' own chances, should be 'finished their own or stopped the other team's'; page publishes after a graded miss but says only 'Graded after, hit or miss' - add result and mark title as pregame.",
+  "report": "2026-11-27-sabres-pit-pregame-notes-editor.md"
  }
 }

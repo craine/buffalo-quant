@@ -53,8 +53,12 @@ def render(story_md, team, date_label, out=None):
     fig.text(0.947, 0.89, f"{team.upper()} · {date_label.upper()}", color=t["tag"], fontsize=14, fontweight="bold", family=fam, ha="right")
     size = 230 if len(str(big)) <= 3 else 190 if len(str(big)) <= 5 else 150 if len(str(big)) <= 8 else 110
     fig.text(0.045, 0.60, str(big), color=t["ink"], fontsize=size, fontweight="heavy", family=fam, va="center")
-    lab = _wrap(str(label), 46)[:2]
-    note = _wrap(str(hero.get("note", "")), 62)[:3]
+    lab = _wrap(str(label), 46)
+    note = _wrap(str(hero.get("note", "")), 64)
+    if len(note) > 1 and len(note[-1].split()) == 1:   # no single orphaned word on the last line
+        note = _wrap(str(hero.get("note", "")), 58)
+    if len(lab) > 2 or len(note) > 3:
+        raise ValueError(f"hero text too long for a share card ({len(lab)} label lines, {len(note)} note lines): shorten the hero")
     y = 0.36
     fig.text(0.053, y, "\n".join(lab), color=t["ink"], fontsize=26, fontweight="bold", family=fam, va="top", linespacing=1.15)
     fig.text(0.053, y - 0.075 * len(lab) - 0.015, "\n".join(note), color=t["sub"], fontsize=17, family=fam, va="top", linespacing=1.35)
