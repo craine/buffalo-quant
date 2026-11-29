@@ -1,0 +1,517 @@
+{
+ "written_utc": "2026-11-29T01:02:50Z",
+ "games": [
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Oilers",
+   "home": false,
+   "start_utc": "2026-12-02T01:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-01_BUF_at_EDM"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Flames",
+   "home": false,
+   "start_utc": "2026-12-04T01:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-03_BUF_at_CGY"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Canucks",
+   "home": false,
+   "start_utc": "2026-12-05T02:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-04_BUF_at_VAN"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Patriots",
+   "home": false,
+   "start_utc": "2026-12-06T21:25:00Z",
+   "ledger_game_id": "2026_13_BUF_NE"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Kraken",
+   "home": false,
+   "start_utc": "2026-12-07T01:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-06_BUF_at_SEA"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Oilers",
+   "home": true,
+   "start_utc": "2026-12-11T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-10_EDM_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Ducks",
+   "home": true,
+   "start_utc": "2026-12-13T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-12_ANA_at_BUF"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Packers",
+   "home": false,
+   "start_utc": "2026-12-14T01:20:00Z",
+   "ledger_game_id": "2026_14_BUF_GB"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Senators",
+   "home": false,
+   "start_utc": "2026-12-14T19:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-14_BUF_at_OTT"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Flames",
+   "home": true,
+   "start_utc": "2026-12-16T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-15_CGY_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Canadiens",
+   "home": true,
+   "start_utc": "2026-12-19T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-18_MTL_at_BUF"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Bears",
+   "home": true,
+   "start_utc": "2026-12-20T01:20:00Z",
+   "ledger_game_id": "2026_15_CHI_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Kings",
+   "home": true,
+   "start_utc": "2026-12-20T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-20_LAK_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Penguins",
+   "home": false,
+   "start_utc": "2026-12-23T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-22_BUF_at_PIT"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Broncos",
+   "home": false,
+   "start_utc": "2026-12-25T21:30:00Z",
+   "ledger_game_id": "2026_16_BUF_DEN"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Devils",
+   "home": true,
+   "start_utc": "2026-12-27T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-26_NJD_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Red Wings",
+   "home": true,
+   "start_utc": "2026-12-29T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-28_DET_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Panthers",
+   "home": false,
+   "start_utc": "2026-12-31T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2026-12-30_BUF_at_FLA"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Lightning",
+   "home": false,
+   "start_utc": "2027-01-03T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-02_BUF_at_TBL"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Dolphins",
+   "home": false,
+   "start_utc": "2027-01-03T18:00:00Z",
+   "ledger_game_id": "2026_17_BUF_MIA"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Jets",
+   "home": true,
+   "start_utc": "2027-01-05T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-04_WPG_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Bruins",
+   "home": false,
+   "start_utc": "2027-01-06T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-05_BUF_at_BOS"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Blue Jackets",
+   "home": false,
+   "start_utc": "2027-01-09T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-08_BUF_at_CBJ"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Hurricanes",
+   "home": true,
+   "start_utc": "2027-01-10T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-09_CAR_at_BUF"
+  },
+  {
+   "team": "Bills",
+   "league": "NFL",
+   "opp": "Jets",
+   "home": true,
+   "start_utc": "2027-01-10T18:00:00Z",
+   "ledger_game_id": "2026_18_NYJ_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Devils",
+   "home": true,
+   "start_utc": "2027-01-13T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-12_NJD_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Avalanche",
+   "home": true,
+   "start_utc": "2027-01-15T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-14_COL_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Predators",
+   "home": true,
+   "start_utc": "2027-01-17T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-16_NSH_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Canadiens",
+   "home": true,
+   "start_utc": "2027-01-18T19:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-18_MTL_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Islanders",
+   "home": false,
+   "start_utc": "2027-01-21T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-20_BUF_at_NYI"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Kraken",
+   "home": true,
+   "start_utc": "2027-01-22T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-21_SEA_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Jets",
+   "home": false,
+   "start_utc": "2027-01-24T20:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-24_BUF_at_WPG"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Mammoth",
+   "home": false,
+   "start_utc": "2027-01-28T02:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-27_BUF_at_UTA"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Golden Knights",
+   "home": false,
+   "start_utc": "2027-01-29T03:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-28_BUF_at_VGK"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Avalanche",
+   "home": false,
+   "start_utc": "2027-01-30T22:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-01-30_BUF_at_COL"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Islanders",
+   "home": true,
+   "start_utc": "2027-02-04T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-03_NYI_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Hurricanes",
+   "home": false,
+   "start_utc": "2027-02-14T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-13_BUF_at_CAR"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Rangers",
+   "home": false,
+   "start_utc": "2027-02-15T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-15_BUF_at_NYR"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Hurricanes",
+   "home": true,
+   "start_utc": "2027-02-19T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-18_CAR_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Devils",
+   "home": false,
+   "start_utc": "2027-02-20T18:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-20_BUF_at_NJD"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Red Wings",
+   "home": false,
+   "start_utc": "2027-02-21T20:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-21_BUF_at_DET"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Flyers",
+   "home": false,
+   "start_utc": "2027-02-25T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-24_BUF_at_PHI"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Senators",
+   "home": true,
+   "start_utc": "2027-02-27T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-26_OTT_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Maple Leafs",
+   "home": true,
+   "start_utc": "2027-02-28T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-02-27_TOR_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Penguins",
+   "home": true,
+   "start_utc": "2027-03-03T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-02_PIT_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Blues",
+   "home": true,
+   "start_utc": "2027-03-05T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-04_STL_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Rangers",
+   "home": true,
+   "start_utc": "2027-03-06T20:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-06_NYR_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Senators",
+   "home": false,
+   "start_utc": "2027-03-07T20:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-07_BUF_at_OTT"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Canucks",
+   "home": true,
+   "start_utc": "2027-03-10T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-09_VAN_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Red Wings",
+   "home": false,
+   "start_utc": "2027-03-13T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-12_BUF_at_DET"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Wild",
+   "home": false,
+   "start_utc": "2027-03-14T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-14_BUF_at_MIN"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Sharks",
+   "home": true,
+   "start_utc": "2027-03-15T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-15_SJS_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Capitals",
+   "home": true,
+   "start_utc": "2027-03-18T23:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-18_WSH_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Panthers",
+   "home": true,
+   "start_utc": "2027-03-20T17:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-20_FLA_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Islanders",
+   "home": false,
+   "start_utc": "2027-03-21T19:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-21_BUF_at_NYI"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Bruins",
+   "home": false,
+   "start_utc": "2027-03-23T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-23_BUF_at_BOS"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Maple Leafs",
+   "home": true,
+   "start_utc": "2027-03-25T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-25_TOR_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Blues",
+   "home": false,
+   "start_utc": "2027-03-29T00:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-28_BUF_at_STL"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Predators",
+   "home": false,
+   "start_utc": "2027-03-31T00:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-03-30_BUF_at_NSH"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Bruins",
+   "home": true,
+   "start_utc": "2027-04-01T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-04-01_BOS_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Maple Leafs",
+   "home": false,
+   "start_utc": "2027-04-03T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-04-03_BUF_at_TOR"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Lightning",
+   "home": true,
+   "start_utc": "2027-04-05T23:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-04-05_TBL_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Bruins",
+   "home": true,
+   "start_utc": "2027-04-07T23:30:00Z",
+   "ledger_game_id": "NHL_20262027_2027-04-07_BOS_at_BUF"
+  },
+  {
+   "team": "Sabres",
+   "league": "NHL",
+   "opp": "Red Wings",
+   "home": true,
+   "start_utc": "2027-04-10T22:00:00Z",
+   "ledger_game_id": "NHL_20262027_2027-04-10_DET_at_BUF"
+  }
+ ]
+}
