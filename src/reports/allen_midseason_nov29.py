@@ -236,7 +236,7 @@ past seasons instead of a smooth bell curve. That gives {p_emp:.0%} too.
         "label": "Josh Allen's midseason dip",
         "big": [[f"{hot_drop:.0%}", "of quarterbacks who start hot cool off by midseason, not just Allen"],
                 [f"{p_up:.0%}", "our chance Allen's passing is better the rest of the way than in his last five games"]],
-        "note": f"Allen's past dips landed where his hot starts predicted. 2026's dip is bigger than {worse_than:.0%} of quarterback seasons since 2018, and dips like it usually bounce back.",
+        "note": f"On average, Allen's past dips landed where his hot starts predicted. 2026's dip is bigger than {worse_than:.0%} of quarterback seasons since 2018, and dips like it usually bounce back.",
     }, indent=1))
     print(md)
     return dict(p_up=p_up, mid=float(w26.mid), mid_n=int(w26.mid_n), fc=fc, n15=len(q15), sim=len(sim), sim_up=sim_up)

@@ -29,6 +29,22 @@
    "sha256": "af96ec487c69f1931c5ca5490a09e578c36ca4cd5c735fa8d9bdd3f14ade64c8",
    "at_utc": "2026-11-29T15:05:20Z",
    "notes": "r2: excluded two-point tries and no-plays per CLAUDE.md, re-pinned all numbers (match reviewer's), outdoor/indoor cold counts, zero line vs league +0.04 / typical +0.08, keeps-playing caveat (38/11), second-way check (empirical residuals 86%), real play example (Wk 8 BAL INT, -4.4), all editor wording, chart title/labels/ylim/footer, site dek, logger asserts and claim_text"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "af96ec487c69f1931c5ca5490a09e578c36ca4cd5c735fa8d9bdd3f14ade64c8",
+   "at_utc": "2026-11-29T15:06:47Z",
+   "notes": "Round 2: all numbers re-derived and match. One fix: hero note needs 'On average,' (same overclaim as round-1 issue 7, fixed in lede but not hero).",
+   "report": "2026-11-29-allen-midseason-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "af96ec487c69f1931c5ca5490a09e578c36ca4cd5c735fa8d9bdd3f14ade64c8",
+   "at_utc": "2026-11-29T15:06:47Z",
+   "notes": "Round 2: ready. Optional: '4.4 expected points' -> '4.4 points of likely scoring'. Chart labels fixed.",
+   "report": "2026-11-29-allen-midseason-editor.md"
   }
  ],
  "self": {
@@ -39,16 +55,16 @@
  },
  "quant": {
   "verdict": "fail",
-  "sha256": "c033c271e0f51c0ef97cde1b7d27df998a2f2b616d49febf45eeb2d4e70a34d7",
-  "at_utc": "2026-11-29T15:01:25Z",
-  "notes": "Two-point tries and no-plays counted as dropbacks (CLAUDE.md rule); fixing changes ~12 numbers (Allen 6 of 6, 85%, 86%, -0.02, 27 similar). 'Domes count as known' false; opponent 'easier stretch' overclaim; 'zero is roughly average' wrong; survivorship disclosure; logger claim wording/asserts.",
+  "sha256": "af96ec487c69f1931c5ca5490a09e578c36ca4cd5c735fa8d9bdd3f14ade64c8",
+  "at_utc": "2026-11-29T15:06:47Z",
+  "notes": "Round 2: all numbers re-derived and match. One fix: hero note needs 'On average,' (same overclaim as round-1 issue 7, fixed in lede but not hero).",
   "report": "2026-11-29-allen-midseason-quant.md"
  },
  "editor": {
-  "verdict": "fail",
-  "sha256": "c033c271e0f51c0ef97cde1b7d27df998a2f2b616d49febf45eeb2d4e70a34d7",
-  "at_utc": "2026-11-29T15:01:25Z",
-  "notes": "Needs edits: hero/lede labels don't stand alone ('games 7-11' -> 'his last five games'), 'zero is roughly average', no how-we-checked line or real play example, chart title vague, fit-line label overlaps line, empty top band.",
+  "verdict": "pass",
+  "sha256": "af96ec487c69f1931c5ca5490a09e578c36ca4cd5c735fa8d9bdd3f14ade64c8",
+  "at_utc": "2026-11-29T15:06:47Z",
+  "notes": "Round 2: ready. Optional: '4.4 expected points' -> '4.4 points of likely scoring'. Chart labels fixed.",
   "report": "2026-11-29-allen-midseason-editor.md"
  }
 }
