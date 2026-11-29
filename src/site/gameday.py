@@ -60,6 +60,7 @@ CSS = """
 .rc-r{display:grid;grid-template-columns:70px 110px minmax(0,1fr) 64px 170px 84px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .rc-r .res{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}.rc-r .res.hit{color:var(--navy)}.rc-r .res.miss{color:var(--red)}.rc-r .res.open{color:#4B5563}
 .rc-r small{display:block;color:#4B5563;font-size:12.5px}
+.rc-big{white-space:nowrap}@media(max-width:600px){.rc-trio .rc-big{font-size:22px}.rc-trio>div{padding:12px 10px}}
 """
 
 
