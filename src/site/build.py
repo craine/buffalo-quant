@@ -7,6 +7,7 @@ import os
 import sys
 import re
 import shutil
+from pathlib import Path
 from datetime import datetime, timezone
 
 import markdown
@@ -390,6 +391,8 @@ def build_articles():
         body = (f'<div class="kicker">{kicker}</div><h1>{html.escape(title)}</h1>'
                 f'<p class="dek">{html.escape(dek)}</p><div class="meta">{when} &middot; Buffalo Quant Desk</div>'
                 + md_to_html(text))
+        if notes_ready(src):
+            body += f'<p class="small"><a href="../notes/{Path(src).stem}.html">Game notes: the stats from this story, ready to share &rarr;</a></p>'
         league = league_of(kicker)
         (out / f"{slug}.html").write_text(page(f"{title} | Buffalo Quant Desk", body, league, 1, dek, hero))
         cards.append((league, f'<div class="card"><h3>{when}</h3><a href="{slug}.html"><b>{html.escape(title)}</b></a><br>{html.escape(dek)}</div>'))
@@ -401,6 +404,36 @@ def build_articles():
                 f'<p class="small"><a href="{other}">{"Bills" if team == "Sabres" else "Sabres"} stories</a> &middot; <a href="index.html">All stories</a></p>')
         (out / fname).write_text(page(f"{team} stories | Buffalo Quant Desk", body, league, 1))
     return ARTICLES, {a[0]: (ROOT / "reports" / a[1]).read_text() for a in ARTICLES}
+
+
+NOTES = ROOT / "reports" / "gamenotes"   # Game Notes only; reports/notes is internal and never published
+
+
+def notes_ready(story_src):
+    """A story's Game Notes publish only after their own review passes (src/reports/game_notes.py)."""
+    from src.site.review_gate import status
+    f = NOTES / f"{Path(story_src).stem}-notes.md"
+    return f.exists() and status(f).startswith("READY")
+
+
+def build_notes():
+    out = SITE / "notes"
+    out.mkdir(exist_ok=True)
+    n = 0
+    for f in sorted(NOTES.glob("*.md")) if NOTES.exists() else []:
+        story_stem = f.stem.removesuffix("-notes")
+        if not any(Path(a[1]).stem == story_stem for a in ARTICLES):   # never publish notes for a story that isn't live
+            print(f"notes not published (story not on the site): {f.name}", file=sys.stderr)
+            continue
+        if not notes_ready(f"{story_stem}.md"):
+            print(f"notes not published (review not READY): {f.name}", file=sys.stderr)
+            continue
+        text = f.read_text()
+        title = re.search(r"^# (.+)$", text, re.M).group(1)
+        body = '<div class="kicker">Game notes</div>' + md_to_html(re.sub(r"^<!--.*?-->\n", "", text))
+        (out / f"{story_stem}.html").write_text(page(f"{title} | Buffalo Quant Desk", body, "", 1))
+        n += 1
+    return n
 
 
 def team_of(kicker):
@@ -806,9 +839,11 @@ def main():
     (SITE / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#00338D"/>'
                                       '<path d="M8 22h4V14H8zm6 0h4V9h-4zm6 0h4v-5h-4z" fill="#fff"/><rect x="7" y="24" width="18" height="2" fill="#C60C30"/></svg>')
     articles, texts = build_articles()
+    build_notes()
     from src.site import gameday
     m, _ = ledger_rows()
     gameday.build_home(articles, texts, m, page, SITE)
+    gameday.build_numbers(articles, texts, page, SITE)
     gameday.build_ledger(m, page, SITE)
     build_about()
     build_cards()
@@ -830,7 +865,7 @@ def main():
             (SITE / "ledger" / f.name).write_text(",".join(PRED_COLS if f == PRED_CSV else GRADE_COLS) + "\n")
     (SITE / "404.html").write_text(page("Not found | Buffalo Quant Desk", '<h1 style="margin-top:50px">Not found.</h1><p><a href="/">Home</a></p>', ""))
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-    urls = (["", "analysis/", "cards/", "rankings/", "ledger.html", "about.html"] + [f"analysis/{a[0]}.html" for a in ARTICLES]
+    urls = (["", "analysis/", "cards/", "rankings/", "ledger.html", "about.html", "numbers/"] + [f"analysis/{a[0]}.html" for a in ARTICLES]
             + [f"cards/{p.name}" for p in sorted((SITE / "cards").glob("*.html")) if p.name != "index.html"])
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{DOMAIN}/{u}</loc></url>" for u in urls) + "</urlset>")
