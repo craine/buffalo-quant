@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
+   "at_utc": "2026-11-29T14:06:50Z",
+   "notes": "Game Notes for the Penguins preview. Three stat lines are word for word from the reviewed preview (asserted in game_notes.write); only the first letter of point 2 is capitalized. Call and record come from ledger CSVs: P0026 51%, logged 7:32 p.m. ET Nov. 27 before puck drop; 15 of 24 graded before it. New wording: the one-liner and the sourcing paragraph."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
+  "at_utc": "2026-11-29T14:06:50Z",
+  "notes": "Game Notes for the Penguins preview. Three stat lines are word for word from the reviewed preview (asserted in game_notes.write); only the first letter of point 2 is capitalized. Call and record come from ledger CSVs: P0026 51%, logged 7:32 p.m. ET Nov. 27 before puck drop; 15 of 24 graded before it. New wording: the one-liner and the sourcing paragraph."
+ }
+}
