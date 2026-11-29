@@ -1,4 +1,4 @@
-# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and almost no scrambling
+# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and far fewer scrambles
 
 **Josh Allen's passing went from a big help to breaking even: +0.27 points added per pass play in his first 6 games, -0.02 in
 games 7-11. It isn't pressure and it isn't a change in how deep he throws. Fewer of his passes are being caught: 66.7% early, 59.2% since,
@@ -82,7 +82,7 @@ These are small groups of throws (none above 80), so treat each row as a directi
 - **Pressure.** Pro Football Reference charted him under pressure on 19% of dropbacks in the first 6 games and 20% in
   games 7-10 (Week 12 isn't charted yet). The league rate this season is 23%. He has been pressured less than an average quarterback in both stretches.
 - **Running.** In the first 6 games he had 23 designed runs and 17 scrambles; in games 7-11, 17 and 6.
-  The designed runs barely changed. The scrambles mostly stopped: from about 2.8 a game to 1.2, against his usual 2.7
+  The designed runs barely changed. The scrambles fell by more than half: from about 2.8 a game to 1.2, against his usual 2.7
   (2020-25). Against Miami in Week 11 he dropped back 48 times and didn't run once.
 
 ## What it isn't

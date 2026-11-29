@@ -176,6 +176,7 @@ def main():
         ("K.Coleman", (24, 19, 293, 17, 7, 54))
     assert (tuple(ftn.att), tuple(ftn.iw), tuple(ftn.drops)) == ((171, 131), (7, 7), (6, 10))
     assert (drop_rank, dq_n, nd_rank, round(lq["drop"][ALLEN], 3), round(drop_med, 3), round(nd_med, 2)) == (2, 23, 14, 0.076, 0.038, 3.86)
+    assert (ftn.drops['mid'] / ftn.att['mid']) / (ftn.drops['first'] / ftn.att['first']) > 2 and rw.scr['mid'] / 5 < rw.scr['first'] / 6 / 2
     assert pin(nodrop) == (7.781, 3.595) and pin(withdrop) == (5.134, -2.728) and coleman_drops == 0
     assert (int(ex.week), ex.defteam, round(float(ex.epa), 1)) == (8, "BAL", -4.4) and round(scr_each, 2) == 1.04
     assert pin(press) == (0.19, 0.196) and (cp_rank, cp_n, round(float(lg.cpoe.median()), 2)) == (18, 19, 1.29)
@@ -283,7 +284,7 @@ def main():
     wk = "\n".join(f"| {int(g.week)} | {g.defteam} | {int(g.comp)}/{int(g.att)} | {int(g.yds)} | {int(g.td)} | {int(g.ints)} | {int(g.sacks)} | {int(g.scr)} | {g.cpoe:+.1f} | {pc(g.epa)} |"
                    + ("" if g.gn != 6 else "\n| | *Bye (Week 7)* | | | | | | | | |") for g in games.itertuples())
     dsh = by_depth.loc["0-9 yards"]; mid = by_side.loc["Middle of the field"]
-    md = f"""# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and almost no scrambling
+    md = f"""# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and far fewer scrambles
 
 **Josh Allen's passing went from a big help to breaking even: {pc(F.epa)} points added per pass play in his first 6 games, {pc(M.epa)} in
 games 7-11. It isn't pressure and it isn't a change in how deep he throws. Fewer of his passes are being caught: {F.pct:.1%} early, {M.pct:.1%} since,
@@ -356,7 +357,7 @@ These are small groups of throws (none above 80), so treat each row as a directi
 - **Pressure.** Pro Football Reference charted him under pressure on {press['first']:.0%} of dropbacks in the first 6 games and {press['mid']:.0%} in
   games 7-10 (Week 12 isn't charted yet). The league rate this season is {lg_press:.0%}. He has been pressured less than an average quarterback in both stretches.
 - **Running.** In the first 6 games he had {int(rw.designed['first'])} designed runs and {int(rw.scr['first'])} scrambles; in games 7-11, {int(rw.designed['mid'])} and {int(rw.scr['mid'])}.
-  The designed runs barely changed. The scrambles mostly stopped: from about {rw.scr['first'] / 6:.1f} a game to {rw.scr['mid'] / 5:.1f}, against his usual {usual_runs.scr:.1f}
+  The designed runs barely changed. The scrambles fell by more than half: from about {rw.scr['first'] / 6:.1f} a game to {rw.scr['mid'] / 5:.1f}, against his usual {usual_runs.scr:.1f}
   (2020-25). Against Miami in Week 11 he dropped back {int(games.set_index('week').db[11])} times and didn't run once.
 
 ## What it isn't
@@ -398,7 +399,7 @@ game-by-game rows. Drops, risky throws and pressure come from charting services 
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Where Allen's slump comes from",
-        "big": [[f"{F.pct:.0%} to {M.pct:.0%}", "Josh Allen's completion rate, first 6 games to games 7-11, throwing just as deep; his receivers' drops more than doubled"],
+        "big": [[f"{F.pct:.0%} to {M.pct:.0%}", "Josh Allen's completion rate, first 6 games to games 7-11, throwing just as deep; his receivers' drop rate more than doubled"],
                 [f"{int(F.ints)} to {int(M.ints)}", f"his interceptions; {int(dsh[('ints', 'mid')])} of the {int(M.ints)} since came on short throws, where he had none early"]],
         "note": f"Not pressure ({press['first']:.0%} to {press['mid']:.0%}) or shorter throws: fewer passes are being caught, partly his misses and partly drops, and he's scrambling far less.",
     }, indent=1))
