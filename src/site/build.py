@@ -404,6 +404,9 @@ def team_of(kicker):
     return "sabres" if kicker.lower().startswith("sabres") else "bills"
 
 
+HOME_PER_TEAM = 3  # stories per team on the home page, besides the lead; the rest live on the team and archive pages
+
+
 def build_home(articles, texts):
     import json
     slug, src, date, kicker, dek, hero = articles[0]
@@ -436,10 +439,15 @@ def build_home(articles, texts):
         g = m[m.outcome.astype(str).isin(["0", "1", "0.0", "1.0"])]
         hits = sum((g.probability.astype(float) >= .5) == (g.outcome.astype(float) == 1))
         record = f"Record so far: {hits}-{len(g) - hits} on {len(g)} graded calls." if len(g) else "No calls graded yet."
-    cards = "".join(
-        f'<a class="acard {team_of(k)}" href="analysis/{s}.html"><span class="ak">{k}</span>'
-        f'<span class="at">{html.escape(re.match(r"# (.+)", texts[s]).group(1))}</span><span class="ad">{html.escape(d)}</span></a>'
-        for s, _, _, k, d, _ in articles)
+    def acard(s, k, d):
+        return (f'<a class="acard {team_of(k)}" href="analysis/{s}.html"><span class="ak">{k}</span>'
+                f'<span class="at">{html.escape(re.match(r"# (.+)", texts[s]).group(1))}</span><span class="ad">{html.escape(d)}</span></a>')
+    rest = articles[1:]  # the lead story is already the hero
+    per_team = {t: [a for a in rest if team_of(a[3]) == t][:HOME_PER_TEAM] for t in ("bills", "sabres")}
+    team_secs = "".join(
+        f'<section><div class="shead"><h2>Latest {name}</h2><a href="analysis/{t}.html">All {name} stories &rarr;</a></div>'
+        f'<div class="agrid">{"".join(acard(s, k, d) for s, _, _, k, d, _ in per_team[t])}</div></section>'
+        for t, name in (("bills", "Bills"), ("sabres", "Sabres")) if per_team[t])
     how = ""
     if hd and "explainer" in hd:
         e = hd["explainer"]; mx = max(abs(v) for _, v in e["bars"])
@@ -454,7 +462,7 @@ def build_home(articles, texts):
 <section><div class="shead"><h2>The Ledger</h2><a href="ledger.html">Every call, graded in public &rarr;</a></div>
 <p class="sdek">Every prediction is timestamped before kickoff and graded after. Misses stay up.</p>
 <div class="lgrid">{lcards}</div><p class="small">{record}</p></section>
-<section><div class="shead"><h2>Latest analysis</h2><a href="analysis/">All stories &rarr;</a></div><div class="agrid">{cards}</div></section>
+{team_secs}<p class="small"><a href="analysis/">All {len(articles)} stories &rarr;</a></p>
 {how}</div>"""
     (SITE / "index.html").write_text(page("Buffalo Quant Desk | Bills and Sabres analytics", body, "Home", full=True))
 
