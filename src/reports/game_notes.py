@@ -36,7 +36,8 @@ def ledger_lines(call_id):
         o = gr.iloc[-1]
         hit = (c.probability > .5 and o.outcome == 1) or (c.probability < .5 and o.outcome == 0)
         score = re.sub(r"\s*\((REG|OT|SO)\)$", lambda m: {"REG": "", "OT": ", overtime", "SO": ", shootout"}[m.group(1)], str(o.actual_value))
-        result = f"Result: {'hit' if hit else 'miss'} ({score})."
+        verdict = "no side (a 50% call)" if c.probability == .5 else ("hit" if hit else "miss")
+        result = f"Result: {verdict} ({score})."
     else:
         result = "Graded after the game, hit or miss."
     return (f"**Our call:** {team} {c.probability:.0%} ({call_id}), logged at {when}, before the game. {result}",
@@ -50,7 +51,7 @@ def write(story_md, story_slug, title, oneliner, points, call_id=None, kind="Pre
     flat = _flat(story.read_text())
     for _, stat, ctx in points:
         for s in (stat, ctx):
-            assert _flat(s) in flat, f"not in {story.name}: {s}"   # word for word; only the first letter may be capitalized below
+            assert _flat(s) in flat, f"not in {story.name}: {s}"   # word for word
     lines = [f"<!-- story: {story.name} -->", f"# {kind} notes: {title}", "",
              f"**The one-liner:** {oneliner}", "", "## Three numbers", ""]
     for i, (label, stat, ctx) in enumerate(points, 1):

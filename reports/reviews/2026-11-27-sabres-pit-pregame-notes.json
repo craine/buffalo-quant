@@ -29,6 +29,30 @@
    "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
    "at_utc": "2026-11-29T14:13:04Z",
    "notes": "Round 2: every round-1 fix. Team labels on each stat line (quotes still word for word); sourcing paragraph split (play-by-play numbers vs Ledger call/record); one-liner 'finished their own or stopped the other team's'; title 'Pregame notes'; call line shows the graded result from grades.csv ('Result: miss (BUF 3, PIT 6)'). Also: notes publish only for stories on the site; share_card raises instead of cutting text and avoids an orphan word; docstring path fixed."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+   "at_utc": "2026-11-29T14:14:43Z",
+   "notes": "Round 2 (3d2aaddd): round-1 blockers fixed - team labels outside verbatim quotes, sourcing paragraph splits play-by-play vs Ledger. Re-checked: 6 quotes verbatim; P0026 51% 7:32 p.m. ET before 8 p.m. puck drop; result miss BUF 3 PIT 6 matches grades.csv and raw_nhl_games; record 15 of 24; share cards match hero JSON, dates right, render raises instead of truncating; build_notes requires story in ARTICLES and READY; reports/notes unreachable. Nits: 0.50 call prints miss; stale comment; '3 numbers'.",
+   "report": "2026-11-27-sabres-pit-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+   "at_utc": "2026-11-29T14:14:43Z",
+   "notes": "Round 2: one-liner fixed (their own / the other team's); title now Pregame notes and call shows graded miss; labels make each line stand alone. Plain English, no rejected phrases, no betting language. Both PNGs viewed: readable, no overlap, brand line clear, Sabres note no orphan. Optional: score as 'Penguins 6, Sabres 3'; point 1 label repeats subject.",
+   "report": "2026-11-27-sabres-pit-pregame-notes-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+   "at_utc": "2026-11-29T14:15:05Z",
+   "notes": "Clean clone of 3d2aaddd (data symlinked): notes generator and both share_card renders byte-identical to committed files (notes 1685b521, Sabres PNG 9789c1e7, Bills PNG fcdc8852). Text unchanged since Quant/Editor round 2.",
+   "report": "2026-11-27-sabres-pit-pregame-notes-final.md"
   }
  ],
  "self": {
@@ -38,17 +62,24 @@
   "notes": "Round 2: every round-1 fix. Team labels on each stat line (quotes still word for word); sourcing paragraph split (play-by-play numbers vs Ledger call/record); one-liner 'finished their own or stopped the other team's'; title 'Pregame notes'; call line shows the graded result from grades.csv ('Result: miss (BUF 3, PIT 6)'). Also: notes publish only for stories on the site; share_card raises instead of cutting text and avoids an orphan word; docstring path fixed."
  },
  "quant": {
-  "verdict": "fail",
-  "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
-  "at_utc": "2026-11-29T14:11:59Z",
-  "notes": "Numbers verified: 6 stat fragments word for word in the preview; P0026 51% logged 7:32 p.m. ET Nov 27, 27.5 min before 8 p.m. puck drop; record 15 of 24 re-derived. Share cards match hero JSON big[0]+note; dates Nov 27 (raw_nhl_games) and Thu Nov 26 (raw_schedules) right. FAIL: point 2 'They've' has no subject out of context (nearest team named is Buffalo) - add team labels outside quotes; sourcing paragraph wrongly says every number comes from play-by-play and appears in the story (record is Ledger-only). reports/notes cannot publish.",
+  "verdict": "pass",
+  "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+  "at_utc": "2026-11-29T14:14:43Z",
+  "notes": "Round 2 (3d2aaddd): round-1 blockers fixed - team labels outside verbatim quotes, sourcing paragraph splits play-by-play vs Ledger. Re-checked: 6 quotes verbatim; P0026 51% 7:32 p.m. ET before 8 p.m. puck drop; result miss BUF 3 PIT 6 matches grades.csv and raw_nhl_games; record 15 of 24; share cards match hero JSON, dates right, render raises instead of truncating; build_notes requires story in ARTICLES and READY; reports/notes unreachable. Nits: 0.50 call prints miss; stale comment; '3 numbers'.",
   "report": "2026-11-27-sabres-pit-pregame-notes-quant.md"
  },
  "editor": {
-  "verdict": "fail",
-  "sha256": "ca48df0d19984b38608fd726e0885fe5e60cf556748c6153105ac31ea178d0f3",
-  "at_utc": "2026-11-29T14:11:59Z",
-  "notes": "Plain English, no rejected phrases, no betting language; both PNGs readable, no overlap, brand line clear. FAIL: one-liner 'haven't finished them or stopped them' - 'them' = Penguins' own chances, should be 'finished their own or stopped the other team's'; page publishes after a graded miss but says only 'Graded after, hit or miss' - add result and mark title as pregame.",
+  "verdict": "pass",
+  "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+  "at_utc": "2026-11-29T14:14:43Z",
+  "notes": "Round 2: one-liner fixed (their own / the other team's); title now Pregame notes and call shows graded miss; labels make each line stand alone. Plain English, no rejected phrases, no betting language. Both PNGs viewed: readable, no overlap, brand line clear, Sabres note no orphan. Optional: score as 'Penguins 6, Sabres 3'; point 1 label repeats subject.",
   "report": "2026-11-27-sabres-pit-pregame-notes-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "1685b5211fbef8a8c378d73aa0504223c16610b2598e6df549abe1df85bb27bf",
+  "at_utc": "2026-11-29T14:15:05Z",
+  "notes": "Clean clone of 3d2aaddd (data symlinked): notes generator and both share_card renders byte-identical to committed files (notes 1685b521, Sabres PNG 9789c1e7, Bills PNG fcdc8852). Text unchanged since Quant/Editor round 2.",
+  "report": "2026-11-27-sabres-pit-pregame-notes-final.md"
  }
 }
