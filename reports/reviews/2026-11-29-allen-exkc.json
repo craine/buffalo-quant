@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "ca8b659c586fffc4f20e1c4b4742fba068ec817430ee2c0505f6b7331f2bd8e5",
+   "at_utc": "2026-11-29T15:37:21Z",
+   "notes": "Same unit/filters as the published story; numbers pinned; KC weather from nflverse weather text (temp blank) asserted; fair check drops each QB-season's worst games 7-11 game; chart checked visually; site card added"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "ca8b659c586fffc4f20e1c4b4742fba068ec817430ee2c0505f6b7331f2bd8e5",
+  "at_utc": "2026-11-29T15:37:21Z",
+  "notes": "Same unit/filters as the published story; numbers pinned; KC weather from nflverse weather text (temp blank) asserted; fair check drops each QB-season's worst games 7-11 game; chart checked visually; site card added"
+ }
+}
