@@ -237,6 +237,7 @@ def build_home(articles, texts, m, page, site):
         latest.setdefault(_team(a), (a, name))
     night = ""
     if latest:
+        used |= {a[0] for a, _ in latest.values()}   # each story shows once on the home page
         night = ('<section><div class="shead"><h2>Number of the Night</h2><a href="numbers/">Every one &rarr;</a></div>'
                  '<div class="nn-grid">' + "".join(_night_fig(a, n, texts) for t in ("Bills", "Sabres") if t in latest for a, n in [latest[t]])
                  + '</div></section>')
