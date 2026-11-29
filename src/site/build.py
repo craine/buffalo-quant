@@ -21,7 +21,7 @@ DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
     ("josh-allen-midseason-dip-without-kc", "2026-11-29-allen-exkc.md", "2026-11-29", "Bills &middot; Josh Allen &middot; Update",
      "Take out the Kansas City rain game and Allen's dip shrinks. Take out every quarterback's worst midseason game, to be fair, and it's still bigger than 90% of seasons.",
-     "allen-exkc-nov29-games.png"),
+     "allen-exkc-nov29-cooloff.png"),
     ("josh-allen-midseason-dip", "2026-11-29-allen-midseason.md", "2026-11-29", "Bills &middot; Josh Allen",
      "Allen does cool off midseason, but so do most quarterbacks who start that hot. This year's dip is far bigger, and dips like it usually bounce back.",
      "allen-midseason-nov29-cooloff.png"),

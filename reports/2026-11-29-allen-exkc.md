@@ -6,7 +6,7 @@ Without it, his games 7-11 come in at +0.04 instead of -0.02. But to be fair, yo
 worst midseason game, not just Allen's. Do that, and his dip is still bigger than 90% of quarterback seasons since 2018,
 almost exactly where it was (91%) with the rain game in.
 
-![Without the Kansas City rain game, Allen's dip is smaller, but still far bigger than usual](allen-exkc-nov29-games.png)
+![Drop every quarterback's worst midseason game and Allen's 2026 is still far below normal](allen-exkc-nov29-cooloff.png)
 
 ## The numbers
 

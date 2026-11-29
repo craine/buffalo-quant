@@ -4,7 +4,7 @@ Same unit and filters as src/reports/allen_midseason_nov29.py: EPA per dropback 
 tries and no-plays excluded), games with 15+ dropbacks, regular season, 2026 through Week 12.
 Fair check: drop the worst game in games 7-11 from EVERY quarterback season (2018-2025), not just Allen's, and re-rank.
 
-Writes reports/2026-11-29-allen-exkc.md, allen-exkc-nov29-games.png and a hero JSON.
+Writes reports/2026-11-29-allen-exkc.md, allen-exkc-nov29-cooloff.png and a hero JSON.
 """
 import json
 from math import erf, sqrt
@@ -21,7 +21,7 @@ from src.reports.wk11_postgame import finish
 
 OUT = ROOT / "reports"
 SLUG = "2026-11-29-allen-exkc"
-PNG = "allen-exkc-nov29-games.png"
+PNG = "allen-exkc-nov29-cooloff.png"
 WK = 12
 PBP26_FINGERPRINT = (28843, -180.1391)
 ALLEN = "00-0034857"
@@ -98,35 +98,37 @@ def main():
     assert (round(fair["bigger"], 3), round(fair["expect"], 3), round(fair["short"], 3), fair["n"]) == (0.898, 0.239, -0.196, 196)
     assert round(worst_other, 3) == -0.032 and f"{fair['bigger']:.0%}" == "90%"
 
-    # ---- chart: Allen's 11 games in 2026, KC marked, with each stretch's average
+    # ---- chart: the story's chart, redone with every season's worst midseason game dropped (Allen 2026: Kansas City)
+    b, a = np.polyfit(q_fair["first"], q_fair.mid, 1)
+    al = q_fair[(q_fair.qb == ALLEN) & (q_fair.season >= 2020)].set_index("season")
+    assert len(al) == 6
     fig, ax = plt.subplots(figsize=(11, 6.2), dpi=200)
-    cols = [RED if gid == KC_GAME else (BLUE if gn <= 6 else "#5B7DB8") for gid, gn in zip(a26.game_id, a26.gn)]
-    ax.bar(a26.gn, a26.epa_db, color=cols, width=0.62, zorder=2)
-    for gn, opp, v, n in zip(a26.gn, a26.defteam, a26.epa_db, a26.n):
-        ax.text(gn, -0.47, f"Wk {int(a26[a26.gn == gn].week.iloc[0])}\n{opp}", ha="center", va="top", fontsize=8.5, color=MUTED)
-    ax.axhline(0, color=INK, lw=0.8, zorder=1)
-    seg = lambda x0, x1, y, **k: ax.plot([x0, x1], [y, y], zorder=3, **k)
-    seg(0.6, 6.4, f26, color=BLUE, lw=2)
-    ax.text(3.5, f26 + 0.02, f"First 6 games: {f26:+.2f}", color=BLUE, fontsize=9.5, fontweight="bold", ha="center", va="bottom")
-    seg(6.6, 11.4, m26, color=INK, lw=2, ls="--")
-    seg(6.6, 11.4, x26, color=INK, lw=2)
-    seg(6.6, 11.4, with_kc["expect"], color="#9AA1AD", lw=2, ls=":")
-    seg(6.6, 11.4, fair["expect"], color="#9AA1AD", lw=2, ls="-.")
-    ax.text(11.45, fair["expect"], f"Usual after a start like his,\nworst game dropped: {fair['expect']:+.2f}", color=MUTED, fontsize=9, va="center")
-    ax.text(11.45, with_kc["expect"], f"Usual after a start like his,\nall 5 games: {with_kc['expect']:+.2f}", color=MUTED, fontsize=9, va="center")
-    ax.text(11.45, x26 + 0.012, f"Games 7-11 without KC: {x26:+.2f}", color=INK, fontsize=9, va="center", fontweight="bold")
-    ax.text(11.45, m26 - 0.012, f"Games 7-11 with KC: {m26:+.2f}", color=INK, fontsize=9, va="center")
-    ax.annotate("Kansas City, Week 12:\nrain, 33 degrees,\n19 mph wind", (11, k26), xytext=(9.0, -0.33), fontsize=9, color=RED,
-                ha="right", va="center", arrowprops=dict(arrowstyle="-", color=RED, lw=1))
-    ax.set_xlim(0.4, 14.9); ax.set_ylim(-0.5, 0.62)
-    ax.set_xticks([]); ax.set_ylabel("Points added per pass play")
-    for sp in ("top", "right", "bottom"):
+    ax.scatter(q_fair["first"], q_fair.mid, s=14, color="#B8BEC8", alpha=0.7, lw=0, zorder=1)
+    xs = np.linspace(-0.35, 0.55, 50)
+    ax.plot(xs, xs, color="#D5D8DE", lw=1, ls="--", zorder=0)
+    ax.text(0.44, 0.465, "Same as the first 6", color=MUTED, fontsize=8.5, ha="right")
+    ax.plot(xs, a + b * xs, color=INK, lw=1.8, zorder=2)
+    ax.text(0.53, a + b * 0.53 - 0.09, "What usually happens,\ngiven the first 6", color=INK, fontsize=9, ha="right", va="top")
+    ax.scatter(al["first"], al.mid, s=60, color=BLUE, edgecolor="white", lw=1.2, zorder=4)
+    for yr, r in al.iterrows():
+        ax.annotate(str(yr), (r["first"], r.mid), xytext=(-33, 4) if yr in (2021, 2023) else (7, 4), textcoords="offset points",
+                    fontsize=9, color=BLUE, fontweight="bold")
+    ax.scatter([f26], [m26], s=110, facecolor="white", edgecolor=RED, lw=1.5, zorder=5)
+    ax.annotate("2026 with KC", (f26, m26), xytext=(10, -4), textcoords="offset points", fontsize=9, color=RED)
+    ax.annotate("", (f26, x26), xytext=(f26, m26), arrowprops=dict(arrowstyle="->", color=RED, lw=1.2), zorder=5)
+    ax.scatter([f26], [x26], s=110, color=RED, edgecolor="white", lw=1.5, zorder=6)
+    ax.annotate("2026 without KC", (f26, x26), xytext=(10, 2), textcoords="offset points", fontsize=10, color=RED, fontweight="bold")
+    ax.axhline(0, color="#EEF0F3", lw=1, zorder=0)
+    ax.set_xlim(-0.35, 0.55); ax.set_ylim(-0.4, 0.5)
+    ax.set_xlabel("First 6 games: points added per pass play")
+    ax.set_ylabel("Games 7-11 minus worst game:\npoints added per pass play")
+    for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    finish(fig, "Without the Kansas City rain game, Allen's dip is smaller, but still far bigger than usual",
-           "Josh Allen's 2026 games, points added per pass play. Each stretch's average across its pass plays.",
-           f"{int(a26.n.sum())} pass plays in 11 games through Week {WK} of 2026.")
-    fig.texts[-1].set_text(f"Source: nflverse play-by-play. Regular season, through Week {WK} of 2026. {int(a26.n.sum())} pass plays in 11 games.\n"
-                           "Points added = expected points added per dropback, sacks and scrambles included, two-point tries excluded. KC weather: nflverse game weather note.")
+    finish(fig, "Drop every quarterback's worst midseason game and Allen's 2026 is still far below normal",
+           "Every NFL quarterback season, 2018-2025 (gray), Josh Allen 2020-2025 (blue), Allen in 2026 (red). Games 7-11 without each season's worst game.",
+           "")
+    fig.texts[-1].set_text(f"Source: nflverse play-by-play. Regular season, 2018 through Week {WK} of 2026. Allen's worst game of games 7-11 in 2026 was Kansas City (Week 12).\n"
+                           f"{fair['n']} quarterback seasons with 12+ games of 15+ pass plays. Points added = expected points added per dropback, sacks and scrambles included, two-point tries excluded.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
@@ -139,7 +141,7 @@ Without it, his games 7-11 come in at {pc(x26)} instead of {pc(m26)}. But to be 
 worst midseason game, not just Allen's. Do that, and his dip is still bigger than {fair['bigger']:.0%} of quarterback seasons since 2018,
 almost exactly where it was ({with_kc['bigger']:.0%}) with the rain game in.
 
-![Without the Kansas City rain game, Allen's dip is smaller, but still far bigger than usual]({PNG})
+![Drop every quarterback's worst midseason game and Allen's 2026 is still far below normal]({PNG})
 
 ## The numbers
 
