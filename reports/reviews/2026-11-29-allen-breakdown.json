@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
+   "at_utc": "2026-11-29T16:05:28Z",
+   "notes": "All numbers pinned; decomposition sums to total drop in code; box totals = game rows; charts checked visually (placement title corrected, runs legend moved); charting sources limited to Wk 11 and labeled"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
+  "at_utc": "2026-11-29T16:05:28Z",
+  "notes": "All numbers pinned; decomposition sums to total drop in code; box totals = game rows; charts checked visually (placement title corrected, runs legend moved); charting sources limited to Wk 11 and labeled"
+ }
+}
