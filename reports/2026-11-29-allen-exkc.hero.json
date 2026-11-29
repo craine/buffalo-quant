@@ -1,0 +1,14 @@
+{
+ "label": "Allen without the KC rain game",
+ "big": [
+  [
+   "+0.04",
+   "Allen's points added per pass play in games 7-11 without Kansas City (with it: -0.02)"
+  ],
+  [
+   "90%",
+   "of quarterback seasons had a smaller dip, even after dropping everyone's worst midseason game"
+  ]
+ ],
+ "note": "Taking out the rain game shrinks Allen's dip, but taking out everyone's worst game keeps it bigger than 90% of seasons."
+}
