@@ -149,9 +149,9 @@ almost exactly where it was ({with_kc['bigger']:.0%}) with the rain game in.
 
 | Allen's games 7-11 | Pass plays | Points added per pass play | Dip bigger than |
 |---|---|---|---|
-| All 5 games, Kansas City included | {int(mid_g.n.sum())} | {pc(m26)} | {with_kc['bigger']:.0%} of seasons |
-| Without KC, vs. other QBs' full 5 games (not fair) | {int(ex.n.sum())} | {pc(x26)} | {only_allen['bigger']:.0%} of seasons |
-| Without KC, vs. other QBs without their worst game (fair) | {int(ex.n.sum())} | {pc(x26)} | {fair['bigger']:.0%} of seasons |
+| All 5 games, Kansas City included | {int(mid_g.n.sum())} | {pc(m26)} | {with_kc['bigger']:.0%} of QB seasons |
+| Without KC, vs. other QBs' full 5 games (not fair) | {int(ex.n.sum())} | {pc(x26)} | {only_allen['bigger']:.0%} of QB seasons |
+| Without KC, vs. other QBs without their worst game (fair) | {int(ex.n.sum())} | {pc(x26)} | {fair['bigger']:.0%} of QB seasons |
 
 ## Why the fair version matters
 
@@ -169,7 +169,7 @@ quarterback seasons from 2018 to 2025 with at least 12 such games. We dropped ea
 (by points added per pass play) and redrew the line for what usually happens. Kansas City was Allen's worst game of the five, so
 the same rule removes it.
 
-What doesn't change: the original story's forecast and our {with_kc['p']:.0%} forecast compare the rest of his season with all five games,
+What doesn't change: the original story's {with_kc['p']:.0%} forecast compares the rest of his season with all five games,
 including Kansas City.
 
 ## For the stat-heads

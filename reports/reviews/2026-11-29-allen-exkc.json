@@ -36,26 +36,49 @@
    "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
    "at_utc": "2026-11-29T15:42:33Z",
    "notes": "r2: all round-1 fixes applied verbatim (dip wording, ylim 0.9 shows all 196 dots, forecast not call, labels/table/hero/dek), plus Q4 typical +0.08 -> +0.16 and the 0.20 vs 0.18 gap, both pinned; chart checked"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+   "at_utc": "2026-11-29T15:43:11Z",
+   "notes": "Round 2: all numbers re-verified (incl. new +0.08->+0.16, 0.20 vs 0.18 below); headline/dek/hero fixed; chart shows all 196. One fix: 'the original story's forecast and our 86% forecast' reads as two forecasts -> 'the original story's 86% forecast compares'.",
+   "report": "2026-11-29-allen-exkc-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+   "at_utc": "2026-11-29T15:43:12Z",
+   "notes": "Round 2: labels, dek, hero, axis fixed and read alone. Two edits: table values 'of seasons' -> 'of QB seasons' (round-1 item not applied); 'forecast and our 86% forecast' -> 'the original story's 86% forecast compares'.",
+   "report": "2026-11-29-allen-exkc-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+   "at_utc": "2026-11-29T15:43:32Z",
+   "notes": "r3: forecast sentence and 'of QB seasons' table values fixed verbatim"
   }
  ],
  "self": {
   "verdict": "pass",
-  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
-  "at_utc": "2026-11-29T15:42:33Z",
-  "notes": "r2: all round-1 fixes applied verbatim (dip wording, ylim 0.9 shows all 196 dots, forecast not call, labels/table/hero/dek), plus Q4 typical +0.08 -> +0.16 and the 0.20 vs 0.18 gap, both pinned; chart checked"
+  "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+  "at_utc": "2026-11-29T15:43:32Z",
+  "notes": "r3: forecast sentence and 'of QB seasons' table values fixed verbatim"
  },
  "quant": {
   "verdict": "fail",
-  "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
-  "at_utc": "2026-11-29T15:41:34Z",
-  "notes": "All numbers reproduce independently (91/79/90%, +0.04 on 143, fair expect +0.24, resid -0.20, n 196, KC weather text). Fail: headline/dek/hero say dip 'smaller/shrinks' but fair shortfall is -0.20 vs -0.18 with KC; chart clips 5 of 196 seasons (ylim 0.5); '86% call' not yet logged. Fixes in report.",
+  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+  "at_utc": "2026-11-29T15:43:11Z",
+  "notes": "Round 2: all numbers re-verified (incl. new +0.08->+0.16, 0.20 vs 0.18 below); headline/dek/hero fixed; chart shows all 196. One fix: 'the original story's forecast and our 86% forecast' reads as two forecasts -> 'the original story's 86% forecast compares'.",
   "report": "2026-11-29-allen-exkc-quant.md"
  },
  "editor": {
   "verdict": "fail",
-  "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
-  "at_utc": "2026-11-29T15:41:45Z",
-  "notes": "Lead and fair-version framing good; no body jargon; no rejected phrases; /analysis/ link to josh-allen-midseason-dip.html works. Fail: 'dip smaller/shrinks' in headline/dek/hero; hero line 2 and table rows don't stand alone; y-axis 'minus worst game' reads as subtraction; '2026 with KC' dot on a worst-dropped axis. Exact edits in report.",
+  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+  "at_utc": "2026-11-29T15:43:12Z",
+  "notes": "Round 2: labels, dek, hero, axis fixed and read alone. Two edits: table values 'of seasons' -> 'of QB seasons' (round-1 item not applied); 'forecast and our 86% forecast' -> 'the original story's 86% forecast compares'.",
   "report": "2026-11-29-allen-exkc-editor.md"
  }
 }

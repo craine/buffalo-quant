@@ -12,9 +12,9 @@ almost exactly where it was (91%) with the rain game in.
 
 | Allen's games 7-11 | Pass plays | Points added per pass play | Dip bigger than |
 |---|---|---|---|
-| All 5 games, Kansas City included | 169 | -0.02 | 91% of seasons |
-| Without KC, vs. other QBs' full 5 games (not fair) | 143 | +0.04 | 79% of seasons |
-| Without KC, vs. other QBs without their worst game (fair) | 143 | +0.04 | 90% of seasons |
+| All 5 games, Kansas City included | 169 | -0.02 | 91% of QB seasons |
+| Without KC, vs. other QBs' full 5 games (not fair) | 143 | +0.04 | 79% of QB seasons |
+| Without KC, vs. other QBs without their worst game (fair) | 143 | +0.04 | 90% of QB seasons |
 
 ## Why the fair version matters
 
@@ -32,7 +32,7 @@ quarterback seasons from 2018 to 2025 with at least 12 such games. We dropped ea
 (by points added per pass play) and redrew the line for what usually happens. Kansas City was Allen's worst game of the five, so
 the same rule removes it.
 
-What doesn't change: the original story's forecast and our 86% forecast compare the rest of his season with all five games,
+What doesn't change: the original story's 86% forecast compares the rest of his season with all five games,
 including Kansas City.
 
 ## For the stat-heads
