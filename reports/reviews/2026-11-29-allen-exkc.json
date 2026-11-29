@@ -59,6 +59,30 @@
    "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
    "at_utc": "2026-11-29T15:43:32Z",
    "notes": "r3: forecast sentence and 'of QB seasons' table values fixed verbatim"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+   "at_utc": "2026-11-29T15:43:49Z",
+   "notes": "Round 3: wording-only diff (forecast sentence, 'of QB seasons'); all numbers re-derived in rounds 1-2 still hold; hero and PNG unchanged.",
+   "report": "2026-11-29-allen-exkc-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+   "at_utc": "2026-11-29T15:43:50Z",
+   "notes": "Round 3: both round-2 edits applied; every label reads alone; no jargon or rejected phrases; link works.",
+   "report": "2026-11-29-allen-exkc-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+   "at_utc": "2026-11-29T15:44:02Z",
+   "notes": "Clean clone of 80beba6f with data/ symlinked; generator exit 0, asserts hold; md, PNG and hero.json byte-identical to committed files. Freeze the PNG at publish.",
+   "report": "2026-11-29-allen-exkc-final.md"
   }
  ],
  "self": {
@@ -68,17 +92,24 @@
   "notes": "r3: forecast sentence and 'of QB seasons' table values fixed verbatim"
  },
  "quant": {
-  "verdict": "fail",
-  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
-  "at_utc": "2026-11-29T15:43:11Z",
-  "notes": "Round 2: all numbers re-verified (incl. new +0.08->+0.16, 0.20 vs 0.18 below); headline/dek/hero fixed; chart shows all 196. One fix: 'the original story's forecast and our 86% forecast' reads as two forecasts -> 'the original story's 86% forecast compares'.",
+  "verdict": "pass",
+  "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+  "at_utc": "2026-11-29T15:43:49Z",
+  "notes": "Round 3: wording-only diff (forecast sentence, 'of QB seasons'); all numbers re-derived in rounds 1-2 still hold; hero and PNG unchanged.",
   "report": "2026-11-29-allen-exkc-quant.md"
  },
  "editor": {
-  "verdict": "fail",
-  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
-  "at_utc": "2026-11-29T15:43:12Z",
-  "notes": "Round 2: labels, dek, hero, axis fixed and read alone. Two edits: table values 'of seasons' -> 'of QB seasons' (round-1 item not applied); 'forecast and our 86% forecast' -> 'the original story's 86% forecast compares'.",
+  "verdict": "pass",
+  "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+  "at_utc": "2026-11-29T15:43:50Z",
+  "notes": "Round 3: both round-2 edits applied; every label reads alone; no jargon or rejected phrases; link works.",
   "report": "2026-11-29-allen-exkc-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "5768424d212ee1ab4ce71135f78b690868940ee34969988551c4da505f0a3451",
+  "at_utc": "2026-11-29T15:44:02Z",
+  "notes": "Clean clone of 80beba6f with data/ symlinked; generator exit 0, asserts hold; md, PNG and hero.json byte-identical to committed files. Freeze the PNG at publish.",
+  "report": "2026-11-29-allen-exkc-final.md"
  }
 }

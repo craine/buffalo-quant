@@ -1,0 +1,3 @@
+# Editor review, round 3: 2026-11-29-allen-exkc (commit 80beba6f)
+
+**Verdict: ready.** Both round-2 edits were applied word for word. The table values now read "91% / 79% / 90% of QB seasons", and the closing note reads "the original story's 86% forecast compares the rest of his season with all five games, including Kansas City." The headline, dek, hero, table rows, chart title, axis and dot labels all read on their own. The body has no jargon and none of the rejected phrases, and the /analysis/ link to josh-allen-midseason-dip.html works. The chart is unchanged from round 2, which I viewed: all 196 dots visible, no overlaps.
