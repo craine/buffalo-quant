@@ -20,7 +20,7 @@ SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
     ("josh-allen-slump-breakdown", "2026-11-29-allen-breakdown.md", "2026-11-29", "Bills &middot; Josh Allen",
-     "Not pressure, not shorter throws: Allen is missing throws he usually makes, mostly short and over the middle, and he has nearly stopped scrambling. Game by game, throw by throw.",
+     "Not pressure, not shorter throws: fewer of Allen's passes are being caught, partly his misses and partly his receivers' drops, and he's scrambling far less. Game by game, throw by throw.",
      "allen-breakdown-nov29-points.png"),
     ("josh-allen-midseason-dip", "2026-11-29-allen-midseason.md", "2026-11-29", "Bills &middot; Josh Allen",
      "Allen does cool off midseason, but so do most quarterbacks who start that hot. This year's dip is far bigger, and dips like it usually bounce back.",

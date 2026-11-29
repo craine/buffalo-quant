@@ -19,7 +19,7 @@ import pandas as pd
 
 from src.db import ROOT, query
 from src.reports.defense_baseline import BLUE, INK, MUTED, RED
-from src.reports.wk11_postgame import finish
+from src.reports.wk11_postgame import finish, ordn
 
 OUT = ROOT / "reports"
 SLUG = "2026-11-29-allen-breakdown"
@@ -135,6 +135,25 @@ def main():
     lg = lg[lg.att >= 100].sort_values("cpoe", ascending=False)
     cp_rank, cp_n = int(lg.index.get_loc(ALLEN)) + 1, len(lg)
 
+    # ---- drops (FTN, charted Weeks 8-11): league drop rate and completion vs. expected with dropped throws removed
+    ch = d[(d.season == 2026) & d.week.between(8, CHART_WK) & (d.att == 1)]
+    lq = ch.groupby("qb").agg(att=("epa", "size"), drop=("is_drop", "mean"), cp=("cpoe", "mean"))
+    lq["cp_nodrop"] = ch[ch.is_drop != 1].groupby("qb").cpoe.mean()
+    lq = lq[lq.att >= 80]
+    drop_rank = int(lq["drop"].rank(ascending=False, method="min")[ALLEN]); dq_n = len(lq)
+    nd_rank = int(lq.cp_nodrop.rank(ascending=False, method="min")[ALLEN])
+    nd_med, drop_med = float(lq.cp_nodrop.median()), float(lq["drop"].median())
+    cf = s[(s.att == 1) & (s.week <= CHART_WK)]
+    nodrop = cf[cf.is_drop != 1].groupby("win").cpoe.mean()
+    withdrop = cf.groupby("win").cpoe.mean()
+    coleman_drops = int(cf[cf.receiver_player_id == kc.name].is_drop.sum())
+    # a real play for the explainer: his costliest interception in games 7-11
+    ex = s[(s.win == "mid") & (s.interception == 1)].sort_values("epa").iloc[0]
+    dropped_int = s[(s.win == "mid") & (s.interception == 1) & (s.is_drop == 1)]
+    assert len(dropped_int) == 1 and int(dropped_int.week.iloc[0]) == 8 and float(dropped_int.air_yards.iloc[0]) < 10
+    assert ex.is_drop == 1 and dropped_int.index[0] == ex.name
+    scr_each = float(s[(s.win == "first") & (s.type == "scramble")].epa.mean())
+
     # ---- pins: the published numbers; a change in the data stops the build
     pin = lambda x: tuple(round(float(v), 3) for v in x)
     assert pin(F[["att", "comp", "pct", "yds", "ypa", "td", "ints", "sacks", "scr", "adot", "cpoe", "epa", "third"]]) == \
@@ -156,6 +175,9 @@ def main():
     assert (kc_name, pin(kc[[("tgt", "first"), ("rec", "first"), ("yds", "first"), ("tgt", "mid"), ("rec", "mid"), ("yds", "mid")]])) == \
         ("K.Coleman", (24, 19, 293, 17, 7, 54))
     assert (tuple(ftn.att), tuple(ftn.iw), tuple(ftn.drops)) == ((171, 131), (7, 7), (6, 10))
+    assert (drop_rank, dq_n, nd_rank, round(lq["drop"][ALLEN], 3), round(drop_med, 3), round(nd_med, 2)) == (2, 23, 14, 0.076, 0.038, 3.86)
+    assert pin(nodrop) == (7.781, 3.595) and pin(withdrop) == (5.134, -2.728) and coleman_drops == 0
+    assert (int(ex.week), ex.defteam, round(float(ex.epa), 1)) == (8, "BAL", -4.4) and round(scr_each, 2) == 1.04
     assert pin(press) == (0.19, 0.196) and (cp_rank, cp_n, round(float(lg.cpoe.median()), 2)) == (18, 19, 1.29)
     assert len(games) == 11 and int(games.att.sum()) == 323 and int(games.ints.sum()) == 11
     assert (tuple(rw.designed), tuple(rw.scr)) == ((23, 17), (17, 6)) and len(r26) == 11 and len(pg) == 10
@@ -182,7 +204,7 @@ def main():
            f"Josh Allen, 2026. His pass plays went from {F.epa:+.2f} to {M.epa:+.2f} points added each. Each bar is one kind of play's share of that drop.",
            "")
     fig.texts[-1].set_text(f"Source: nflverse play-by-play. Regular season 2026, first 6 games (Weeks 1-6, {int(F.db)} pass plays) vs. games 7-11 (Weeks 8-12, {int(M.db)}).\n"
-                           "Points added = expected points added per dropback, sacks and scrambles included, two-point tries excluded. The bars add up to the full drop.")
+                           "Points added (expected points added) per pass play, sacks and scrambles included, two-point tries excluded. The bars add up to the full drop.")
     fig.savefig(OUT / PNG_PTS)
     plt.close(fig)
 
@@ -215,7 +237,7 @@ def main():
         for sp in ax.spines.values():
             sp.set_visible(False)
         ax.set_title(title, fontsize=11, color=INK, fontweight="bold")
-    finish(fig, "Where Allen threw: short throws to the left and over the middle turned from gains to losses",
+    finish(fig, "Allen's short throws to the left and over the middle went from helping to hurting",
            "Each box: completions/throws, points added per throw, interceptions. Blue boxes helped Buffalo; red boxes hurt. Same color scale on both sides.", "")
     fig.texts[-1].set_text(f"Source: nflverse play-by-play (air yards past the line, pass location). Regular season 2026, Josh Allen's throws (sacks and scrambles left out):\n"
                            f"{int(F.att)} in the first 6 games, {int(M.att)} in games 7-11. Most boxes hold fewer than 30 throws: small samples.")
@@ -227,7 +249,7 @@ def main():
     xs = np.arange(len(r26))
     lab = [f"Wk {int(w)}\n{o}" for w, o in zip(games.week, games.defteam)]
     pv = [pg.get(int(w), np.nan) for w in r26.week]
-    a1.bar(xs, [0 if np.isnan(v) else v for v in pv], color=[BLUE if g <= 6 else RED for g in r26.gn], width=0.6)
+    a1.bar(xs, [0 if np.isnan(v) else v for v in pv], color=BLUE, width=0.6)
     for x_, v in zip(xs, pv):
         a1.text(x_, (0 if np.isnan(v) else v) + 0.01, "not yet\ncharted" if np.isnan(v) else f"{v:.0%}", ha="center", va="bottom", fontsize=8.5, color=MUTED)
     a1.axhline(lg_press, color=INK, ls="--", lw=1)
@@ -247,12 +269,12 @@ def main():
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
     a1.axvline(5.5, color="#D5D8DE", lw=1); a2.axvline(5.5, color="#D5D8DE", lw=1)
-    a1.text(2.5, 0.40, "First 6 games", ha="center", fontsize=9.5, color=BLUE, fontweight="bold")
-    a1.text(8, 0.40, "Games 7-11", ha="center", fontsize=9.5, color=RED, fontweight="bold")
-    finish(fig, "Allen isn't under more pressure. He has stopped scrambling.",
+    a1.text(2.5, 0.40, "First 6 games", ha="center", fontsize=9.5, color=INK, fontweight="bold")
+    a1.text(8, 0.40, "Games 7-11", ha="center", fontsize=9.5, color=INK, fontweight="bold")
+    finish(fig, "Allen isn't under more pressure. He's scrambling far less.",
            "Josh Allen, 2026, game by game: how often he was pressured, and how often he ran.", "")
     fig.texts[-1].set_text(f"Source: Pro Football Reference pressure charting (through Week {CHART_WK}; league = all QB games with a pressure); nflverse play-by-play for runs\n"
-                           "(designed runs exclude kneel-downs; scrambles are called passes he ran with). Regular season 2026.")
+                           f"(scrambles are called passes he ran with). Regular season 2026: {int(F.db)} dropbacks in the first 6 games, {int(M.db)} in games 7-11 ({int(round(pr.db['mid']))} charted for pressure).")
     fig.savefig(OUT / PNG_RUN)
     plt.close(fig)
 
@@ -261,21 +283,27 @@ def main():
     wk = "\n".join(f"| {int(g.week)} | {g.defteam} | {int(g.comp)}/{int(g.att)} | {int(g.yds)} | {int(g.td)} | {int(g.ints)} | {int(g.sacks)} | {int(g.scr)} | {g.cpoe:+.1f} | {pc(g.epa)} |"
                    + ("" if g.gn != 6 else "\n| | *Bye (Week 7)* | | | | | | | | |") for g in games.itertuples())
     dsh = by_depth.loc["0-9 yards"]; mid = by_side.loc["Middle of the field"]
-    md = f"""# Where Josh Allen's slump comes from: missed short throws, the middle of the field and interceptions
+    md = f"""# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and almost no scrambling
 
-**Josh Allen's pass plays went from worth {pc(F.epa)} points each in his first 6 games to {pc(M.epa)} in games 7-11. It isn't pressure
-and it isn't a change in how deep he throws. He's missing throws he usually makes: he completed {F.pct:.1%} of his passes
-early and {M.pct:.1%} since, and since Week 8 he ranks {cp_rank}th of the {cp_n} quarterbacks with 100+ throws in completing passes compared with how
-hard they were. Interceptions cost the most: {int(F.ints)} in the first 6 games, {int(M.ints)} since, {int(dsh[('ints', 'mid')])} of them on short throws, where he had none before.**
+**Josh Allen's passing went from a big help to breaking even: {pc(F.epa)} points added per pass play in his first 6 games, {pc(M.epa)} in
+games 7-11. It isn't pressure and it isn't a change in how deep he throws. Fewer of his passes are being caught: {F.pct:.1%} early, {M.pct:.1%} since,
+{ordn(cp_rank)} of the {cp_n} quarterbacks with 100+ throws since Week 8 once you account for how hard the throws were. Through Week {CHART_WK}, a lot
+of that is his receivers: they dropped {lq['drop'][ALLEN]:.1%} of his throws, the {ordn(drop_rank)}-highest rate in the league over those weeks.
+He's also scrambling far less. Interceptions cost the most: {int(F.ints)} in the first 6 games, {int(M.ints)} since, {int(dsh[('ints', 'mid')])} of them on short throws, where he had none before.**
 
 ![Where Allen's {abs(total_chg):.2f} points per pass play went: interceptions first, then everything else]({PNG_PTS})
 
+Every pass play changes how many points Buffalo's drive is likely to produce. A completion on 3rd-and-8 raises it; a sack or an
+interception lowers it. His first-quarter interception against Baltimore in Week {int(ex.week)}, a short pass his receiver dropped into a
+defender's hands, cost Buffalo {abs(ex.epa):.1f}. Average that over all his pass
+plays (throws, sacks and scrambles) and you get **points added per pass play**. About +0.20 is excellent; zero means his passing broke even.
+
 ## The box score
 
-| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 | Allen 2020-25, games 7-11 |
+| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 (all 6 seasons added up) | Allen 2020-25, games 7-11 (all 6 seasons added up) |
 |---|---|---|---|---|
 | Completions / attempts | {int(F.comp)}/{int(F.att)} ({F.pct:.1%}) | {int(M.comp)}/{int(M.att)} ({M.pct:.1%}) | {U1.pct:.1%} | {U2.pct:.1%} |
-| Completion rate vs. expected | {F.cpoe:+.1f} pts | {M.cpoe:+.1f} pts | {U1.cpoe:+.1f} pts | {U2.cpoe:+.1f} pts |
+| Completion rate vs. expected (per 100 throws) | {F.cpoe:+.1f} | {M.cpoe:+.1f} | {U1.cpoe:+.1f} | {U2.cpoe:+.1f} |
 | Yards per attempt | {F.ypa:.1f} | {M.ypa:.1f} | {U1.ypa:.1f} | {U2.ypa:.1f} |
 | Touchdowns / interceptions | {int(F.td)} / {int(F.ints)} | {int(M.td)} / {int(M.ints)} | {int(U1.td)} / {int(U1.ints)} | {int(U2.td)} / {int(U2.ints)} |
 | Sacks | {int(F.sacks)} | {int(M.sacks)} | {int(U1.sacks)} | {int(U2.sacks)} |
@@ -288,11 +316,11 @@ hard they were. Interceptions cost the most: {int(F.ints)} in the first 6 games,
 +5 means he hits 5 more of every 100 than an average passer would. The middle quarterback of those {cp_n} since Week 8 is at {lg.cpoe.median():+.1f}.
 
 Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: {int(U1.td)} and {int(U1.ints)} early, {int(U2.td)} and {int(U2.ints)} in games 7-11,
-with his completion rate unchanged. This year has that, plus something new: his accuracy fell off.
+with his completion rate unchanged. This year has that, plus something new: far fewer of his throws are being caught, and through Week {CHART_WK} much of that is drops.
 
 ## Game by game
 
-| Week | Opponent | Comp/Att | Yards | TD | INT | Sacks | Scrambles | Completion vs. expected | Points per pass play |
+| Week | Opponent | Comp/Att | Yards | TD | INT | Sacks | Scrambles | Completion rate vs. expected (per 100 throws) | Points added per pass play |
 |---|---|---|---|---|---|---|---|---|---|
 {wk}
 
@@ -302,19 +330,19 @@ Every pass play's value comes from what happened on it. Add up the value of each
 pieces add up to his total. Between the two stretches:
 
 - **Interceptions: {pc(chg['interception'])}.** {int(F.ints)} became {int(M.ints)}, on fewer pass plays. The biggest single piece.
-- **Completions: {pc(chg['completion'])}.** {cnt['first']['completion']} completions became {cnt['mid']['completion']}, and they gained less ({F.ypa:.1f} yards per attempt to {M.ypa:.1f}).
-- **Scrambles: {pc(chg['scramble'])}.** He ran {int(F.scr)} times on called passes early and {int(M.scr)} times since. Those runs were worth points.
+- **Completions: {pc(chg['completion'])}.** {cnt['first']['completion']} completions became {cnt['mid']['completion']}, and they gained less ({F.yds / F.comp:.1f} yards per catch to {M.yds / M.comp:.1f}).
+- **Scrambles: {pc(chg['scramble'])}.** He ran {int(F.scr)} times on called passes early and {int(M.scr)} times since. Those runs were a big help: each was worth about {scr_each:.1f} point to Buffalo's drive early in the season.
 - **Incompletions: {pc(chg['incompletion'])}.** {cnt['first']['incompletion']} became {cnt['mid']['incompletion']}, on fewer throws, so more of his throws fell incomplete.
 - **Sacks: {pc(chg['sack'])}.** No change: {int(F.sacks)} and {int(M.sacks)}.
 
 ## Where on the field
 
-![Where Allen threw: short throws to the left and over the middle turned from gains to losses]({PNG_FIELD})
+![Allen's short throws to the left and over the middle went from helping to hurting]({PNG_FIELD})
 
 Each box is one part of the field: how deep past the line of scrimmage the ball was thrown, and to which side.
 
 - **Short throws (0-9 yards past the line)** went from {pc(dsh[('epa', 'first')])} points per throw to {pc(dsh[('epa', 'mid')])}. He threw about as many
-  ({int(dsh[('att', 'first')])} and {int(dsh[('att', 'mid')])}), but {int(dsh[('ints', 'mid')])} were intercepted, after none in the first 6 games.
+  ({int(dsh[('att', 'first')])} and {int(dsh[('att', 'mid')])}), but {int(dsh[('ints', 'mid')])} were intercepted, after none in the first 6 games. One of them is the Baltimore pick above.
 - **The middle of the field** went from {pc(mid[('epa', 'first')])} per throw, his best area, to {pc(mid[('epa', 'mid')])}, with {int(mid[('ints', 'mid')])} interceptions on {int(mid[('att', 'mid')])} throws.
 - **Deep balls (20+ yards)** fell from {pc(by_depth.loc['20+ yards', ('epa', 'first')])} to {pc(by_depth.loc['20+ yards', ('epa', 'mid')])} per throw but still help.
 - **The red zone:** {int(rz.td['first'])} touchdowns and {int(rz.ints['first'])} interceptions on {int(rz.n['first'])} pass plays inside the 20 early; {int(rz.td['mid'])} and {int(rz.ints['mid'])} on {int(rz.n['mid'])} since.
@@ -323,7 +351,7 @@ These are small groups of throws (none above 80), so treat each row as a directi
 
 ## Pressure and running
 
-![Allen isn't under more pressure. He has stopped scrambling.]({PNG_RUN})
+![Allen isn't under more pressure. He's scrambling far less.]({PNG_RUN})
 
 - **Pressure.** Pro Football Reference charted him under pressure on {press['first']:.0%} of dropbacks in the first 6 games and {press['mid']:.0%} in
   games 7-10 (Week 12 isn't charted yet). The league rate this season is {lg_press:.0%}. He has been pressured less than an average quarterback in both stretches.
@@ -337,12 +365,17 @@ These are small groups of throws (none above 80), so treat each row as a directi
 - **Throwing shorter or safer.** His average throw traveled {F.adot:.1f} yards past the line early and {M.adot:.1f} since, and he threw deep just as often.
 - **Sacks.** {int(F.sacks)} and {int(M.sacks)}.
 
-## Some of it is on the receivers
+## A lot of it is on the receivers
 
-- **Keon Coleman** caught {int(kc[('rec', 'first')])} of {int(kc[('tgt', 'first')])} targets for {int(kc[('yds', 'first')])} yards in the first 6 games, and {int(kc[('rec', 'mid')])} of {int(kc[('tgt', 'mid')])} for {int(kc[('yds', 'mid')])} since, the biggest drop in yards of any of his targets.
-- **Drops** went from {int(ftn.drops['first'])} on {int(ftn.att['first'])} throws to {int(ftn.drops['mid'])} on {int(ftn.att['mid'])} in games 7-10, by FTN's charting.
-- But the throws themselves got riskier too: FTN charted {int(ftn.iw['first'])} of his first {int(ftn.att['first'])} throws as ones that should have been intercepted
-  ({ftn.iw['first'] / ftn.att['first']:.1%}), and {int(ftn.iw['mid'])} of {int(ftn.att['mid'])} in games 7-10 ({ftn.iw['mid'] / ftn.att['mid']:.1%}).
+- **Drops** went from {int(ftn.drops['first'])} on {int(ftn.att['first'])} throws to {int(ftn.drops['mid'])} on {int(ftn.att['mid'])} in games 7-10, by FTN, a service that charts every play:
+  {lq['drop'][ALLEN]:.1%} of his throws, the {ordn(drop_rank)}-highest rate of {dq_n} quarterbacks over Weeks 8-{CHART_WK} (the middle one: {drop_med:.1%}).
+- **Take the dropped balls out** and his completion rate vs. expected goes from {withdrop['mid']:+.1f} to {nodrop['mid']:+.1f} per 100 throws in games 7-10,
+  {ordn(nd_rank)} of {dq_n} and about the league middle ({nd_med:+.1f}). Early in the season it was {nodrop['first']:+.1f}. So through Week {CHART_WK} he's still been less
+  accurate than his hot start, but closer to average than the raw numbers say. Week 12 at Kansas City, his worst game ({games.set_index('week').cpoe[12]:+.1f}), isn't charted yet.
+- **Keon Coleman** caught {int(kc[('rec', 'first')])} of {int(kc[('tgt', 'first')])} targets for {int(kc[('yds', 'first')])} yards in the first 6 games, and {int(kc[('rec', 'mid')])} of {int(kc[('tgt', 'mid')])} for {int(kc[('yds', 'mid')])} since,
+  the biggest drop in yards of any of his targets. That isn't drops (FTN charts him with {coleman_drops}); the throws to him just stopped connecting. Small samples.
+- **His risky throws ticked up only slightly:** FTN charted {int(ftn.iw['first'])} of his first {int(ftn.att['first'])} throws as ones that should have been intercepted
+  ({ftn.iw['first'] / ftn.att['first']:.1%}), and {int(ftn.iw['mid'])} of {int(ftn.att['mid'])} in games 7-10 ({ftn.iw['mid'] / ftn.att['mid']:.1%}). A single throw moves that by almost a point.
 
 ## How we checked it
 
@@ -359,14 +392,15 @@ game-by-game rows. Drops, risky throws and pressure come from charting services 
   League: QBs with 100+ attempts in 2026 Weeks 8-12 (n {cp_n}), median {lg.cpoe.median():+.2f}.
 - Runs: `rusher_player_id` = Allen with `rush` = 1 (excluding `qb_kneel`) or `qb_scramble` = 1; usual = mean per qualifying game 2020-25.
   League pressure: sum of PFR `times_pressured` / dropbacks across 2026 QB games with at least one pressure, Weeks 1-{CHART_WK}.
+- Drop-adjusted: nflverse `cpoe` mean on attempts with FTN `is_drop` != 1; league = QBs with 80+ attempts in 15+ dropback games, Weeks 8-{CHART_WK} (n {dq_n}).
 - Interception-worthy and drops: FTN `is_interception_worthy`, `is_drop` (through Week {CHART_WK}). Pressure: PFR `times_pressured` / dropbacks (through Week {CHART_WK}).
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Where Allen's slump comes from",
-        "big": [[f"{F.pct:.0%} to {M.pct:.0%}", "Josh Allen's completion rate, first 6 games to games 7-11, throwing just as deep"],
+        "big": [[f"{F.pct:.0%} to {M.pct:.0%}", "Josh Allen's completion rate, first 6 games to games 7-11, throwing just as deep; his receivers' drops more than doubled"],
                 [f"{int(F.ints)} to {int(M.ints)}", f"his interceptions; {int(dsh[('ints', 'mid')])} of the {int(M.ints)} since came on short throws, where he had none early"]],
-        "note": f"Not pressure (19% to 20%) or shorter throws: since Week 8 he ranks {cp_rank}th of {cp_n} quarterbacks (100+ throws) in completing passes compared with how hard they were.",
+        "note": f"Not pressure ({press['first']:.0%} to {press['mid']:.0%}) or shorter throws: fewer passes are being caught, partly his misses and partly drops, and he's scrambling far less.",
     }, indent=1))
     print(md)
     return dict(F=F, M=M)

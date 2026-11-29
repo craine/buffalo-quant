@@ -6,12 +6,49 @@
    "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
    "at_utc": "2026-11-29T16:05:28Z",
    "notes": "All numbers pinned; decomposition sums to total drop in code; box totals = game rows; charts checked visually (placement title corrected, runs legend moved); charting sources limited to Wk 11 and labeled"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
+   "at_utc": "2026-11-29T16:10:47Z",
+   "notes": "All numbers reproduce independently (box, games, decomposition sums to -0.296, placement, runs, PFR pressure, cpoe 18/19, FTN, Coleman). Blocking: lede/hero/dek say he's missing throws, but through Wk 11 drops are 7.6% of his throws (2nd-highest of 23) and drop-removed cpoe is +3.6 (14th of 23, median +3.9). Also 7-vs-7 risky-throw overclaim, 'stopped scrambling' title, YPA used for completions, hard-coded hero 19%/20%, clipped placement title, no sample size on chart 3.",
+   "report": "2026-11-29-allen-breakdown-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
+   "at_utc": "2026-11-29T16:10:47Z",
+   "notes": "No rejected phrases or betting language. Needs: placement chart title clipped; points-added unit never explained with a real example; 'pts' collides with points; 2020-25 columns are 6-season totals unlabeled; 'stopped scrambling' title; red/blue meaning conflicts across charts; FTN unexplained; dek wording.",
+   "report": "2026-11-29-allen-breakdown-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "2e8650e848b86690c4e6ed11df4c2094e5eb6d1a241405af48ec4d1f4f47dd75",
+   "at_utc": "2026-11-29T16:13:21Z",
+   "notes": "r2: reframed around drops (league drop rank, drop-adjusted cpoe pinned); explainer with the Wk 8 BAL pick, which FTN charts as a drop (asserted); all Quant/Editor fixes; chart 3 single color, new title, sample sizes; placement title shortened; hero built from values; ordn"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "2e8650e848b86690c4e6ed11df4c2094e5eb6d1a241405af48ec4d1f4f47dd75",
+  "at_utc": "2026-11-29T16:13:21Z",
+  "notes": "r2: reframed around drops (league drop rank, drop-adjusted cpoe pinned); explainer with the Wk 8 BAL pick, which FTN charts as a drop (asserted); all Quant/Editor fixes; chart 3 single color, new title, sample sizes; placement title shortened; hero built from values; ordn"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
-  "at_utc": "2026-11-29T16:05:28Z",
-  "notes": "All numbers pinned; decomposition sums to total drop in code; box totals = game rows; charts checked visually (placement title corrected, runs legend moved); charting sources limited to Wk 11 and labeled"
+  "at_utc": "2026-11-29T16:10:47Z",
+  "notes": "All numbers reproduce independently (box, games, decomposition sums to -0.296, placement, runs, PFR pressure, cpoe 18/19, FTN, Coleman). Blocking: lede/hero/dek say he's missing throws, but through Wk 11 drops are 7.6% of his throws (2nd-highest of 23) and drop-removed cpoe is +3.6 (14th of 23, median +3.9). Also 7-vs-7 risky-throw overclaim, 'stopped scrambling' title, YPA used for completions, hard-coded hero 19%/20%, clipped placement title, no sample size on chart 3.",
+  "report": "2026-11-29-allen-breakdown-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "3d6002ca12d7039d9a2731f1b4956f084e8fe595c30fca1c84e9da379914c5bb",
+  "at_utc": "2026-11-29T16:10:47Z",
+  "notes": "No rejected phrases or betting language. Needs: placement chart title clipped; points-added unit never explained with a real example; 'pts' collides with points; 2020-25 columns are 6-season totals unlabeled; 'stopped scrambling' title; red/blue meaning conflicts across charts; FTN unexplained; dek wording.",
+  "report": "2026-11-29-allen-breakdown-editor.md"
  }
 }

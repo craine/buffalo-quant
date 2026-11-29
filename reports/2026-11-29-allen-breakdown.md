@@ -1,18 +1,24 @@
-# Where Josh Allen's slump comes from: missed short throws, the middle of the field and interceptions
+# Where Josh Allen's slump comes from: fewer catches, interceptions on short throws and almost no scrambling
 
-**Josh Allen's pass plays went from worth +0.27 points each in his first 6 games to -0.02 in games 7-11. It isn't pressure
-and it isn't a change in how deep he throws. He's missing throws he usually makes: he completed 66.7% of his passes
-early and 59.2% since, and since Week 8 he ranks 18th of the 19 quarterbacks with 100+ throws in completing passes compared with how
-hard they were. Interceptions cost the most: 4 in the first 6 games, 7 since, 4 of them on short throws, where he had none before.**
+**Josh Allen's passing went from a big help to breaking even: +0.27 points added per pass play in his first 6 games, -0.02 in
+games 7-11. It isn't pressure and it isn't a change in how deep he throws. Fewer of his passes are being caught: 66.7% early, 59.2% since,
+18th of the 19 quarterbacks with 100+ throws since Week 8 once you account for how hard the throws were. Through Week 11, a lot
+of that is his receivers: they dropped 7.6% of his throws, the 2nd-highest rate in the league over those weeks.
+He's also scrambling far less. Interceptions cost the most: 4 in the first 6 games, 7 since, 4 of them on short throws, where he had none before.**
 
 ![Where Allen's 0.30 points per pass play went: interceptions first, then everything else](allen-breakdown-nov29-points.png)
 
+Every pass play changes how many points Buffalo's drive is likely to produce. A completion on 3rd-and-8 raises it; a sack or an
+interception lowers it. His first-quarter interception against Baltimore in Week 8, a short pass his receiver dropped into a
+defender's hands, cost Buffalo 4.4. Average that over all his pass
+plays (throws, sacks and scrambles) and you get **points added per pass play**. About +0.20 is excellent; zero means his passing broke even.
+
 ## The box score
 
-| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 | Allen 2020-25, games 7-11 |
+| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 (all 6 seasons added up) | Allen 2020-25, games 7-11 (all 6 seasons added up) |
 |---|---|---|---|---|
 | Completions / attempts | 114/171 (66.7%) | 90/152 (59.2%) | 67.2% | 67.2% |
-| Completion rate vs. expected | +5.1 pts | -5.0 pts | +4.6 pts | +3.0 pts |
+| Completion rate vs. expected (per 100 throws) | +5.1 | -5.0 | +4.6 | +3.0 |
 | Yards per attempt | 8.8 | 7.3 | 7.8 | 7.6 |
 | Touchdowns / interceptions | 9 / 4 | 5 / 7 | 82 / 21 | 46 / 34 |
 | Sacks | 12 | 11 | 56 | 61 |
@@ -25,11 +31,11 @@ hard they were. Interceptions cost the most: 4 in the first 6 games, 7 since, 4 
 +5 means he hits 5 more of every 100 than an average passer would. The middle quarterback of those 19 since Week 8 is at +1.3.
 
 Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: 82 and 21 early, 46 and 34 in games 7-11,
-with his completion rate unchanged. This year has that, plus something new: his accuracy fell off.
+with his completion rate unchanged. This year has that, plus something new: far fewer of his throws are being caught, and through Week 11 much of that is drops.
 
 ## Game by game
 
-| Week | Opponent | Comp/Att | Yards | TD | INT | Sacks | Scrambles | Completion vs. expected | Points per pass play |
+| Week | Opponent | Comp/Att | Yards | TD | INT | Sacks | Scrambles | Completion rate vs. expected (per 100 throws) | Points added per pass play |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | HOU | 20/29 | 334 | 2 | 0 | 2 | 1 | +8.1 | +0.43 |
 | 2 | DET | 20/31 | 248 | 3 | 0 | 2 | 5 | +5.7 | +0.44 |
@@ -50,19 +56,19 @@ Every pass play's value comes from what happened on it. Add up the value of each
 pieces add up to his total. Between the two stretches:
 
 - **Interceptions: -0.10.** 4 became 7, on fewer pass plays. The biggest single piece.
-- **Completions: -0.07.** 114 completions became 90, and they gained less (8.8 yards per attempt to 7.3).
-- **Scrambles: -0.06.** He ran 17 times on called passes early and 6 times since. Those runs were worth points.
+- **Completions: -0.07.** 114 completions became 90, and they gained less (13.2 yards per catch to 12.3).
+- **Scrambles: -0.06.** He ran 17 times on called passes early and 6 times since. Those runs were a big help: each was worth about 1.0 point to Buffalo's drive early in the season.
 - **Incompletions: -0.06.** 53 became 55, on fewer throws, so more of his throws fell incomplete.
 - **Sacks: 0.00.** No change: 12 and 11.
 
 ## Where on the field
 
-![Where Allen threw: short throws to the left and over the middle turned from gains to losses](allen-breakdown-nov29-placement.png)
+![Allen's short throws to the left and over the middle went from helping to hurting](allen-breakdown-nov29-placement.png)
 
 Each box is one part of the field: how deep past the line of scrimmage the ball was thrown, and to which side.
 
 - **Short throws (0-9 yards past the line)** went from +0.25 points per throw to -0.13. He threw about as many
-  (71 and 73), but 4 were intercepted, after none in the first 6 games.
+  (71 and 73), but 4 were intercepted, after none in the first 6 games. One of them is the Baltimore pick above.
 - **The middle of the field** went from +0.50 per throw, his best area, to -0.22, with 4 interceptions on 32 throws.
 - **Deep balls (20+ yards)** fell from +0.71 to +0.23 per throw but still help.
 - **The red zone:** 5 touchdowns and 0 interceptions on 34 pass plays inside the 20 early; 2 and 2 on 22 since.
@@ -71,7 +77,7 @@ These are small groups of throws (none above 80), so treat each row as a directi
 
 ## Pressure and running
 
-![Allen isn't under more pressure. He has stopped scrambling.](allen-breakdown-nov29-pressure-runs.png)
+![Allen isn't under more pressure. He's scrambling far less.](allen-breakdown-nov29-pressure-runs.png)
 
 - **Pressure.** Pro Football Reference charted him under pressure on 19% of dropbacks in the first 6 games and 20% in
   games 7-10 (Week 12 isn't charted yet). The league rate this season is 23%. He has been pressured less than an average quarterback in both stretches.
@@ -85,12 +91,17 @@ These are small groups of throws (none above 80), so treat each row as a directi
 - **Throwing shorter or safer.** His average throw traveled 8.9 yards past the line early and 8.8 since, and he threw deep just as often.
 - **Sacks.** 12 and 11.
 
-## Some of it is on the receivers
+## A lot of it is on the receivers
 
-- **Keon Coleman** caught 19 of 24 targets for 293 yards in the first 6 games, and 7 of 17 for 54 since, the biggest drop in yards of any of his targets.
-- **Drops** went from 6 on 171 throws to 10 on 131 in games 7-10, by FTN's charting.
-- But the throws themselves got riskier too: FTN charted 7 of his first 171 throws as ones that should have been intercepted
-  (4.1%), and 7 of 131 in games 7-10 (5.3%).
+- **Drops** went from 6 on 171 throws to 10 on 131 in games 7-10, by FTN, a service that charts every play:
+  7.6% of his throws, the 2nd-highest rate of 23 quarterbacks over Weeks 8-11 (the middle one: 3.8%).
+- **Take the dropped balls out** and his completion rate vs. expected goes from -2.7 to +3.6 per 100 throws in games 7-10,
+  14th of 23 and about the league middle (+3.9). Early in the season it was +7.8. So through Week 11 he's still been less
+  accurate than his hot start, but closer to average than the raw numbers say. Week 12 at Kansas City, his worst game (-19.5), isn't charted yet.
+- **Keon Coleman** caught 19 of 24 targets for 293 yards in the first 6 games, and 7 of 17 for 54 since,
+  the biggest drop in yards of any of his targets. That isn't drops (FTN charts him with 0); the throws to him just stopped connecting. Small samples.
+- **His risky throws ticked up only slightly:** FTN charted 7 of his first 171 throws as ones that should have been intercepted
+  (4.1%), and 7 of 131 in games 7-10 (5.3%). A single throw moves that by almost a point.
 
 ## How we checked it
 
@@ -107,4 +118,5 @@ game-by-game rows. Drops, risky throws and pressure come from charting services 
   League: QBs with 100+ attempts in 2026 Weeks 8-12 (n 19), median +1.29.
 - Runs: `rusher_player_id` = Allen with `rush` = 1 (excluding `qb_kneel`) or `qb_scramble` = 1; usual = mean per qualifying game 2020-25.
   League pressure: sum of PFR `times_pressured` / dropbacks across 2026 QB games with at least one pressure, Weeks 1-11.
+- Drop-adjusted: nflverse `cpoe` mean on attempts with FTN `is_drop` != 1; league = QBs with 80+ attempts in 15+ dropback games, Weeks 8-11 (n 23).
 - Interception-worthy and drops: FTN `is_interception_worthy`, `is_drop` (through Week 11). Pressure: PFR `times_pressured` / dropbacks (through Week 11).
