@@ -13,12 +13,49 @@
    "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
    "at_utc": "2026-11-29T15:38:44Z",
    "notes": "Chart replaced per Charlie: story's scatter redone with every season's worst games 7-11 game dropped; Allen 2026 with/without KC; labels checked visually"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
+   "at_utc": "2026-11-29T15:41:34Z",
+   "notes": "All numbers reproduce independently (91/79/90%, +0.04 on 143, fair expect +0.24, resid -0.20, n 196, KC weather text). Fail: headline/dek/hero say dip 'smaller/shrinks' but fair shortfall is -0.20 vs -0.18 with KC; chart clips 5 of 196 seasons (ylim 0.5); '86% call' not yet logged. Fixes in report.",
+   "report": "2026-11-29-allen-exkc-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
+   "at_utc": "2026-11-29T15:41:45Z",
+   "notes": "Lead and fair-version framing good; no body jargon; no rejected phrases; /analysis/ link to josh-allen-midseason-dip.html works. Fail: 'dip smaller/shrinks' in headline/dek/hero; hero line 2 and table rows don't stand alone; y-axis 'minus worst game' reads as subtraction; '2026 with KC' dot on a worst-dropped axis. Exact edits in report.",
+   "report": "2026-11-29-allen-exkc-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+   "at_utc": "2026-11-29T15:42:33Z",
+   "notes": "r2: all round-1 fixes applied verbatim (dip wording, ylim 0.9 shows all 196 dots, forecast not call, labels/table/hero/dek), plus Q4 typical +0.08 -> +0.16 and the 0.20 vs 0.18 gap, both pinned; chart checked"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "1d798eab291d0bf424702dd59c8e6409a34690eef810c64fd431de662f88d9a6",
+  "at_utc": "2026-11-29T15:42:33Z",
+  "notes": "r2: all round-1 fixes applied verbatim (dip wording, ylim 0.9 shows all 196 dots, forecast not call, labels/table/hero/dek), plus Q4 typical +0.08 -> +0.16 and the 0.20 vs 0.18 gap, both pinned; chart checked"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
-  "at_utc": "2026-11-29T15:38:44Z",
-  "notes": "Chart replaced per Charlie: story's scatter redone with every season's worst games 7-11 game dropped; Allen 2026 with/without KC; labels checked visually"
+  "at_utc": "2026-11-29T15:41:34Z",
+  "notes": "All numbers reproduce independently (91/79/90%, +0.04 on 143, fair expect +0.24, resid -0.20, n 196, KC weather text). Fail: headline/dek/hero say dip 'smaller/shrinks' but fair shortfall is -0.20 vs -0.18 with KC; chart clips 5 of 196 seasons (ylim 0.5); '86% call' not yet logged. Fixes in report.",
+  "report": "2026-11-29-allen-exkc-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "36f87022810092bd439f366e19491d51012886fb85fae2896556aabd4819ad04",
+  "at_utc": "2026-11-29T15:41:45Z",
+  "notes": "Lead and fair-version framing good; no body jargon; no rejected phrases; /analysis/ link to josh-allen-midseason-dip.html works. Fail: 'dip smaller/shrinks' in headline/dek/hero; hero line 2 and table rows don't stand alone; y-axis 'minus worst game' reads as subtraction; '2026 with KC' dot on a worst-dropped axis. Exact edits in report.",
+  "report": "2026-11-29-allen-exkc-editor.md"
  }
 }
