@@ -7,6 +7,8 @@ Reads only committed files: reports/schedule/upcoming.json (scripts/build_schedu
 import html
 import json
 import re
+import shutil
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -59,6 +61,9 @@ CSS = """
 .rc-table{min-width:760px;border-top:2px solid var(--ink)}
 .rc-r{display:grid;grid-template-columns:70px 110px minmax(0,1fr) 64px 170px 84px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .rc-r .res{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}.rc-r .res.hit{color:var(--navy)}.rc-r .res.miss{color:var(--red)}.rc-r .res.open{color:#4B5563}
+.nn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:14px}
+.nn-fig{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.nn-fig img{width:100%;height:auto;border-radius:10px;display:block}.nn-fig:hover span{text-decoration:underline}
 .rc-r small{display:block;color:#4B5563;font-size:12.5px}
 .rc-big{white-space:nowrap}@media(max-width:600px){.rc-trio .rc-big{font-size:22px}.rc-trio>div{padding:12px 10px}}
 """
@@ -107,6 +112,38 @@ def _team(a):
 
 def _title(texts, slug):
     return re.match(r"# (.+)", texts[slug]).group(1)
+
+
+def share_images(articles):
+    """[(article, png file name)] newest first: stories with a "Number of the Night" image in reports/share/."""
+    out = []
+    for a in articles:
+        f = ROOT / "reports" / "share" / f"{Path(a[1]).stem}.png"
+        if f.exists():
+            out.append((a, f.name))
+    return out
+
+
+def copy_share_images(site, articles):
+    d = site / "numbers"
+    d.mkdir(exist_ok=True)
+    for a, name in share_images(articles):
+        shutil.copy(ROOT / "reports" / "share" / name, d / name)
+
+
+def _night_fig(a, name, texts, up=""):
+    alt = html.escape(f"Number of the Night: {_title(texts, a[0])}")
+    return (f'<a class="nn-fig" href="{up}analysis/{a[0]}.html"><img src="{up}numbers/{name}" alt="{alt}" width="1200" height="675" loading="lazy">'
+            f'<span>{html.escape(_title(texts, a[0]))}</span></a>')
+
+
+def build_numbers(articles, texts, page, site):
+    copy_share_images(site, articles)
+    figs = "".join(_night_fig(a, n, texts, "../") for a, n in share_images(articles))
+    body = ('<div class="kicker">Number of the Night</div><h1>One number from every game</h1>'
+            '<p class="dek">The stat that told the story, from each of our recaps. Every number comes from the story it links to.</p>'
+            f'<div class="nn-grid">{figs or "<p>None yet.</p>"}</div>')
+    (site / "numbers" / "index.html").write_text(page("Number of the Night | Buffalo Quant Desk", body, "", 1))
 
 
 def _call_for(m, game):
@@ -195,6 +232,14 @@ def build_home(articles, texts, m, page, site):
                 f'<span class="gd-up" style="color:#4B5563">After that</span></span></div>'
                 f'<h2>{html.escape(_matchup(other))}</h2><p style="margin:0;color:#374151">{_when(other["start_utc"])}</p>{last_line}</article>')
 
+    latest = {}
+    for a, name in share_images(articles):
+        latest.setdefault(_team(a), (a, name))
+    night = ""
+    if latest:
+        night = ('<section><div class="shead"><h2>Number of the Night</h2><a href="numbers/">Every one &rarr;</a></div>'
+                 '<div class="nn-grid">' + "".join(_night_fig(a, n, texts) for t in ("Bills", "Sabres") if t in latest for a, n in [latest[t]])
+                 + '</div></section>')
     cols = ""
     for t in ("Bills", "Sabres"):
         recaps = [_art_date(a) for a in articles if _team(a) == t and "postgame" in a[0]]
@@ -212,6 +257,7 @@ def build_home(articles, texts, m, page, site):
           f"if(t&&w){{t.textContent=g.title;w.textContent=g.when;}}}})();</script>")
     body = f"""{top}{strip}<div class="wrap">
 <section><div class="gd-row">{last_html}{side}</div></section>
+{night}
 <section><div class="shead"><h2>Latest</h2><a href="analysis/">All {len(articles)} stories &rarr;</a></div><div class="gd-cols">{cols}</div></section>
 <section class="gd-box gd-tools"><div><b style="font-size:18px">Look up any player</b><div style="color:#4B5563">Player cards for NHL and NFL players, updated after each game.</div></div>
 <div><a class="gd-btn" href="cards/index.html">NHL player cards</a><a class="gd-btn" href="cards/nfl/index.html">NFL player cards</a></div></section>

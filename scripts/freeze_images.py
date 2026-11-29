@@ -29,6 +29,9 @@ def story_images():
         md, hero = a[1], a[-1]
         text = (ROOT / "reports" / md).read_text()
         imgs = set(re.findall(r"\]\(([^)\s]+\.png)\)", text)) | ({hero} if hero else set())
+        share = f"share/{Path(md).stem}.png"   # the story's "Number of the Night" image, shown on the home page and /numbers/
+        if (ROOT / "reports" / share).exists():
+            imgs.add(share)
         for im in imgs:
             out.setdefault(im, []).append(md)
     return out
