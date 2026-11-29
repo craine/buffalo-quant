@@ -15,22 +15,26 @@ plays (throws, sacks and scrambles) and you get **points added per pass play**. 
 
 ## The box score
 
-| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 (all 6 seasons added up) | Allen 2020-25, games 7-11 (all 6 seasons added up) |
+| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6: average season (6-season total) | Allen 2020-25, games 7-11: average season (6-season total) |
 |---|---|---|---|---|
-| Completions / attempts | 114/171 (66.7%) | 90/152 (59.2%) | 67.2% | 67.2% |
+| Completions / attempts | 114/171 (66.7%) | 90/152 (59.2%) | 136.8/203.5 (67.2%) | 115.5/171.8 (67.2%) |
 | Completion rate vs. expected (per 100 throws) | +5.1 | -5.0 | +4.6 | +3.0 |
 | Yards per attempt | 8.8 | 7.3 | 7.8 | 7.6 |
-| Touchdowns / interceptions | 9 / 4 | 5 / 7 | 82 / 21 | 46 / 34 |
-| Sacks | 12 | 11 | 56 | 61 |
-| Scrambles | 17 | 6 | 102 | 74 |
+| Touchdowns / interceptions | 9 / 4 | 5 / 7 | 13.7 / 3.5 (82 / 21) | 7.7 / 5.7 (46 / 34) |
+| Sacks | 12 | 11 | 9.3 (56) | 10.2 (61) |
+| Scrambles | 17 | 6 | 17.0 (102) | 12.3 (74) |
 | Average throw depth (yards past the line) | 8.9 | 8.8 | 8.5 | 7.9 |
 | Third-down conversions | 45% of 49 | 39% of 51 | 47% | 41% |
 | Points added per pass play | +0.27 | -0.02 | +0.27 | +0.14 |
 
+Allen's 2020-25 counts are per average season: his games 7-11 in a typical year are the same five-game stretch as this year's, so they
+compare directly. Rates (percentages, per-throw numbers) cover all six seasons together.
+
 "Completion rate vs. expected" compares each throw with how often throws like it (how far it traveled, where it was thrown, the down and distance) are caught.
 +5 means he hits 5 more of every 100 than an average passer would. The middle quarterback of those 19 since Week 8 is at +1.3.
 
-Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: 82 and 21 early, 46 and 34 in games 7-11,
+Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: in an average season, 13.7 touchdowns and 3.5 interceptions
+in his first 6 games, 7.7 and 5.7 in games 7-11,
 with his completion rate unchanged. This year has that, plus something new: far fewer of his throws are being caught, and through Week 11 much of that is drops.
 
 ## Game by game

@@ -161,6 +161,8 @@ def main():
     assert pin(M[["att", "comp", "pct", "yds", "ypa", "td", "ints", "sacks", "scr", "adot", "cpoe", "epa", "third"]]) == \
         (152, 90, 0.592, 1104, 7.263, 5, 7, 11, 6, 8.842, -5.032, -0.021, 0.392)
     U1, U2 = usual.loc["first"], usual.loc["mid"]
+    NS = al[al.season.between(2020, 2025)].season.nunique()   # seasons in the 'usual' columns
+    assert NS == 6
     assert pin(U1[["pct", "ypa", "td", "ints", "cpoe", "scr", "att"]]) == (0.672, 7.819, 82, 21, 4.615, 102, 1221)
     assert pin(U2[["pct", "ypa", "td", "ints", "cpoe", "scr", "att"]]) == (0.672, 7.626, 46, 34, 3.015, 74, 1031)
     assert pin(chg[TYPES]) == (-0.101, -0.071, -0.065, -0.057, -0.002) and round(total_chg, 3) == -0.296
@@ -301,22 +303,26 @@ plays (throws, sacks and scrambles) and you get **points added per pass play**. 
 
 ## The box score
 
-| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6 (all 6 seasons added up) | Allen 2020-25, games 7-11 (all 6 seasons added up) |
+| | 2026, first 6 games | 2026, games 7-11 | Allen 2020-25, first 6: average season (6-season total) | Allen 2020-25, games 7-11: average season (6-season total) |
 |---|---|---|---|---|
-| Completions / attempts | {int(F.comp)}/{int(F.att)} ({F.pct:.1%}) | {int(M.comp)}/{int(M.att)} ({M.pct:.1%}) | {U1.pct:.1%} | {U2.pct:.1%} |
+| Completions / attempts | {int(F.comp)}/{int(F.att)} ({F.pct:.1%}) | {int(M.comp)}/{int(M.att)} ({M.pct:.1%}) | {U1.comp / NS:.1f}/{U1.att / NS:.1f} ({U1.pct:.1%}) | {U2.comp / NS:.1f}/{U2.att / NS:.1f} ({U2.pct:.1%}) |
 | Completion rate vs. expected (per 100 throws) | {F.cpoe:+.1f} | {M.cpoe:+.1f} | {U1.cpoe:+.1f} | {U2.cpoe:+.1f} |
 | Yards per attempt | {F.ypa:.1f} | {M.ypa:.1f} | {U1.ypa:.1f} | {U2.ypa:.1f} |
-| Touchdowns / interceptions | {int(F.td)} / {int(F.ints)} | {int(M.td)} / {int(M.ints)} | {int(U1.td)} / {int(U1.ints)} | {int(U2.td)} / {int(U2.ints)} |
-| Sacks | {int(F.sacks)} | {int(M.sacks)} | {int(U1.sacks)} | {int(U2.sacks)} |
-| Scrambles | {int(F.scr)} | {int(M.scr)} | {int(U1.scr)} | {int(U2.scr)} |
+| Touchdowns / interceptions | {int(F.td)} / {int(F.ints)} | {int(M.td)} / {int(M.ints)} | {U1.td / NS:.1f} / {U1.ints / NS:.1f} ({int(U1.td)} / {int(U1.ints)}) | {U2.td / NS:.1f} / {U2.ints / NS:.1f} ({int(U2.td)} / {int(U2.ints)}) |
+| Sacks | {int(F.sacks)} | {int(M.sacks)} | {U1.sacks / NS:.1f} ({int(U1.sacks)}) | {U2.sacks / NS:.1f} ({int(U2.sacks)}) |
+| Scrambles | {int(F.scr)} | {int(M.scr)} | {U1.scr / NS:.1f} ({int(U1.scr)}) | {U2.scr / NS:.1f} ({int(U2.scr)}) |
 | Average throw depth (yards past the line) | {F.adot:.1f} | {M.adot:.1f} | {U1.adot:.1f} | {U2.adot:.1f} |
 | Third-down conversions | {pct(F.third)} of {int(F.third_n)} | {pct(M.third)} of {int(M.third_n)} | {pct(U1.third)} | {pct(U2.third)} |
 | Points added per pass play | {pc(F.epa)} | {pc(M.epa)} | {pc(U1.epa)} | {pc(U2.epa)} |
 
+Allen's 2020-25 counts are per average season: his games 7-11 in a typical year are the same five-game stretch as this year's, so they
+compare directly. Rates (percentages, per-throw numbers) cover all six seasons together.
+
 "Completion rate vs. expected" compares each throw with how often throws like it (how far it traveled, where it was thrown, the down and distance) are caught.
 +5 means he hits 5 more of every 100 than an average passer would. The middle quarterback of those {cp_n} since Week 8 is at {lg.cpoe.median():+.1f}.
 
-Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: {int(U1.td)} and {int(U1.ints)} early, {int(U2.td)} and {int(U2.ints)} in games 7-11,
+Allen's usual midseason dip (2020-25) is touchdowns turning into interceptions: in an average season, {U1.td / NS:.1f} touchdowns and {U1.ints / NS:.1f} interceptions
+in his first 6 games, {U2.td / NS:.1f} and {U2.ints / NS:.1f} in games 7-11,
 with his completion rate unchanged. This year has that, plus something new: far fewer of his throws are being caught, and through Week {CHART_WK} much of that is drops.
 
 ## Game by game

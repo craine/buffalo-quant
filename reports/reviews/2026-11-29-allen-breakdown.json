@@ -76,13 +76,20 @@
    "at_utc": "2026-11-29T16:15:09Z",
    "notes": "Clean clone of 66e68569 with data/ symlinked; generator exit 0 with all pins/asserts; md, hero.json and all three PNGs byte-identical to commit and working tree.",
    "report": "2026-11-29-allen-breakdown-final.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "ee7c2977df541c292c5ee3383ee9a6af01ec31dba127ded6f73303dc6303718d",
+   "at_utc": "2026-11-29T16:47:50Z",
+   "notes": "r4 (Charlie): 2020-25 box-score columns now average season (total/6) with 6-season totals in parentheses; usual-dip sentence per season; note explaining the columns. Charts and hero unchanged."
   }
  ],
  "self": {
   "verdict": "pass",
-  "sha256": "c3b6129a5078ba878dbf8cec7959b91b18a14e117f081d0ec468eadb8734871e",
-  "at_utc": "2026-11-29T16:14:36Z",
-  "notes": "r3: headline 'far fewer scrambles', hero 'drop rate more than doubled' (ratio asserted > 2), scrambles 'fell by more than half' (asserted)"
+  "sha256": "ee7c2977df541c292c5ee3383ee9a6af01ec31dba127ded6f73303dc6303718d",
+  "at_utc": "2026-11-29T16:47:50Z",
+  "notes": "r4 (Charlie): 2020-25 box-score columns now average season (total/6) with 6-season totals in parentheses; usual-dip sentence per season; note explaining the columns. Charts and hero unchanged."
  },
  "quant": {
   "verdict": "pass",
