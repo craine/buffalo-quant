@@ -60,6 +60,30 @@
    "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
    "at_utc": "2026-11-30T18:54:25Z",
    "notes": "r3: editor's optional seed-chart footer note applied (4 seed was a wild card before 2002); only the seed PNG changes"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
+   "at_utc": "2026-11-30T18:54:57Z",
+   "notes": "Round 3: only the seed-chart footer changed; claim correct (pre-2002 4 seeds were wild cards, pinned in code); no numbers changed",
+   "report": "2026-11-30-nfl-super-bowl-paths-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
+   "at_utc": "2026-11-30T18:54:58Z",
+   "notes": "Round 3: seed chart footer wild-card note renders cleanly; chart now stands alone",
+   "report": "2026-11-30-nfl-super-bowl-paths-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
+   "at_utc": "2026-11-30T18:54:58Z",
+   "notes": "Clean clone of f4792b67 regenerated: md, both PNGs, hero.json byte-identical; seed tests pass",
+   "report": "2026-11-30-nfl-super-bowl-paths-final.md"
   }
  ],
  "self": {
@@ -71,22 +95,22 @@
  "quant": {
   "verdict": "pass",
   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
-  "at_utc": "2026-11-30T18:53:59Z",
-  "notes": "Round 2: all blockers fixed; wild cards 8/6, 4-seed 5/48 since 2002, bubble 62/48 (7-4 86/51, 6-5 44/43), contender No.1-seed 27/30, 10-1 by seed 7/15 vs 3/10 all match independent queries; divisional check pins 1v2 from 1999",
+  "at_utc": "2026-11-30T18:54:57Z",
+  "notes": "Round 3: only the seed-chart footer changed; claim correct (pre-2002 4 seeds were wild cards, pinned in code); no numbers changed",
   "report": "2026-11-30-nfl-super-bowl-paths-quant.md"
  },
  "editor": {
   "verdict": "pass",
   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
-  "at_utc": "2026-11-30T18:54:00Z",
-  "notes": "Round 2: all round-1 edits applied; no jargon/rejected phrases/betting. Optional: seed chart footer could note 4 seed was a wild card before 2002",
+  "at_utc": "2026-11-30T18:54:58Z",
+  "notes": "Round 3: seed chart footer wild-card note renders cleanly; chart now stands alone",
   "report": "2026-11-30-nfl-super-bowl-paths-editor.md"
  },
  "final": {
   "verdict": "pass",
   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
-  "at_utc": "2026-11-30T18:54:00Z",
-  "notes": "Clean clone of 121ca224 regenerated: md, both PNGs, hero.json byte-identical; seed tests pass",
+  "at_utc": "2026-11-30T18:54:58Z",
+  "notes": "Clean clone of f4792b67 regenerated: md, both PNGs, hero.json byte-identical; seed tests pass",
   "report": "2026-11-30-nfl-super-bowl-paths-final.md"
  }
 }
