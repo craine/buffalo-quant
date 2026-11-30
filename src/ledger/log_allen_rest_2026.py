@@ -5,6 +5,7 @@ Claim: Allen's passing game is better for Buffalo over the rest of the 2026 regu
 Measured exactly as in the story: EPA per dropback (passes, sacks, scrambles; two-point tries excluded), games with 15+ dropbacks. Games 7-11: -0.021.
 Probability: the story's rest-of-season model (src/reports/allen_midseason_nov29.py).
 Resolves after the Bills' regular-season finale (vs. Jets, Jan. 10, 2027); the kickoff checked here is the next game's.
+Void if Allen plays no further regular-season game with 15+ dropbacks (Charlie's rule, Nov. 30, 2026).
 """
 from src.ledger.ledger import add_prediction, load_to_db
 from src.reports.allen_midseason_nov29 import main as story
@@ -24,7 +25,8 @@ def main():
         model_version="qb-window-ols-v0",
         notes=(f"forecast rest {s['fc']:+.3f} per dropback; OLS on {s['n15']} QB-seasons 2018-2025; similar seasons {s['sim']} "
                f"({s['sim_up']:.0%} rose); data through 2026 week 12; logged before {NEXT_GAME} kickoff; "
-               "resolves after the 2026 regular-season finale (2026_18_NYJ_BUF, 2027-01-10)"))
+               "resolves after the 2026 regular-season finale (2026_18_NYJ_BUF, 2027-01-10); "
+               "void if Allen plays no further 2026 regular-season game with 15+ dropbacks (Charlie, 2026-11-30)"))
     print(pid, f"{s['p_up']:.0%}")
     load_to_db()
 
