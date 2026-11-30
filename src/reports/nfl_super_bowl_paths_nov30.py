@@ -220,7 +220,7 @@ def main():
            f"Every NFL playoff team, {s.season.min()}-{LAST}, by its seed in its conference: how often it reached the Super Bowl, and how often it won it.",
            "x")
     fig.texts[-1].set_text(f"Source: seeds from nfldata standings (2002-{LAST}) and each season's Wikipedia playoff page (1990-2001), all checked against the\n"
-                           f"playoff bracket; results from nflverse. {len(s)} playoff teams, {s.season.nunique()} Super Bowls. Six playoff teams per conference 1990-2019, seven since 2020.")
+                           f"playoff bracket; results from nflverse. {len(s)} playoff teams, {s.season.nunique()} Super Bowls. Six playoff teams per conference 1990-2019, seven since 2020. Before 2002 the 4 seed was a wild card.")
     fig.savefig(OUT / PNG_SEED)
     plt.close(fig)
 
