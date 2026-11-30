@@ -19,6 +19,9 @@ from src.ledger.ledger import GRADE_COLS, GRADE_CSV, PRED_COLS, PRED_CSV, _read
 SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
+    ("sabres-same-record-as-last-year", "2026-11-30-sabres-same-record.md", "2026-11-30", "Sabres &middot; Playoff race",
+     "11-11-4 after 26 games, exactly like a year ago. Last year hot goaltending carried them to 109 points. This year's team also allows more chances. What it takes from here.",
+     "sabres-same-record-nov30-race.png"),
     ("josh-allen-slump-breakdown", "2026-11-29-allen-breakdown.md", "2026-11-29", "Bills &middot; Josh Allen",
      "Not pressure, not shorter throws: fewer of Allen's passes are being caught, partly his misses and partly his receivers' drops, and he's scrambling far less. Game by game, throw by throw.",
      "allen-breakdown-nov29-points.png"),
