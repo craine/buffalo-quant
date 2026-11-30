@@ -52,6 +52,30 @@
    "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
    "at_utc": "2026-11-30T17:30:20Z",
    "notes": "r3: Quant A/B and Editor 1-3 applied word for word; hero note, dek and share image updated"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+   "at_utc": "2026-11-30T17:30:44Z",
+   "notes": "R3 PASS: round-2 fixes A (best-finishing teams wording in lede, notes, hero, dek, share image) and B (method sentence) applied verbatim and supported; only text lines changed; numbers as verified in R2 (43%, EDM +21.4, BUF 6th-most, Draisaitl 25, Thompson 6th).",
+   "report": "2026-12-01-sabres-edm-pregame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+   "at_utc": "2026-11-30T17:30:44Z",
+   "notes": "R3 PASS: lede semicolons fixed, 'Edmonton's chances' fixed, notes points stand alone, hero/dek/share/chart read alone, no banned phrases or betting language.",
+   "report": "2026-12-01-sabres-edm-pregame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+   "at_utc": "2026-11-30T17:31:15Z",
+   "notes": "Clean clone of 657ad003 + shared data: generator (guard and all pins pass) and notes reproduce md, PNG, hero.json and notes byte-for-byte. Round-3 edits are wording only and don't break any number or claim.",
+   "report": "2026-12-01-sabres-edm-pregame-final.md"
   }
  ],
  "self": {
@@ -61,17 +85,24 @@
   "notes": "r3: Quant A/B and Editor 1-3 applied word for word; hero note, dek and share image updated"
  },
  "quant": {
-  "verdict": "fail",
-  "sha256": "041234805d4c46b79d71dbdee0a135b5f43038cb572196d29e9209010e1d9532",
-  "at_utc": "2026-11-30T17:29:24Z",
-  "notes": "R2 FAIL (text only): shot table now 427/427, every number re-derived and matching (43%, EDM 2.71/3.45/+21.4, BUF 6th-most, Draisaitl 25, Thompson 6th, Levi 15, goalie table, home/away handled correctly in generator and logger). Overclaim: 'Teams that finish as well as Edmonton has this season' (no first half that high; n=1 at 29 games) -> 'The best-finishing teams in the first half...'; hero/dek 'Teams that hot' -> 'The NHL's best finishers'; method sentence 'model never saw' inaccurate (refit includes 2025-26).",
+  "verdict": "pass",
+  "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+  "at_utc": "2026-11-30T17:30:44Z",
+  "notes": "R3 PASS: round-2 fixes A (best-finishing teams wording in lede, notes, hero, dek, share image) and B (method sentence) applied verbatim and supported; only text lines changed; numbers as verified in R2 (43%, EDM +21.4, BUF 6th-most, Draisaitl 25, Thompson 6th).",
   "report": "2026-12-01-sabres-edm-pregame-quant.md"
  },
  "editor": {
-  "verdict": "fail",
-  "sha256": "041234805d4c46b79d71dbdee0a135b5f43038cb572196d29e9209010e1d9532",
-  "at_utc": "2026-11-30T17:29:25Z",
-  "notes": "R2 FAIL (small edits): lede double semicolon; dangling 'Edmonton's' -> 'Edmonton's chances'; apply Quant wording. Round-1 edits landed; no banned phrases, no betting, notes points read alone.",
+  "verdict": "pass",
+  "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+  "at_utc": "2026-11-30T17:30:44Z",
+  "notes": "R3 PASS: lede semicolons fixed, 'Edmonton's chances' fixed, notes points stand alone, hero/dek/share/chart read alone, no banned phrases or betting language.",
   "report": "2026-12-01-sabres-edm-pregame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "a726ba36e2a798cb9a98063ae46eafe194d8edddd8839a6c253e05a315521de6",
+  "at_utc": "2026-11-30T17:31:15Z",
+  "notes": "Clean clone of 657ad003 + shared data: generator (guard and all pins pass) and notes reproduce md, PNG, hero.json and notes byte-for-byte. Round-3 edits are wording only and don't break any number or claim.",
+  "report": "2026-12-01-sabres-edm-pregame-final.md"
  }
 }
