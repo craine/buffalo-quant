@@ -36,6 +36,30 @@
    "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
    "at_utc": "2026-11-30T17:25:25Z",
    "notes": "r2b: rebuilt clean_nhl_shots_xg (13 Nov. 28 games were missing); added stale-table guard; re-pinned every changed value (ranks 6/6/14/8, league xGA 2.955, p 0.187, what-ifs 10/54/31/71%, 93-pt rate 0.608); 'doubles' replaced with computed value; 'nearly triples' asserted; reviewer's two wording notes applied"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+   "at_utc": "2026-11-30T17:28:32Z",
+   "notes": "Round 2 on 8dff1d8b after shot-table rebuild. Coverage check: 427/427 2026-27 games (and all past seasons) have shots. Every number re-derived independently: table, ranks (6th/6th/14th/8th-worst), league 2.955, 13.4%/2.2%, sim 18.7%, cut 92 (89-96), P(93)=0.608, what-ifs 10/54/31/71%, base rate 10/35, P0017. No blocking issues.",
+   "report": "2026-11-30-sabres-same-record-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+   "at_utc": "2026-11-30T17:28:32Z",
+   "notes": "Round 2: plain English, no rejected phrases or betting, all rows/bullets/bar labels stand alone, chart title is the takeaway; hero/share/dek say hot goaltending. Optional: 31% repeated in one bullet.",
+   "report": "2026-11-30-sabres-same-record-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+   "at_utc": "2026-11-30T17:28:38Z",
+   "notes": "Clean clone of 8dff1d8b with data/ symlinked; generator re-run, all pins pass; md, race PNG, what-if PNG and hero.json byte-identical to commit. Quant and Editor round 2 passed on this exact text.",
+   "report": "2026-11-30-sabres-same-record-final.md"
   }
  ],
  "self": {
@@ -45,17 +69,24 @@
   "notes": "r2b: rebuilt clean_nhl_shots_xg (13 Nov. 28 games were missing); added stale-table guard; re-pinned every changed value (ranks 6/6/14/8, league xGA 2.955, p 0.187, what-ifs 10/54/31/71%, 93-pt rate 0.608); 'doubles' replaced with computed value; 'nearly triples' asserted; reviewer's two wording notes applied"
  },
  "quant": {
-  "verdict": "fail",
-  "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
-  "at_utc": "2026-11-30T17:13:36Z",
-  "notes": "Numbers all reproduce independently (records, per-game table, ranks, sim 18.5%/cut 92, base rate 10/35, P0017). Fixes: 'a hot goalie' wrong (two goalies: Luukkonen +10.5, Lyon +10.8); '29-20-9 would do it' overclaims (93 pts makes it 65% of sims); PK goals need small-sample label (23 vs 8); headline 'takes' -> 'likely takes'; add 6v4/6v3 to shorthanded; base-rate wording.",
+  "verdict": "pass",
+  "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+  "at_utc": "2026-11-30T17:28:32Z",
+  "notes": "Round 2 on 8dff1d8b after shot-table rebuild. Coverage check: 427/427 2026-27 games (and all past seasons) have shots. Every number re-derived independently: table, ranks (6th/6th/14th/8th-worst), league 2.955, 13.4%/2.2%, sim 18.7%, cut 92 (89-96), P(93)=0.608, what-ifs 10/54/31/71%, base rate 10/35, P0017. No blocking issues.",
   "report": "2026-11-30-sabres-same-record-quant.md"
  },
  "editor": {
-  "verdict": "fail",
-  "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
-  "at_utc": "2026-11-30T17:13:36Z",
-  "notes": "No rejected phrases or betting. Fixes: 'finish at both ends' (variant of rejected good/bad end); 'hot goalie'->'hot goaltending'; what-if chart title and 'Both' bullet/bar don't stand alone; jargon in How we checked it (random seed, model's units); share image regen.",
+  "verdict": "pass",
+  "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+  "at_utc": "2026-11-30T17:28:32Z",
+  "notes": "Round 2: plain English, no rejected phrases or betting, all rows/bullets/bar labels stand alone, chart title is the takeaway; hero/share/dek say hot goaltending. Optional: 31% repeated in one bullet.",
   "report": "2026-11-30-sabres-same-record-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+  "at_utc": "2026-11-30T17:28:38Z",
+  "notes": "Clean clone of 8dff1d8b with data/ symlinked; generator re-run, all pins pass; md, race PNG, what-if PNG and hero.json byte-identical to commit. Quant and Editor round 2 passed on this exact text.",
+  "report": "2026-11-30-sabres-same-record-final.md"
  }
 }
