@@ -2,6 +2,7 @@ PY ?= python3
 .PHONY: ingest clean test report site all
 ingest:
 	$(PY) -m src.ingest.nflverse
+	$(PY) -m src.ingest.nfldata
 clean:
 	$(PY) -m src.clean.build
 test: site
