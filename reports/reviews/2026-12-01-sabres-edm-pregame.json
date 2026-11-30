@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
+   "at_utc": "2026-11-30T17:14:41Z",
+   "notes": "All numbers pinned; player ids verified by name; win_prob home-first (EDM home); distance definition aligned with Nov 30 story; chart checked; Edmonton history checked so the regression claim doesn't hide an exception; logger written, not run"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
+  "at_utc": "2026-11-30T17:14:41Z",
+  "notes": "All numbers pinned; player ids verified by name; win_prob home-first (EDM home); distance definition aligned with Nov 30 story; chart checked; Edmonton history checked so the regression claim doesn't hide an exception; logger written, not run"
+ }
+}
