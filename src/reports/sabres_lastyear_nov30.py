@@ -28,7 +28,7 @@ AS_OF, NEXT = "2026-11-28", "2026-11-29"
 SEASON, LAST, US = 20262027, 20252026, "BUF"
 PAST = (20232024, 20242025, 20252026)
 N_SIMS = 20000
-PP = ("5v4", "5v3", "4v3")
+PP = ("5v4", "5v3", "4v3", "6v4", "6v3")       # opponent on the power play, including with its goalie pulled
 GOLD, LIGHT = "#FFB81C", "#C9CDD4"
 
 
@@ -124,16 +124,21 @@ def main():
     r_otl = int(round(otl_rate * n_left))
     r_w = int(np.ceil((need - r_otl) / 2))
     r_l = n_left - r_w - r_otl
+    fin_pts = int(b.pts) + 2 * r_w + r_otl
+    at_fin = pts[:, ix] == fin_pts
+    p_at_fin = float(made[at_fin, ix].mean())
     nov15 = pd.read_csv(ROOT / "ledger" / "predictions.csv").set_index("id").loc["P0017"]
 
     # ---- what-ifs (rest of the season only; same seed in every run)
     off, de, lg, ratio = M.ratings(t, SEASON, NEXT)
     gk_goals = float(L2.gk)                                        # last year's run: goals a game saved above expected
     gk_adj = -gk_goals / (coef[1] * ratio)                         # the same goals expressed in the model's chances-against rating
-    cases = [("As things stand", None),
+    gk_now_adj = -float(A.gk) / (coef[1] * ratio)               # this season's goaltending (below average) held for the rest
+    cases = [("As things stand\n(average goaltending)", None),
+             ("Goaltending stays at\nthis season's level", {US: (0, gk_now_adj)}),
              ("Goaltending like last year's\nrun (games 27-82)", {US: (0, gk_adj)}),
              ("Scoring chances allowed cut\nto league average", {US: (0, lg - de[US])}),
-             ("Both", {US: (0, gk_adj + lg - de[US])})]
+             ("Both: hot goaltending and\nleague-average chances allowed", {US: (0, gk_adj + lg - de[US])})]
     wi = []
     for lab, adj in cases:
         tm, mk, pt_ = P.simulate(t, coef, p_ot, SEASON, NEXT, played, rem, div, n_sims=N_SIMS, adjust=adj)
@@ -154,6 +159,10 @@ def main():
     hist = pd.DataFrame(hist)
     near = hist[(hist.pct - b.pts / (2 * gp)).abs() <= 0.04]
     near_n, near_made = len(near), int(near.made.sum())
+    near_lo, near_hi = int(np.ceil((b.pts / (2 * gp) - 0.04) * 2 * gp)), int(np.floor((b.pts / (2 * gp) + 0.04) * 2 * gp))
+    ly_in_near = bool(((near.season == LAST) & (near.team == US) & (near.made == 1)).any())
+    sh_n = lambda games: int(u[u.game_id.isin(set(games.game_id)) & (u.opp == US) & u.strength.isin(PP)].goal.sum())
+    sh_goals_now, sh_goals_ly = sh_n(ty), sh_n(ly.head(gp))
 
     # ---- pins
     pin = lambda v: tuple(round(float(z), 3) for z in v)
@@ -163,16 +172,18 @@ def main():
     assert (int(lrest.w), int(lrest.l), int(lrest.otl), int(lrest.pts), int(lrest.gp)) == (39, 12, 5, 83, 56)
     assert (n_season, n_left) == (84, 58)
     cols = ["gf", "ga", "xgf", "xga", "share", "fin", "gk", "sh_xga", "sh_ga"]
-    assert pin(A[cols]) == (3.115, 3.462, 2.983, 3.188, 0.5, 0.017, -0.158, 0.761, 0.885)
-    assert pin(L1[cols]) == (3.115, 3.346, 2.828, 2.763, 0.521, 0.095, -0.237, 0.624, 0.308)
-    assert pin(L2[cols]) == (3.696, 2.75, 2.922, 2.974, 0.503, 0.292, 0.42, 0.545, 0.554)
+    assert pin(A[cols]) == (3.115, 3.462, 2.983, 3.188, 0.5, 0.017, -0.158, 0.766, 0.885)
+    assert pin(L1[cols]) == (3.115, 3.346, 2.828, 2.763, 0.521, 0.095, -0.237, 0.627, 0.308)
+    assert pin(L2[cols]) == (3.696, 2.75, 2.922, 2.974, 0.503, 0.292, 0.42, 0.585, 0.607)
     assert (xga_rank, sh_rank, xgf_rank, gk_rank, round(lg_xga, 3)) == (4, 5, 10, 8, 2.874)
     assert (round(p_buf, 3), cut_med, cut_lo, cut_hi, buf_med, need) == (0.185, 92.0, 89.0, 96.0, 85.0, 66.0)
     assert (round(need_pg, 3), round(pace_now, 3), round(lrest_pg, 3), (r_w, r_l, r_otl)) == (1.138, 1.0, 1.482, (29, 20, 9))
     assert r_w * 2 + r_otl >= need and float(nov15.probability) == 0.16
-    assert [round(w[1], 3) for w in wi] == [0.185, 0.545, 0.381, 0.77] and [w[2] for w in wi] == [85.0, 93.0, 90.0, 97.0]
+    assert [round(w[1], 3) for w in wi] == [0.185, 0.108, 0.545, 0.381, 0.77]
+    assert [w[2] for w in wi] == [85.0, 82.0, 93.0, 90.0, 97.0]
     assert (near_n, near_made, round(gk_adj, 3)) == (35, 10, -0.383)
     assert (round(p_close, 3), round(p_far, 3)) == (0.135, 0.022)
+    assert (fin_pts, round(p_at_fin, 3), near_lo, near_hi, ly_in_near, sh_goals_now, sh_goals_ly) == (93, 0.649, 24, 28, True, 23, 8)
 
     # ---- chart 1: the two seasons, point by point, and what it takes from here
     fig, ax = plt.subplots(figsize=(11, 6.2), dpi=200)
@@ -183,7 +194,7 @@ def main():
     ax.scatter([gp], [b.pts], s=60, color=BLUE, zorder=4)
     ax.text(n_last - 1, lfin.pts + 3, f"2025-26: {int(lfin.pts)} points,\nmade the playoffs", ha="right", va="bottom", fontsize=9.5, color=MUTED)
     ax.text(gp + 1.2, b.pts - 4, f"2026-27 so far:\n{int(b.w)}-{int(b.l)}-{int(b.otl)}, {int(b.pts)} points", ha="left", va="top", fontsize=10, color=BLUE, fontweight="bold")
-    ax.text(n_season - 1, cut_med - 22, f"What the last playoff spot\nusually takes: about {cut_med:.0f}\n(range {cut_lo:.0f}-{cut_hi:.0f})", ha="right", va="top", fontsize=9.5, color=INK)
+    ax.text(n_season - 1, cut_med - 30, f"What the last Eastern playoff spot\nusually takes: about {cut_med:.0f} points\n(usually {cut_lo:.0f}-{cut_hi:.0f})", ha="right", va="top", fontsize=9.5, color=INK)
     ax.text(47, b.pts + (cut_med - b.pts) * (47 - gp) / (n_season - gp) - 7, f"Needed from here:\n{need_pg:.2f} points a game", fontsize=9.5, color=INK, ha="left", va="top")
     ax.set_xlim(0, 88); ax.set_ylim(0, 120)
     ax.set_xlabel("Games played"); ax.set_ylabel("Points")
@@ -207,7 +218,7 @@ def main():
     ax.tick_params(axis="y", length=0)
     for sp in ("left",):
         ax.spines[sp].set_visible(False)
-    finish(fig, "Hot goaltending got them in last year. This year it likely takes more",
+    finish(fig, f"Last year's goaltending makes it a coin flip. Add fewer chances against: {wi[4][1]:.0%}",
            f"Sabres' playoff chance in {N_SIMS:,} simulated seasons (and their usual final points), as things stand and if each change held for the last {n_left} games.",
            f"Play-by-play and results through {AS_OF}; model nhl-game-v0.1. Last year's run: {L2.gk:+.2f} goals a game saved vs. an average goalie, games 27-82 of 2025-26.\nLeague-average scoring chances allowed: {lg_xga:.2f} goals' worth a game (Buffalo: {A.xga:.2f}).")
     fig.savefig(OUT / PNG_IF)
@@ -215,7 +226,7 @@ def main():
 
     pc = lambda v: f"{v:+.2f}"
     rec = lambda r: f"{int(r.w)}-{int(r.l)}-{int(r.otl)}"
-    md = f"""# The Sabres are exactly where they were a year ago. Getting back to the playoffs takes a hot goalie and fewer chances against
+    md = f"""# The Sabres are exactly where they were a year ago. Getting back to the playoffs likely takes hot goaltending and fewer chances against
 
 **After {gp} games the Sabres are {rec(b)} with {int(b.pts)} points, the same record they had after {gp} games last season. Last year they went
 {rec(lrest)} the rest of the way and finished with {int(lfin.pts)} points. That run came mostly from their goalies, not from creating more or
@@ -245,27 +256,28 @@ within 10 feet go in {p_close:.1%} of the time, shots from 40 feet or more {p_fa
 Buffalo's chances this season were worth {A.xgf:.2f} goals a game ({ordn(xgf_rank)}-most of 32); the chances it allowed were worth {A.xga:.2f}, against a league average of {lg_xga:.2f}.
 
 **What last year's run was made of.** In games {gp + 1}-{n_last} last season the Sabres created about as many chances as they allowed ({L2.xgf:.2f} and {L2.xga:.2f} a game),
-the same balance as their slow start. What changed was the finish at both ends: their goalies saved {L2.gk:.2f} goals a game more than an average goalie would
+the same balance as their slow start. What changed was the finishing, in their own net and the other team's: their goalies saved {L2.gk:.2f} goals a game more than an average goalie would
 have (after {pc(L1.gk)} in the first {gp}), and their shooters scored {L2.fin:.2f} a game more than their chances were worth. That's how a team with even chances went {rec(lrest)}.
 
 **What's different now.** This team allows more: {A.xga:.2f} goals' worth of chances a game, against {L1.xga:.2f} at this point last year. The penalty kill is the
-biggest change: {A.sh_ga:.2f} goals allowed a game while shorthanded ({ordn(sh_rank)}-most in the league), against {L1.sh_ga:.2f} a year ago. The goaltending has been below average
+biggest change: {A.sh_ga:.2f} goals allowed a game while shorthanded ({ordn(sh_rank)}-most in the league), against {L1.sh_ga:.2f} a year ago. That's {sh_goals_now} goals against {sh_goals_ly}, a small sample, and the chances allowed shorthanded rose much less ({A.sh_xga:.2f} a game, from {L1.sh_xga:.2f}). The goaltending has been below average
 ({pc(A.gk)} a game, {ordn(gk_rank)}-worst), about where it was this time last year before it turned.
 
 ## What it takes
 
 In our {N_SIMS:,} simulations of the rest of the season, the last Eastern playoff spot usually goes to a team with about {cut_med:.0f} points (in most simulated seasons, somewhere
-from {cut_lo:.0f} to {cut_hi:.0f}). From {int(b.pts)}, that's {int(need)} more in {n_left} games, {need_pg:.2f} a game. A record like {r_w}-{r_l}-{r_otl} would do it. At their current pace
+from {cut_lo:.0f} to {cut_hi:.0f}). From {int(b.pts)}, that's {int(need)} more in {n_left} games, {need_pg:.2f} a game. A record like {r_w}-{r_l}-{r_otl} would get them to {fin_pts}, which was enough {p_at_fin:.0%} of the time in our simulations. At their current pace
 of {pace_now:.2f} a game, they'd finish around {b.pts + pace_now * n_left:.0f}. Last year's run, at {lrest_pg:.2f} a game, would get them to about {b.pts + lrest_pg * n_left:.0f}.
 
-Over the last three seasons, {near_made} of the {near_n} teams within a few points of the Sabres' pace after {gp} games made the playoffs.
+Over the last three seasons, {near_made} of the {near_n} teams with {near_lo} to {near_hi} points after {gp} games made the playoffs (the Sabres have {int(b.pts)}; last year's Sabres are one of the {near_made}).
 
-![Hot goaltending got them in last year. This year it likely takes more]({PNG_IF})
+![Last year's goaltending makes it a coin flip. Add fewer chances against: {wi[4][1]:.0%}]({PNG_IF})
 
 - **As things stand: {wi[0][1]:.0%}.** The model expects average goaltending from here and keeps Buffalo's chances for and against near what they've been.
-- **Goaltending like last year's run: {wi[1][1]:.0%}.** If their goalies save {L2.gk:.2f} goals a game more than average again, the chance nearly triples.
-- **Chances allowed cut to league average: {wi[2][1]:.0%}.**
-- **Both: {wi[3][1]:.0%}.**
+- **If the goaltending stays at this season's level: {wi[1][1]:.0%}.** Their goalies have saved {abs(A.gk):.2f} goals a game fewer than average so far; keep that up and the chance drops.
+- **Goaltending like last year's run: {wi[2][1]:.0%}.** If their goalies save {L2.gk:.2f} goals a game more than average again, the chance nearly triples.
+- **Chances allowed cut to league average: {wi[3][1]:.0%}.** If they allowed an average team's chances ({lg_xga:.2f} goals' worth a game instead of {A.xga:.2f}), their playoff chance doubles.
+- **Better goaltending and fewer chances allowed: {wi[4][1]:.0%}.**
 
 Each of these holds the change for all {n_left} remaining games.
 
@@ -278,17 +290,17 @@ Today's {p_buf:.0%} is an update, not a new call.
 
 - Both seasons' records are rebuilt from the NHL's game results and match the standings totals.
 - The projection reuses the model and simulation from our Nov. 15 story, rerun with games through {AS_OF}, and every number is pinned in code.
-- The what-ifs use the same random seed, so the only thing that changes between runs is the adjustment itself.
-- Last year's goaltending swing was converted into the model's units through its own goals-per-chance factor.
+- Every what-if replays the same {N_SIMS:,} simulated seasons, so the only difference between them is the change we made.
+- To test "goaltending like last year's," we lowered the goals Buffalo's opponents are expected to score by {L2.gk:.2f} a game, the same number of goals last year's goalies saved.
 
 ## For the stat-heads
 
 - xG: our model (`src/metrics/nhl_xg.py`), unblocked non-empty-net shots, rescaled per season so league xG = league goals ({SEASON} factor {cal.loc[SEASON]:.3f},
-  {LAST} {cal.loc[LAST]:.3f}). Per game: xGF, xGA, 5v5 xGF%, finishing = GF - xGF, GSAx = xGA - GA (all situations), shorthanded = opponent at 5v4, 5v3 or 4v3.
+  {LAST} {cal.loc[LAST]:.3f}). Per game: xGF, xGA, 5v5 xGF%, finishing = GF - xGF, GSAx = xGA - GA (all situations), shorthanded = opponent at 5v4, 5v3, 4v3, 6v4 or 6v3.
 - Ranks among 32 teams, {SEASON} through {AS_OF}: xGA {ordn(xga_rank)}-highest, shorthanded GA {ordn(sh_rank)}-highest, xGF {ordn(xgf_rank)}-highest, GSAx {ordn(gk_rank)}-lowest.
 - Projection: nhl-game-v0.1 ratings through {AS_OF}, {N_SIMS:,} simulations, seed 7, top 3 per division plus 2 wild cards; cut = fewest points among the
   8 Eastern qualifiers per simulation (median {cut_med:.0f}, 10th-90th percentile {cut_lo:.0f}-{cut_hi:.0f}).
-- What-ifs: goaltending = {L2.gk:+.3f} goals a game, converted to the xGA rating as -GSAx / (model slope x goals-per-xG ratio) = {gk_adj:+.3f}; league-average
+- What-ifs: this season's goaltending = {A.gk:+.3f} goals a game ({gk_now_adj:+.3f} in the rating); last year's run = {L2.gk:+.3f} goals a game, converted to the xGA rating as -GSAx / (model slope x goals-per-xG ratio) = {gk_adj:+.3f}; league-average
   defense = league minus BUF xGA rating ({lg - de[US]:+.3f}).
 - Base rate: team-seasons 2023-24 to 2025-26 with points percentage within 0.04 of Buffalo's ({b.pts / (2 * gp):.3f}) after {gp} games: {near_made} of {near_n} qualified.
 - Season lengths differ: {n_season} games in {SEASON}, 82 in {LAST}.
@@ -297,8 +309,8 @@ Today's {p_buf:.0%} is an update, not a new call.
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Sabres: same record as a year ago",
         "big": [[rec(b), f"the Sabres' record after {gp} games, this year and last"],
-                [f"{p_buf:.0%}", f"our chance they make the playoffs; {wi[1][1]:.0%} if their goalies get as hot as last year's"]],
-        "note": f"Last year a hot goalie carried them from here. Getting in takes about {cut_med:.0f} points: {int(need)} more in {n_left} games.",
+                [f"{p_buf:.0%}", f"our chance they make the playoffs; {wi[2][1]:.0%} if their goalies get as hot as last year's"]],
+        "note": f"Last year hot goaltending carried them from here. Getting in takes about {cut_med:.0f} points: {int(need)} more in {n_left} games.",
     }, indent=1))
     return dict(p_buf=p_buf)
 

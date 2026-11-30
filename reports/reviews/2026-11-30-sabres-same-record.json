@@ -6,12 +6,49 @@
    "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
    "at_utc": "2026-11-30T17:08:57Z",
    "notes": "All numbers pinned; records rebuilt and checked against standings both seasons; same model/sim as Nov 15 (seed 7); what-ifs same seed; charts checked visually (footers, labels); share card renders; unbacked carry-over claim removed"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
+   "at_utc": "2026-11-30T17:13:36Z",
+   "notes": "Numbers all reproduce independently (records, per-game table, ranks, sim 18.5%/cut 92, base rate 10/35, P0017). Fixes: 'a hot goalie' wrong (two goalies: Luukkonen +10.5, Lyon +10.8); '29-20-9 would do it' overclaims (93 pts makes it 65% of sims); PK goals need small-sample label (23 vs 8); headline 'takes' -> 'likely takes'; add 6v4/6v3 to shorthanded; base-rate wording.",
+   "report": "2026-11-30-sabres-same-record-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
+   "at_utc": "2026-11-30T17:13:36Z",
+   "notes": "No rejected phrases or betting. Fixes: 'finish at both ends' (variant of rejected good/bad end); 'hot goalie'->'hot goaltending'; what-if chart title and 'Both' bullet/bar don't stand alone; jargon in How we checked it (random seed, model's units); share image regen.",
+   "report": "2026-11-30-sabres-same-record-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "1c1da4d92d0b8caa341e621e137446aded96bf4c1a1af905e7b770d357a7e106",
+   "at_utc": "2026-11-30T17:20:55Z",
+   "notes": "r2: all Quant 1-6 and Editor 1-5 fixes; 6v4/6v3 in shorthanded, re-pinned; P(made | 93 pts)=0.649 computed; base-rate 24-28 computed; PK small-sample sentence with 23 vs 8 computed; added this-season-goaltending what-if (11%); share image rebuilt; charts checked"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "1c1da4d92d0b8caa341e621e137446aded96bf4c1a1af905e7b770d357a7e106",
+  "at_utc": "2026-11-30T17:20:55Z",
+  "notes": "r2: all Quant 1-6 and Editor 1-5 fixes; 6v4/6v3 in shorthanded, re-pinned; P(made | 93 pts)=0.649 computed; base-rate 24-28 computed; PK small-sample sentence with 23 vs 8 computed; added this-season-goaltending what-if (11%); share image rebuilt; charts checked"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
-  "at_utc": "2026-11-30T17:08:57Z",
-  "notes": "All numbers pinned; records rebuilt and checked against standings both seasons; same model/sim as Nov 15 (seed 7); what-ifs same seed; charts checked visually (footers, labels); share card renders; unbacked carry-over claim removed"
+  "at_utc": "2026-11-30T17:13:36Z",
+  "notes": "Numbers all reproduce independently (records, per-game table, ranks, sim 18.5%/cut 92, base rate 10/35, P0017). Fixes: 'a hot goalie' wrong (two goalies: Luukkonen +10.5, Lyon +10.8); '29-20-9 would do it' overclaims (93 pts makes it 65% of sims); PK goals need small-sample label (23 vs 8); headline 'takes' -> 'likely takes'; add 6v4/6v3 to shorthanded; base-rate wording.",
+  "report": "2026-11-30-sabres-same-record-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
+  "at_utc": "2026-11-30T17:13:36Z",
+  "notes": "No rejected phrases or betting. Fixes: 'finish at both ends' (variant of rejected good/bad end); 'hot goalie'->'hot goaltending'; what-if chart title and 'Both' bullet/bar don't stand alone; jargon in How we checked it (random seed, model's units); share image regen.",
+  "report": "2026-11-30-sabres-same-record-editor.md"
  }
 }
