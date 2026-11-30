@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
+   "at_utc": "2026-11-30T17:08:57Z",
+   "notes": "All numbers pinned; records rebuilt and checked against standings both seasons; same model/sim as Nov 15 (seed 7); what-ifs same seed; charts checked visually (footers, labels); share card renders; unbacked carry-over claim removed"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "271e37315171bfea20f4307aeb675f557d807a5764c6d4e8bb59c7d3ab18a373",
+  "at_utc": "2026-11-30T17:08:57Z",
+  "notes": "All numbers pinned; records rebuilt and checked against standings both seasons; same model/sim as Nov 15 (seed 7); what-ifs same seed; charts checked visually (footers, labels); share card renders; unbacked carry-over claim removed"
+ }
+}
