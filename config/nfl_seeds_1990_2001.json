@@ -1,0 +1,671 @@
+{
+ "description": "NFL playoff seeds and results, 1990-2001 (12-team format: seeds 1-2 bye, wild card 3v6 and 4v5). Each season's seeds, wild-card games, conference champions and Super Bowl winner as listed on its Wikipedia season playoff page (fetched 2026-11-30). Checked in code by src/metrics/nfl_seeds.py: bracket rules for every wild-card game, 1999-2001 against raw_schedules, Super Bowl matchups against Wikipedia's List of Super Bowl champions.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/1990%E2%80%9391_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1991%E2%80%9392_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1992%E2%80%9393_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1993%E2%80%9394_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1994%E2%80%9395_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1995%E2%80%9396_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1996%E2%80%9397_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1997%E2%80%9398_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1998%E2%80%9399_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/1999%E2%80%932000_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/2000%E2%80%9301_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/2001%E2%80%9302_NFL_playoffs",
+  "https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions"
+ ],
+ "super_bowls": {
+  "1990": [
+   "New York Giants",
+   "Buffalo Bills"
+  ],
+  "1991": [
+   "Washington Redskins",
+   "Buffalo Bills"
+  ],
+  "1992": [
+   "Dallas Cowboys",
+   "Buffalo Bills"
+  ],
+  "1993": [
+   "Dallas Cowboys",
+   "Buffalo Bills"
+  ],
+  "1994": [
+   "San Francisco 49ers",
+   "San Diego Chargers"
+  ],
+  "1995": [
+   "Dallas Cowboys",
+   "Pittsburgh Steelers"
+  ],
+  "1996": [
+   "Green Bay Packers",
+   "New England Patriots"
+  ],
+  "1997": [
+   "Denver Broncos",
+   "Green Bay Packers"
+  ],
+  "1998": [
+   "Denver Broncos",
+   "Atlanta Falcons"
+  ],
+  "1999": [
+   "St. Louis Rams",
+   "Tennessee Titans"
+  ],
+  "2000": [
+   "Baltimore Ravens",
+   "New York Giants"
+  ],
+  "2001": [
+   "New England Patriots",
+   "St. Louis Rams"
+  ]
+ },
+ "super_bowls_note": "[winner, loser] from https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions (second source)",
+ "seasons": [
+  {
+   "season": 1990,
+   "seeds": {
+    "AFC": {
+     "1": "Buffalo Bills",
+     "2": "Los Angeles Raiders",
+     "3": "Cincinnati Bengals",
+     "4": "Miami Dolphins",
+     "5": "Kansas City Chiefs",
+     "6": "Houston Oilers"
+    },
+    "NFC": {
+     "1": "San Francisco 49ers",
+     "2": "New York Giants",
+     "3": "Chicago Bears",
+     "4": "Philadelphia Eagles",
+     "5": "Washington Redskins",
+     "6": "New Orleans Saints"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Philadelphia Eagles",
+     "away": "Washington Redskins",
+     "home_score": 6,
+     "away_score": 20
+    },
+    {
+     "home": "Miami Dolphins",
+     "away": "Kansas City Chiefs",
+     "home_score": 17,
+     "away_score": 16
+    },
+    {
+     "home": "Cincinnati Bengals",
+     "away": "Houston Oilers",
+     "home_score": 41,
+     "away_score": 14
+    },
+    {
+     "home": "Chicago Bears",
+     "away": "New Orleans Saints",
+     "home_score": 16,
+     "away_score": 6
+    }
+   ],
+   "afc_champion": "Buffalo Bills",
+   "nfc_champion": "New York Giants",
+   "super_bowl_winner": "New York Giants"
+  },
+  {
+   "season": 1991,
+   "seeds": {
+    "AFC": {
+     "1": "Buffalo Bills",
+     "2": "Denver Broncos",
+     "3": "Houston Oilers",
+     "4": "Kansas City Chiefs",
+     "5": "Los Angeles Raiders",
+     "6": "New York Jets"
+    },
+    "NFC": {
+     "1": "Washington Redskins",
+     "2": "Detroit Lions",
+     "3": "New Orleans Saints",
+     "4": "Chicago Bears",
+     "5": "Dallas Cowboys",
+     "6": "Atlanta Falcons"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Kansas City Chiefs",
+     "away": "Los Angeles Raiders",
+     "home_score": 10,
+     "away_score": 6
+    },
+    {
+     "home": "New Orleans Saints",
+     "away": "Atlanta Falcons",
+     "home_score": 20,
+     "away_score": 27
+    },
+    {
+     "home": "Chicago Bears",
+     "away": "Dallas Cowboys",
+     "home_score": 13,
+     "away_score": 17
+    },
+    {
+     "home": "Houston Oilers",
+     "away": "New York Jets",
+     "home_score": 17,
+     "away_score": 10
+    }
+   ],
+   "afc_champion": "Buffalo Bills",
+   "nfc_champion": "Washington Redskins",
+   "super_bowl_winner": "Washington Redskins"
+  },
+  {
+   "season": 1992,
+   "seeds": {
+    "AFC": {
+     "1": "Pittsburgh Steelers",
+     "2": "Miami Dolphins",
+     "3": "San Diego Chargers",
+     "4": "Buffalo Bills",
+     "5": "Houston Oilers",
+     "6": "Kansas City Chiefs"
+    },
+    "NFC": {
+     "1": "San Francisco 49ers",
+     "2": "Dallas Cowboys",
+     "3": "Minnesota Vikings",
+     "4": "New Orleans Saints",
+     "5": "Philadelphia Eagles",
+     "6": "Washington Redskins"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Minnesota Vikings",
+     "away": "Washington Redskins",
+     "home_score": 7,
+     "away_score": 24
+    },
+    {
+     "home": "San Diego Chargers",
+     "away": "Kansas City Chiefs",
+     "home_score": 17,
+     "away_score": 0
+    },
+    {
+     "home": "Buffalo Bills",
+     "away": "Houston Oilers",
+     "home_score": 41,
+     "away_score": 38
+    },
+    {
+     "home": "New Orleans Saints",
+     "away": "Philadelphia Eagles",
+     "home_score": 20,
+     "away_score": 36
+    }
+   ],
+   "afc_champion": "Buffalo Bills",
+   "nfc_champion": "Dallas Cowboys",
+   "super_bowl_winner": "Dallas Cowboys"
+  },
+  {
+   "season": 1993,
+   "seeds": {
+    "AFC": {
+     "1": "Buffalo Bills",
+     "2": "Houston Oilers",
+     "3": "Kansas City Chiefs",
+     "4": "Los Angeles Raiders",
+     "5": "Denver Broncos",
+     "6": "Pittsburgh Steelers"
+    },
+    "NFC": {
+     "1": "Dallas Cowboys",
+     "2": "San Francisco 49ers",
+     "3": "Detroit Lions",
+     "4": "New York Giants",
+     "5": "Minnesota Vikings",
+     "6": "Green Bay Packers"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Kansas City Chiefs",
+     "away": "Pittsburgh Steelers",
+     "home_score": 27,
+     "away_score": 24
+    },
+    {
+     "home": "Detroit Lions",
+     "away": "Green Bay Packers",
+     "home_score": 24,
+     "away_score": 28
+    },
+    {
+     "home": "New York Giants",
+     "away": "Minnesota Vikings",
+     "home_score": 17,
+     "away_score": 10
+    },
+    {
+     "home": "Los Angeles Raiders",
+     "away": "Denver Broncos",
+     "home_score": 42,
+     "away_score": 24
+    }
+   ],
+   "afc_champion": "Buffalo Bills",
+   "nfc_champion": "Dallas Cowboys",
+   "super_bowl_winner": "Dallas Cowboys"
+  },
+  {
+   "season": 1994,
+   "seeds": {
+    "AFC": {
+     "1": "Pittsburgh Steelers",
+     "2": "San Diego Chargers",
+     "3": "Miami Dolphins",
+     "4": "Cleveland Browns",
+     "5": "New England Patriots",
+     "6": "Kansas City Chiefs"
+    },
+    "NFC": {
+     "1": "San Francisco 49ers",
+     "2": "Dallas Cowboys",
+     "3": "Minnesota Vikings",
+     "4": "Green Bay Packers",
+     "5": "Detroit Lions",
+     "6": "Chicago Bears"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Green Bay Packers",
+     "away": "Detroit Lions",
+     "home_score": 16,
+     "away_score": 12
+    },
+    {
+     "home": "Miami Dolphins",
+     "away": "Kansas City Chiefs",
+     "home_score": 27,
+     "away_score": 17
+    },
+    {
+     "home": "Cleveland Browns",
+     "away": "New England Patriots",
+     "home_score": 20,
+     "away_score": 13
+    },
+    {
+     "home": "Minnesota Vikings",
+     "away": "Chicago Bears",
+     "home_score": 18,
+     "away_score": 35
+    }
+   ],
+   "afc_champion": "San Diego Chargers",
+   "nfc_champion": "San Francisco 49ers",
+   "super_bowl_winner": "San Francisco 49ers"
+  },
+  {
+   "season": 1995,
+   "seeds": {
+    "AFC": {
+     "1": "Kansas City Chiefs",
+     "2": "Pittsburgh Steelers",
+     "3": "Buffalo Bills",
+     "4": "San Diego Chargers",
+     "5": "Indianapolis Colts",
+     "6": "Miami Dolphins"
+    },
+    "NFC": {
+     "1": "Dallas Cowboys",
+     "2": "San Francisco 49ers",
+     "3": "Green Bay Packers",
+     "4": "Philadelphia Eagles",
+     "5": "Detroit Lions",
+     "6": "Atlanta Falcons"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Buffalo Bills",
+     "away": "Miami Dolphins",
+     "home_score": 37,
+     "away_score": 22
+    },
+    {
+     "home": "Philadelphia Eagles",
+     "away": "Detroit Lions",
+     "home_score": 58,
+     "away_score": 37
+    },
+    {
+     "home": "Green Bay Packers",
+     "away": "Atlanta Falcons",
+     "home_score": 37,
+     "away_score": 20
+    },
+    {
+     "home": "San Diego Chargers",
+     "away": "Indianapolis Colts",
+     "home_score": 20,
+     "away_score": 35
+    }
+   ],
+   "afc_champion": "Pittsburgh Steelers",
+   "nfc_champion": "Dallas Cowboys",
+   "super_bowl_winner": "Dallas Cowboys"
+  },
+  {
+   "season": 1996,
+   "seeds": {
+    "AFC": {
+     "1": "Denver Broncos",
+     "2": "New England Patriots",
+     "3": "Pittsburgh Steelers",
+     "4": "Buffalo Bills",
+     "5": "Jacksonville Jaguars",
+     "6": "Indianapolis Colts"
+    },
+    "NFC": {
+     "1": "Green Bay Packers",
+     "2": "Carolina Panthers",
+     "3": "Dallas Cowboys",
+     "4": "San Francisco 49ers",
+     "5": "Philadelphia Eagles",
+     "6": "Minnesota Vikings"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Buffalo Bills",
+     "away": "Jacksonville Jaguars",
+     "home_score": 27,
+     "away_score": 30
+    },
+    {
+     "home": "Dallas Cowboys",
+     "away": "Minnesota Vikings",
+     "home_score": 40,
+     "away_score": 15
+    },
+    {
+     "home": "Pittsburgh Steelers",
+     "away": "Indianapolis Colts",
+     "home_score": 42,
+     "away_score": 14
+    },
+    {
+     "home": "San Francisco 49ers",
+     "away": "Philadelphia Eagles",
+     "home_score": 14,
+     "away_score": 0
+    }
+   ],
+   "afc_champion": "New England Patriots",
+   "nfc_champion": "Green Bay Packers",
+   "super_bowl_winner": "Green Bay Packers"
+  },
+  {
+   "season": 1997,
+   "seeds": {
+    "AFC": {
+     "1": "Kansas City Chiefs",
+     "2": "Pittsburgh Steelers",
+     "3": "New England Patriots",
+     "4": "Denver Broncos",
+     "5": "Jacksonville Jaguars",
+     "6": "Miami Dolphins"
+    },
+    "NFC": {
+     "1": "San Francisco 49ers",
+     "2": "Green Bay Packers",
+     "3": "New York Giants",
+     "4": "Tampa Bay Buccaneers",
+     "5": "Detroit Lions",
+     "6": "Minnesota Vikings"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "New York Giants",
+     "away": "Minnesota Vikings",
+     "home_score": 22,
+     "away_score": 23
+    },
+    {
+     "home": "Denver Broncos",
+     "away": "Jacksonville Jaguars",
+     "home_score": 42,
+     "away_score": 17
+    },
+    {
+     "home": "New England Patriots",
+     "away": "Miami Dolphins",
+     "home_score": 17,
+     "away_score": 3
+    },
+    {
+     "home": "Tampa Bay Buccaneers",
+     "away": "Detroit Lions",
+     "home_score": 20,
+     "away_score": 10
+    }
+   ],
+   "afc_champion": "Denver Broncos",
+   "nfc_champion": "Green Bay Packers",
+   "super_bowl_winner": "Denver Broncos"
+  },
+  {
+   "season": 1998,
+   "seeds": {
+    "AFC": {
+     "1": "Denver Broncos",
+     "2": "New York Jets",
+     "3": "Jacksonville Jaguars",
+     "4": "Miami Dolphins",
+     "5": "Buffalo Bills",
+     "6": "New England Patriots"
+    },
+    "NFC": {
+     "1": "Minnesota Vikings",
+     "2": "Atlanta Falcons",
+     "3": "Dallas Cowboys",
+     "4": "San Francisco 49ers",
+     "5": "Green Bay Packers",
+     "6": "Arizona Cardinals"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Miami Dolphins",
+     "away": "Buffalo Bills",
+     "home_score": 24,
+     "away_score": 17
+    },
+    {
+     "home": "Dallas Cowboys",
+     "away": "Arizona Cardinals",
+     "home_score": 7,
+     "away_score": 20
+    },
+    {
+     "home": "Jacksonville Jaguars",
+     "away": "New England Patriots",
+     "home_score": 25,
+     "away_score": 10
+    },
+    {
+     "home": "San Francisco 49ers",
+     "away": "Green Bay Packers",
+     "home_score": 30,
+     "away_score": 27
+    }
+   ],
+   "afc_champion": "Denver Broncos",
+   "nfc_champion": "Atlanta Falcons",
+   "super_bowl_winner": "Denver Broncos"
+  },
+  {
+   "season": 1999,
+   "seeds": {
+    "AFC": {
+     "1": "Jacksonville Jaguars",
+     "2": "Indianapolis Colts",
+     "3": "Seattle Seahawks",
+     "4": "Tennessee Titans",
+     "5": "Buffalo Bills",
+     "6": "Miami Dolphins"
+    },
+    "NFC": {
+     "1": "St. Louis Rams",
+     "2": "Tampa Bay Buccaneers",
+     "3": "Washington Redskins",
+     "4": "Minnesota Vikings",
+     "5": "Dallas Cowboys",
+     "6": "Detroit Lions"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Tennessee Titans",
+     "away": "Buffalo Bills",
+     "home_score": 22,
+     "away_score": 16
+    },
+    {
+     "home": "Washington Redskins",
+     "away": "Detroit Lions",
+     "home_score": 27,
+     "away_score": 13
+    },
+    {
+     "home": "Minnesota Vikings",
+     "away": "Dallas Cowboys",
+     "home_score": 27,
+     "away_score": 10
+    },
+    {
+     "home": "Seattle Seahawks",
+     "away": "Miami Dolphins",
+     "home_score": 17,
+     "away_score": 20
+    }
+   ],
+   "afc_champion": "Tennessee Titans",
+   "nfc_champion": "St. Louis Rams",
+   "super_bowl_winner": "St. Louis Rams"
+  },
+  {
+   "season": 2000,
+   "seeds": {
+    "AFC": {
+     "1": "Tennessee Titans",
+     "2": "Oakland Raiders",
+     "3": "Miami Dolphins",
+     "4": "Baltimore Ravens",
+     "5": "Denver Broncos",
+     "6": "Indianapolis Colts"
+    },
+    "NFC": {
+     "1": "New York Giants",
+     "2": "Minnesota Vikings",
+     "3": "New Orleans Saints",
+     "4": "Philadelphia Eagles",
+     "5": "Tampa Bay Buccaneers",
+     "6": "St. Louis Rams"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Miami Dolphins",
+     "away": "Indianapolis Colts",
+     "home_score": 23,
+     "away_score": 17
+    },
+    {
+     "home": "New Orleans Saints",
+     "away": "St. Louis Rams",
+     "home_score": 31,
+     "away_score": 28
+    },
+    {
+     "home": "Baltimore Ravens",
+     "away": "Denver Broncos",
+     "home_score": 21,
+     "away_score": 3
+    },
+    {
+     "home": "Philadelphia Eagles",
+     "away": "Tampa Bay Buccaneers",
+     "home_score": 21,
+     "away_score": 3
+    }
+   ],
+   "afc_champion": "Baltimore Ravens",
+   "nfc_champion": "New York Giants",
+   "super_bowl_winner": "Baltimore Ravens"
+  },
+  {
+   "season": 2001,
+   "seeds": {
+    "AFC": {
+     "1": "Pittsburgh Steelers",
+     "2": "New England Patriots",
+     "3": "Oakland Raiders",
+     "4": "Miami Dolphins",
+     "5": "Baltimore Ravens",
+     "6": "New York Jets"
+    },
+    "NFC": {
+     "1": "St. Louis Rams",
+     "2": "Chicago Bears",
+     "3": "Philadelphia Eagles",
+     "4": "Green Bay Packers",
+     "5": "San Francisco 49ers",
+     "6": "Tampa Bay Buccaneers"
+    }
+   },
+   "wild_card": [
+    {
+     "home": "Philadelphia Eagles",
+     "away": "Tampa Bay Buccaneers",
+     "home_score": 31,
+     "away_score": 9
+    },
+    {
+     "home": "Oakland Raiders",
+     "away": "New York Jets",
+     "home_score": 38,
+     "away_score": 24
+    },
+    {
+     "home": "Green Bay Packers",
+     "away": "San Francisco 49ers",
+     "home_score": 25,
+     "away_score": 15
+    },
+    {
+     "home": "Miami Dolphins",
+     "away": "Baltimore Ravens",
+     "home_score": 3,
+     "away_score": 20
+    }
+   ],
+   "afc_champion": "New England Patriots",
+   "nfc_champion": "St. Louis Rams",
+   "super_bowl_winner": "New England Patriots"
+  }
+ ]
+}

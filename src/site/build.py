@@ -19,6 +19,9 @@ from src.ledger.ledger import GRADE_COLS, GRADE_CSV, PRED_COLS, PRED_CSV, _read
 SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
+    ("nfl-who-reaches-the-super-bowl", "2026-11-30-nfl-super-bowl-paths.md", "2026-11-30", "Bills &middot; History",
+     "Since 1999, 26 teams have started 10-1. Ten reached the Super Bowl and four won it. Since 1990, half of all Super Bowl teams were No. 1 seeds. Record, schedule, seed and conference.",
+     "nfl-sb-paths-nov30-record.png"),
     ("sabres-oilers-pregame-dec-1", "2026-12-01-sabres-edm-pregame.md", "2026-12-01", "Sabres &middot; Preview",
      "Edmonton makes few scoring chances but has finished them better than any team in the NHL. The NHL's best finishers usually come back to average. Our model: Sabres 43%.",
      "sabres-edm-dec1-finishing.png"),
