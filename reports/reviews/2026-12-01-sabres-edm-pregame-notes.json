@@ -1,0 +1,108 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+   "at_utc": "2026-11-30T17:14:41Z",
+   "notes": "All stats asserted verbatim in the story by game_notes.write"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+   "at_utc": "2026-11-30T17:21:40Z",
+   "notes": "FAIL: clean_nhl_shots_xg missing all 13 Nov 28 games (incl. EDM at SEA); per-game chances/finishing, goalie table, Draisaitl 24->25, McDavid 15->16, Thompson 5th->6th, BUF 4th->6th-most chances allowed, Levi 14->15, win chance 44%->43%. Rebuild clean tables, re-pin, regenerate. Records, splits, rest, meetings, split-half, EDM history, Levi 63, home/away handling verified.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+   "at_utc": "2026-11-30T17:21:41Z",
+   "notes": "FAIL (needs edits): notes point 2 'this well' has no referent; chart title clunky; '+0.76 a game' label; bare decimals in lead; add how-we-checked sentence; optional 'favorite' wording. No banned phrases, no betting content.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "317c49c9058ea4b7d7ad59bc9aa2c64af70190c803c3990133930dcd6eca6e27",
+   "at_utc": "2026-11-30T17:27:43Z",
+   "notes": "r2: numbers updated to the rebuilt data; editor fixes 1 and 7; all stats verbatim in story (asserted)"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "317c49c9058ea4b7d7ad59bc9aa2c64af70190c803c3990133930dcd6eca6e27",
+   "at_utc": "2026-11-30T17:29:24Z",
+   "notes": "R2 FAIL (text only): shot table now 427/427, every number re-derived and matching (43%, EDM 2.71/3.45/+21.4, BUF 6th-most, Draisaitl 25, Thompson 6th, Levi 15, goalie table, home/away handled correctly in generator and logger). Overclaim: 'Teams that finish as well as Edmonton has this season' (no first half that high; n=1 at 29 games) -> 'The best-finishing teams in the first half...'; hero/dek 'Teams that hot' -> 'The NHL's best finishers'; method sentence 'model never saw' inaccurate (refit includes 2025-26).",
+   "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "317c49c9058ea4b7d7ad59bc9aa2c64af70190c803c3990133930dcd6eca6e27",
+   "at_utc": "2026-11-30T17:29:25Z",
+   "notes": "R2 FAIL (small edits): lede double semicolon; dangling 'Edmonton's' -> 'Edmonton's chances'; apply Quant wording. Round-1 edits landed; no banned phrases, no betting, notes points read alone.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+   "at_utc": "2026-11-30T17:30:20Z",
+   "notes": "r3: point 2 second sentence updated to match the story"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+   "at_utc": "2026-11-30T17:30:45Z",
+   "notes": "R3 PASS: round-2 fixes A (best-finishing teams wording in lede, notes, hero, dek, share image) and B (method sentence) applied verbatim and supported; only text lines changed; numbers as verified in R2 (43%, EDM +21.4, BUF 6th-most, Draisaitl 25, Thompson 6th).",
+   "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+   "at_utc": "2026-11-30T17:30:45Z",
+   "notes": "R3 PASS: lede semicolons fixed, 'Edmonton's chances' fixed, notes points stand alone, hero/dek/share/chart read alone, no banned phrases or betting language.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+   "at_utc": "2026-11-30T17:31:15Z",
+   "notes": "Clean clone of 657ad003 + shared data: generator (guard and all pins pass) and notes reproduce md, PNG, hero.json and notes byte-for-byte. Round-3 edits are wording only and don't break any number or claim.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-final.md"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+  "at_utc": "2026-11-30T17:30:20Z",
+  "notes": "r3: point 2 second sentence updated to match the story"
+ },
+ "quant": {
+  "verdict": "pass",
+  "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+  "at_utc": "2026-11-30T17:30:45Z",
+  "notes": "R3 PASS: round-2 fixes A (best-finishing teams wording in lede, notes, hero, dek, share image) and B (method sentence) applied verbatim and supported; only text lines changed; numbers as verified in R2 (43%, EDM +21.4, BUF 6th-most, Draisaitl 25, Thompson 6th).",
+  "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+  "at_utc": "2026-11-30T17:30:45Z",
+  "notes": "R3 PASS: lede semicolons fixed, 'Edmonton's chances' fixed, notes points stand alone, hero/dek/share/chart read alone, no banned phrases or betting language.",
+  "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "bf23352a65fe8dfd698bff80f498be812e2728e45fccdd9bffe1500b4d3138e1",
+  "at_utc": "2026-11-30T17:31:15Z",
+  "notes": "Clean clone of 657ad003 + shared data: generator (guard and all pins pass) and notes reproduce md, PNG, hero.json and notes byte-for-byte. Round-3 edits are wording only and don't break any number or claim.",
+  "report": "2026-12-01-sabres-edm-pregame-notes-final.md"
+ }
+}
