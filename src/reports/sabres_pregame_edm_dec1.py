@@ -208,8 +208,8 @@ def main(as_of=AS_OF):
 
 **The Oilers are {rstr(rec[rec.team == THEM])} with {pts(THEM)} points, {ordn(e_pct_rk)} in the NHL by points per game. They don't get many scoring chances: theirs have been worth
 {e.xgf_g:.2f} goals a game, {ordn(e.xgf_g_rk)} of 32. But they've scored {e.gf_g:.2f} a game, {ordn(e.gf_g_rk)}-most, about {e.fin_tot:.0f} more goals than their chances were worth. No team has
-finished better; Edmonton is {e.fin:.2f} goals a game beyond its chances; the next-best team is {second_fin:.2f}. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
-its chances were worth or less. Teams that finish as well as Edmonton has this season have mostly come back to average in the second half.
+finished better: Edmonton is {e.fin:.2f} goals a game beyond its chances, and the next-best team is {second_fin:.2f}. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
+its chances were worth or less. The best-finishing teams in the first half of a season have mostly come back to average in the second half.
 Our model, which counts chances, not finishing, still gives Edmonton the edge at home: Sabres {p_b:.0%}.**
 
 *Sabres at Oilers, Tuesday, Dec. 1, 8 p.m. ET (6 p.m. in Edmonton). Sabres {rstr(rec[rec.team == US])} ({pts(US)} points), Oilers {rstr(rec[rec.team == THEM])} ({pts(THEM)} points), through Nov. {pd.Timestamp(as_of).day}.*
@@ -220,8 +220,8 @@ Our model, which counts chances, not finishing, still gives Edmonton the edge at
 
 Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
 from within 10 feet has gone in about {p10:.1%} of the time; one from 40 feet or more, about {p40:.1%}. Add those up and you get what a team's chances were worth.
-The shots come from the NHL's public play-by-play. We tested the shot values on a full season the model never saw (2025-26), and each season we
-scale them so the league's chances add up to the league's goals. Edmonton's have been worth about {e.xgf:.0f} goals in {int(e.gp)} games. The Oilers have scored {int(e.ngf)}, not counting empty nets.
+The shots come from the NHL's public play-by-play. We checked the method on a full season it wasn't built on (2025-26), this season's shots are never used to build it, and each
+season we scale the values so the league's chances add up to the league's goals. Edmonton's chances have been worth about {e.xgf:.0f} goals in {int(e.gp)} games. The Oilers have scored {int(e.ngf)}, not counting empty nets.
 
 **Leon Draisaitl** leads the NHL with {g_of(DRAISAITL)} goals. On his own shots, {int(dr.g)} goals (empty nets left out) on chances worth about {dr.x:.0f}, from {int(dr.n)} shots.
 **Connor McDavid** has {g_of(MCDAVID)}.
@@ -281,7 +281,7 @@ come-back-to-average the history above points to. Even then, Edmonton has the ed
         "label": "Sabres at Oilers, Tuesday 8 p.m.",
         "big": [[f"{p_b:.0%}", f"Buffalo's chance to win in Edmonton, our model"],
                 [f"+{e.fin_tot:.0f}", "goals Edmonton has scored beyond what its chances were worth, the most in the NHL"]],
-        "note": "The Oilers make few chances but finish them like no one else. Teams that hot usually come back to average.",
+        "note": "The Oilers make few chances but finish them like no one else. The NHL's best finishers usually come back to average.",
     }, indent=1))
     return dict(p_b=p_b)
 

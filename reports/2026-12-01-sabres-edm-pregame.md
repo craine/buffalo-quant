@@ -2,8 +2,8 @@
 
 **The Oilers are 18-7-4 with 40 points, 4th in the NHL by points per game. They don't get many scoring chances: theirs have been worth
 2.71 goals a game, 27th of 32. But they've scored 3.45 a game, 4th-most, about 21 more goals than their chances were worth. No team has
-finished better; Edmonton is 0.74 goals a game beyond its chances; the next-best team is 0.64. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
-its chances were worth or less. Teams that finish as well as Edmonton has this season have mostly come back to average in the second half.
+finished better: Edmonton is 0.74 goals a game beyond its chances, and the next-best team is 0.64. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
+its chances were worth or less. The best-finishing teams in the first half of a season have mostly come back to average in the second half.
 Our model, which counts chances, not finishing, still gives Edmonton the edge at home: Sabres 43%.**
 
 *Sabres at Oilers, Tuesday, Dec. 1, 8 p.m. ET (6 p.m. in Edmonton). Sabres 11-11-4 (26 points), Oilers 18-7-4 (40 points), through Nov. 28.*
@@ -14,8 +14,8 @@ Our model, which counts chances, not finishing, still gives Edmonton the edge at
 
 Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
 from within 10 feet has gone in about 13.4% of the time; one from 40 feet or more, about 2.2%. Add those up and you get what a team's chances were worth.
-The shots come from the NHL's public play-by-play. We tested the shot values on a full season the model never saw (2025-26), and each season we
-scale them so the league's chances add up to the league's goals. Edmonton's have been worth about 79 goals in 29 games. The Oilers have scored 100, not counting empty nets.
+The shots come from the NHL's public play-by-play. We checked the method on a full season it wasn't built on (2025-26), this season's shots are never used to build it, and each
+season we scale the values so the league's chances add up to the league's goals. Edmonton's chances have been worth about 79 goals in 29 games. The Oilers have scored 100, not counting empty nets.
 
 **Leon Draisaitl** leads the NHL with 25 goals. On his own shots, 22 goals (empty nets left out) on chances worth about 14, from 157 shots.
 **Connor McDavid** has 16.

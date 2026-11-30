@@ -20,7 +20,7 @@ SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
     ("sabres-oilers-pregame-dec-1", "2026-12-01-sabres-edm-pregame.md", "2026-12-01", "Sabres &middot; Preview",
-     "Edmonton makes few scoring chances but has finished them better than any team in the NHL. Teams that hot usually come back to average. Our model: Sabres 43%.",
+     "Edmonton makes few scoring chances but has finished them better than any team in the NHL. The NHL's best finishers usually come back to average. Our model: Sabres 43%.",
      "sabres-edm-dec1-finishing.png"),
     ("josh-allen-slump-breakdown", "2026-11-29-allen-breakdown.md", "2026-11-29", "Bills &middot; Josh Allen",
      "Not pressure, not shorter throws: fewer of Allen's passes are being caught, partly his misses and partly his receivers' drops, and he's scrambling far less. Game by game, throw by throw.",
