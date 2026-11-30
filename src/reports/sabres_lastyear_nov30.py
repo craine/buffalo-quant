@@ -93,6 +93,8 @@ def main():
     cal = s[unb].groupby("season").goal.sum() / s[unb].groupby("season").xg.sum()
     s["xg"] = s.xg * s.season.map(cal)
     u = s[unb]
+    missing = set(keep.game_id) - set(u.game_id)
+    assert not missing, f"clean_nhl_shots_xg is stale: {len(missing)} played games have no shots (re-run src.clean.nhl and src.metrics.nhl_xg)"
     A, L1, L2 = stretch(u, ty), stretch(u, ly.head(gp)), stretch(u, ly.iloc[gp:])
     x = u[u.season == SEASON]
     tgp = pd.concat([played.home, played.away]).value_counts()
@@ -172,18 +174,19 @@ def main():
     assert (int(lrest.w), int(lrest.l), int(lrest.otl), int(lrest.pts), int(lrest.gp)) == (39, 12, 5, 83, 56)
     assert (n_season, n_left) == (84, 58)
     cols = ["gf", "ga", "xgf", "xga", "share", "fin", "gk", "sh_xga", "sh_ga"]
-    assert pin(A[cols]) == (3.115, 3.462, 2.983, 3.188, 0.5, 0.017, -0.158, 0.766, 0.885)
+    assert pin(A[cols]) == (3.115, 3.462, 2.974, 3.178, 0.5, 0.026, -0.168, 0.764, 0.885)
     assert pin(L1[cols]) == (3.115, 3.346, 2.828, 2.763, 0.521, 0.095, -0.237, 0.627, 0.308)
     assert pin(L2[cols]) == (3.696, 2.75, 2.922, 2.974, 0.503, 0.292, 0.42, 0.585, 0.607)
-    assert (xga_rank, sh_rank, xgf_rank, gk_rank, round(lg_xga, 3)) == (4, 5, 10, 8, 2.874)
-    assert (round(p_buf, 3), cut_med, cut_lo, cut_hi, buf_med, need) == (0.185, 92.0, 89.0, 96.0, 85.0, 66.0)
+    assert (xga_rank, sh_rank, xgf_rank, gk_rank, round(lg_xga, 3)) == (6, 6, 14, 8, 2.955)
+    assert 2.6 < wi[2][1] / wi[0][1] < 3.0             # 'nearly triples'
+    assert (round(p_buf, 3), cut_med, cut_lo, cut_hi, buf_med, need) == (0.187, 92.0, 89.0, 96.0, 85.0, 66.0)
     assert (round(need_pg, 3), round(pace_now, 3), round(lrest_pg, 3), (r_w, r_l, r_otl)) == (1.138, 1.0, 1.482, (29, 20, 9))
     assert r_w * 2 + r_otl >= need and float(nov15.probability) == 0.16
-    assert [round(w[1], 3) for w in wi] == [0.185, 0.108, 0.545, 0.381, 0.77]
-    assert [w[2] for w in wi] == [85.0, 82.0, 93.0, 90.0, 97.0]
-    assert (near_n, near_made, round(gk_adj, 3)) == (35, 10, -0.383)
-    assert (round(p_close, 3), round(p_far, 3)) == (0.135, 0.022)
-    assert (fin_pts, round(p_at_fin, 3), near_lo, near_hi, ly_in_near, sh_goals_now, sh_goals_ly) == (93, 0.649, 24, 28, True, 23, 8)
+    assert [round(w[1], 3) for w in wi] == [0.187, 0.1, 0.543, 0.312, 0.711]
+    assert [w[2] for w in wi] == [85.0, 82.0, 93.0, 88.0, 96.0]
+    assert (near_n, near_made, round(gk_adj, 3)) == (35, 10, -0.384)
+    assert (round(p_close, 3), round(p_far, 3)) == (0.134, 0.022)
+    assert (fin_pts, round(p_at_fin, 3), near_lo, near_hi, ly_in_near, sh_goals_now, sh_goals_ly) == (93, 0.608, 24, 28, True, 23, 8)
 
     # ---- chart 1: the two seasons, point by point, and what it takes from here
     fig, ax = plt.subplots(figsize=(11, 6.2), dpi=200)
@@ -274,10 +277,10 @@ Over the last three seasons, {near_made} of the {near_n} teams with {near_lo} to
 ![Last year's goaltending makes it a coin flip. Add fewer chances against: {wi[4][1]:.0%}]({PNG_IF})
 
 - **As things stand: {wi[0][1]:.0%}.** The model expects average goaltending from here and keeps Buffalo's chances for and against near what they've been.
-- **If the goaltending stays at this season's level: {wi[1][1]:.0%}.** Their goalies have saved {abs(A.gk):.2f} goals a game fewer than average so far; keep that up and the chance drops.
+- **If the goaltending stays at this season's level: {wi[1][1]:.0%}.** Their goalies have allowed {abs(A.gk):.2f} goals a game more than an average goalie would have so far; keep that up and the chance drops.
 - **Goaltending like last year's run: {wi[2][1]:.0%}.** If their goalies save {L2.gk:.2f} goals a game more than average again, the chance nearly triples.
-- **Chances allowed cut to league average: {wi[3][1]:.0%}.** If they allowed an average team's chances ({lg_xga:.2f} goals' worth a game instead of {A.xga:.2f}), their playoff chance doubles.
-- **Better goaltending and fewer chances allowed: {wi[4][1]:.0%}.**
+- **Chances allowed cut to league average: {wi[3][1]:.0%}.** If they allowed an average team's chances ({lg_xga:.2f} goals' worth a game instead of {A.xga:.2f}), their playoff chance rises to {wi[3][1]:.0%}.
+- **Goaltending like last year's run and fewer chances allowed: {wi[4][1]:.0%}.**
 
 Each of these holds the change for all {n_left} remaining games.
 

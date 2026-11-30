@@ -29,13 +29,20 @@
    "sha256": "1c1da4d92d0b8caa341e621e137446aded96bf4c1a1af905e7b770d357a7e106",
    "at_utc": "2026-11-30T17:20:55Z",
    "notes": "r2: all Quant 1-6 and Editor 1-5 fixes; 6v4/6v3 in shorthanded, re-pinned; P(made | 93 pts)=0.649 computed; base-rate 24-28 computed; PK small-sample sentence with 23 vs 8 computed; added this-season-goaltending what-if (11%); share image rebuilt; charts checked"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+   "at_utc": "2026-11-30T17:25:25Z",
+   "notes": "r2b: rebuilt clean_nhl_shots_xg (13 Nov. 28 games were missing); added stale-table guard; re-pinned every changed value (ranks 6/6/14/8, league xGA 2.955, p 0.187, what-ifs 10/54/31/71%, 93-pt rate 0.608); 'doubles' replaced with computed value; 'nearly triples' asserted; reviewer's two wording notes applied"
   }
  ],
  "self": {
   "verdict": "pass",
-  "sha256": "1c1da4d92d0b8caa341e621e137446aded96bf4c1a1af905e7b770d357a7e106",
-  "at_utc": "2026-11-30T17:20:55Z",
-  "notes": "r2: all Quant 1-6 and Editor 1-5 fixes; 6v4/6v3 in shorthanded, re-pinned; P(made | 93 pts)=0.649 computed; base-rate 24-28 computed; PK small-sample sentence with 23 vs 8 computed; added this-season-goaltending what-if (11%); share image rebuilt; charts checked"
+  "sha256": "0c0a0341e6c6df25e3a16dc246f6f0c366f048d240bde7e657f7bc625c4f6cd5",
+  "at_utc": "2026-11-30T17:25:25Z",
+  "notes": "r2b: rebuilt clean_nhl_shots_xg (13 Nov. 28 games were missing); added stale-table guard; re-pinned every changed value (ranks 6/6/14/8, league xGA 2.955, p 0.187, what-ifs 10/54/31/71%, 93-pt rate 0.608); 'doubles' replaced with computed value; 'nearly triples' asserted; reviewer's two wording notes applied"
  },
  "quant": {
   "verdict": "fail",
