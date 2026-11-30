@@ -18,7 +18,7 @@ def main():
     mb, me = m.mu(coef, m.raw(off, de, lg, ratio, "BUF", "EDM"), 0), m.mu(coef, m.raw(off, de, lg, ratio, "EDM", "BUF"), 1)
     p_e, p_tie = m.win_prob(me, mb, p_ot)          # home team first
     p_b = 1 - p_e
-    assert round(p_b, 2) == 0.44
+    assert round(p_b, 2) == 0.43
     pid = add_prediction(game_id=GAME, subject="Sabres at Oilers", claim_text="Sabres beat the Oilers in Edmonton (any result: regulation, OT or shootout)",
                          metric="BUF_win", threshold="win", probability=round(p_b, 2), model_version=m.VERSION, sport="NHL",
                          kickoff=PUCK_DROP, season="20262027", week="",

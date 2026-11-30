@@ -6,12 +6,49 @@
    "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
    "at_utc": "2026-11-30T17:14:41Z",
    "notes": "All stats asserted verbatim in the story by game_notes.write"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+   "at_utc": "2026-11-30T17:21:40Z",
+   "notes": "FAIL: clean_nhl_shots_xg missing all 13 Nov 28 games (incl. EDM at SEA); per-game chances/finishing, goalie table, Draisaitl 24->25, McDavid 15->16, Thompson 5th->6th, BUF 4th->6th-most chances allowed, Levi 14->15, win chance 44%->43%. Rebuild clean tables, re-pin, regenerate. Records, splits, rest, meetings, split-half, EDM history, Levi 63, home/away handling verified.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+   "at_utc": "2026-11-30T17:21:41Z",
+   "notes": "FAIL (needs edits): notes point 2 'this well' has no referent; chart title clunky; '+0.76 a game' label; bare decimals in lead; add how-we-checked sentence; optional 'favorite' wording. No banned phrases, no betting content.",
+   "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "317c49c9058ea4b7d7ad59bc9aa2c64af70190c803c3990133930dcd6eca6e27",
+   "at_utc": "2026-11-30T17:27:43Z",
+   "notes": "r2: numbers updated to the rebuilt data; editor fixes 1 and 7; all stats verbatim in story (asserted)"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "317c49c9058ea4b7d7ad59bc9aa2c64af70190c803c3990133930dcd6eca6e27",
+  "at_utc": "2026-11-30T17:27:43Z",
+  "notes": "r2: numbers updated to the rebuilt data; editor fixes 1 and 7; all stats verbatim in story (asserted)"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
-  "at_utc": "2026-11-30T17:14:41Z",
-  "notes": "All stats asserted verbatim in the story by game_notes.write"
+  "at_utc": "2026-11-30T17:21:40Z",
+  "notes": "FAIL: clean_nhl_shots_xg missing all 13 Nov 28 games (incl. EDM at SEA); per-game chances/finishing, goalie table, Draisaitl 24->25, McDavid 15->16, Thompson 5th->6th, BUF 4th->6th-most chances allowed, Levi 14->15, win chance 44%->43%. Rebuild clean tables, re-pin, regenerate. Records, splits, rest, meetings, split-half, EDM history, Levi 63, home/away handling verified.",
+  "report": "2026-12-01-sabres-edm-pregame-notes-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "70e1cbf2232065a62ef61c25d4cdc3a485a2ea1a16193c8842f88acc0c6022ce",
+  "at_utc": "2026-11-30T17:21:41Z",
+  "notes": "FAIL (needs edits): notes point 2 'this well' has no referent; chart title clunky; '+0.76 a game' label; bare decimals in lead; add how-we-checked sentence; optional 'favorite' wording. No banned phrases, no betting content.",
+  "report": "2026-12-01-sabres-edm-pregame-notes-editor.md"
  }
 }

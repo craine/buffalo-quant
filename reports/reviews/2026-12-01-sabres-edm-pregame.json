@@ -6,12 +6,49 @@
    "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
    "at_utc": "2026-11-30T17:14:41Z",
    "notes": "All numbers pinned; player ids verified by name; win_prob home-first (EDM home); distance definition aligned with Nov 30 story; chart checked; Edmonton history checked so the regression claim doesn't hide an exception; logger written, not run"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
+   "at_utc": "2026-11-30T17:21:39Z",
+   "notes": "FAIL: clean_nhl_shots_xg missing all 13 Nov 28 games (incl. EDM at SEA); per-game chances/finishing, goalie table, Draisaitl 24->25, McDavid 15->16, Thompson 5th->6th, BUF 4th->6th-most chances allowed, Levi 14->15, win chance 44%->43%. Rebuild clean tables, re-pin, regenerate. Records, splits, rest, meetings, split-half, EDM history, Levi 63, home/away handling verified.",
+   "report": "2026-12-01-sabres-edm-pregame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
+   "at_utc": "2026-11-30T17:21:40Z",
+   "notes": "FAIL (needs edits): notes point 2 'this well' has no referent; chart title clunky; '+0.76 a game' label; bare decimals in lead; add how-we-checked sentence; optional 'favorite' wording. No banned phrases, no betting content.",
+   "report": "2026-12-01-sabres-edm-pregame-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "041234805d4c46b79d71dbdee0a135b5f43038cb572196d29e9209010e1d9532",
+   "at_utc": "2026-11-30T17:27:43Z",
+   "notes": "r2: shot table rebuilt (13 Nov. 28 games were missing), stale-table guard added, all values re-pinned (Sabres 43%, EDM +21, Draisaitl 25, Thompson 6th, BUF xGA 6th-most); editor fixes 1-7 applied; logger assert 0.43; dek updated; chart title shortened to fit; share image rebuilt"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "041234805d4c46b79d71dbdee0a135b5f43038cb572196d29e9209010e1d9532",
+  "at_utc": "2026-11-30T17:27:43Z",
+  "notes": "r2: shot table rebuilt (13 Nov. 28 games were missing), stale-table guard added, all values re-pinned (Sabres 43%, EDM +21, Draisaitl 25, Thompson 6th, BUF xGA 6th-most); editor fixes 1-7 applied; logger assert 0.43; dek updated; chart title shortened to fit; share image rebuilt"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
-  "at_utc": "2026-11-30T17:14:41Z",
-  "notes": "All numbers pinned; player ids verified by name; win_prob home-first (EDM home); distance definition aligned with Nov 30 story; chart checked; Edmonton history checked so the regression claim doesn't hide an exception; logger written, not run"
+  "at_utc": "2026-11-30T17:21:39Z",
+  "notes": "FAIL: clean_nhl_shots_xg missing all 13 Nov 28 games (incl. EDM at SEA); per-game chances/finishing, goalie table, Draisaitl 24->25, McDavid 15->16, Thompson 5th->6th, BUF 4th->6th-most chances allowed, Levi 14->15, win chance 44%->43%. Rebuild clean tables, re-pin, regenerate. Records, splits, rest, meetings, split-half, EDM history, Levi 63, home/away handling verified.",
+  "report": "2026-12-01-sabres-edm-pregame-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "f8feefb57213578aa935745bed0cdbbb7599a1c6ab4009b0b273bbd9e030677d",
+  "at_utc": "2026-11-30T17:21:40Z",
+  "notes": "FAIL (needs edits): notes point 2 'this well' has no referent; chart title clunky; '+0.76 a game' label; bare decimals in lead; add how-we-checked sentence; optional 'favorite' wording. No banned phrases, no betting content.",
+  "report": "2026-12-01-sabres-edm-pregame-editor.md"
  }
 }

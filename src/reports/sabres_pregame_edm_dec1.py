@@ -47,6 +47,8 @@ def main(as_of=AS_OF):
     s["xg"] = s.xg * s.season.map(cal)
     u = s[unb]
     cur = u[u.season == SEASON]
+    missing = set(gm.game_id) - set(u.game_id)
+    assert not missing, f"clean_nhl_shots_xg is stale: {len(missing)} played games have no shots (re-run src.clean.nhl and src.metrics.nhl_xg)"
     names = query("SELECT player_id, MAX(first)||' '||MAX(last) AS name FROM raw_nhl_rosters GROUP BY player_id").set_index("player_id").name
     g26 = gm[gm.season == SEASON]
     assert (names[THOMPSON], names[DRAISAITL], names[MCDAVID], names[LEVI]) == ("Tage Thompson", "Leon Draisaitl", "Connor McDavid", "Devon Levi")
@@ -152,18 +154,18 @@ def main(as_of=AS_OF):
     pin = lambda v: tuple(round(float(z), 3) for z in v)
     assert (rstr(rec[rec.team == US]), rstr(rec[rec.team == THEM]), rstr(b_road), rstr(e_home)) == ("11-11-4", "18-7-4", "6-4-4", "7-5-2")
     assert (pts(US), pts(THEM), e_pct_rk) == (26, 40, 4)
-    assert pin(e[["share", "fin", "sv", "xgf_g", "xga_g", "gf_g", "fin_tot"]]) == (0.485, 0.758, 0.025, 2.586, 2.749, 3.345, 21.995)
-    assert tuple(int(e[c]) for c in ("fin_rk", "xgf_g_rk", "gf_g_rk", "sv_rk", "share_rk")) == (1, 27, 4, 15, 20)
-    assert pin(b[["share", "fin", "sv", "xgf_g", "xga_g"]]) == (0.483, 0.017, -0.158, 2.983, 3.188)
-    assert tuple(int(b[c]) for c in ("xga_g_rk", "share_rk", "sv_rk", "fin_rk")) == (4, 21, 25, 14) and round(second_fin, 3) == 0.564
+    assert pin(e[["share", "fin", "sv", "xgf_g", "xga_g", "gf_g", "fin_tot"]]) == (0.49, 0.737, 0.026, 2.711, 2.819, 3.448, 21.369)
+    assert tuple(int(e[c]) for c in ("fin_rk", "xgf_g_rk", "gf_g_rk", "sv_rk", "share_rk")) == (1, 27, 4, 15, 19)
+    assert pin(b[["share", "fin", "sv", "xgf_g", "xga_g"]]) == (0.483, 0.026, -0.168, 2.974, 3.178)
+    assert tuple(int(b[c]) for c in ("xga_g_rk", "share_rk", "sv_rk", "fin_rk")) == (6, 21, 25, 14) and round(second_fin, 3) == 0.641
     assert (round(top_fin_o, 1), round(top_fin_e, 1), len(topf)) == (13.8, -0.5, 24)
     assert pin(edm_hist.full) == (-17.361, -20.726, 2.804) and len(best5_kept) == 1 and best5_kept.team.iloc[0] == "CBJ"  # named Columbus in the text
-    assert (round(p10, 3), round(p40, 3)) == (0.135, 0.022)
-    assert (g_of(DRAISAITL), rk_of(DRAISAITL), g_of(MCDAVID), g_of(THOMPSON), rk_of(THOMPSON)) == (24, 1, 15, 17, 5)
-    assert (int(dr.g), round(float(dr.x), 1), int(dr.n), int(en.get(DRAISAITL, 0))) == (21, 13.3, 150, 3)
+    assert (round(p10, 3), round(p40, 3)) == (0.134, 0.022)
+    assert (g_of(DRAISAITL), rk_of(DRAISAITL), g_of(MCDAVID), g_of(THOMPSON), rk_of(THOMPSON)) == (25, 1, 16, 17, 6)
+    assert (int(dr.g), round(float(dr.x), 1), int(dr.n), int(en.get(DRAISAITL, 0))) == (22, 13.7, 157, 3)
     assert (levi_buf, levi_seasons) == (63, [20232024, 20242025])
     assert (rest_b, rest_e, ly_w, len(ly), sch.home, sch.start_utc) == (3, 2, 2, 2, THEM, "2026-12-02T01:00:00Z")
-    assert (round(p_b, 3), round(mu_b, 2), round(mu_e, 2), round(p_tie, 3)) == (0.439, 2.89, 3.23, 0.164)
+    assert (round(p_b, 3), round(mu_b, 2), round(mu_e, 2), round(p_tie, 3)) == (0.433, 2.89, 3.28, 0.162)
 
     from src.ledger.ledger import PRED_COLS, PRED_CSV, _read
     lp = _read(PRED_CSV, PRED_COLS)
@@ -184,12 +186,12 @@ def main(as_of=AS_OF):
         ax.scatter([x_], [y_], s=110, color=col_, edgecolor="white", lw=1.5, zorder=4)
         ax.annotate(lab, (x_, y_), xytext=(8, 6), textcoords="offset points", fontsize=11, fontweight="bold", color=col_)
     ax.annotate("", (e.xgf_g, e.gf_g), xytext=(e.xgf_g, e.xgf_g), arrowprops=dict(arrowstyle="->", color=EDM_ORANGE, lw=1.4), zorder=3)
-    ax.text(e.xgf_g - 0.03, (e.gf_g + e.xgf_g) / 2, f"+{e.fin:.2f} a game", ha="right", va="center", fontsize=9.5, color=EDM_ORANGE)
+    ax.text(e.xgf_g - 0.03, (e.gf_g + e.xgf_g) / 2, f"+{e.fin:.2f} goals a game\nbeyond its chances", ha="right", va="center", fontsize=9.5, color=EDM_ORANGE)
     ax.set_xlim(lo_, hi_); ax.set_ylim(lo_, hi_)
     ax.set_xlabel("What a team's scoring chances were worth, goals per game")
     ax.set_ylabel("Goals scored per game (empty nets left out)")
     ax.grid(color="#EEF0F3"); ax.set_axisbelow(True)
-    finish(fig, "No team scores more beyond what its chances are worth than Edmonton",
+    finish(fig, "No NHL team outscores its scoring chances like Edmonton",
            f"Every NHL team, 2026-27 regular season through {pd.Timestamp(as_of):%b. %-d}. Above the dashed line: scoring more than the chances were worth.",
            f"{len(tm)} teams, {len(g26)} games. Empty-net goals left out.")
     fig.savefig(OUT / PNG)
@@ -206,19 +208,20 @@ def main(as_of=AS_OF):
 
 **The Oilers are {rstr(rec[rec.team == THEM])} with {pts(THEM)} points, {ordn(e_pct_rk)} in the NHL by points per game. They don't get many scoring chances: theirs have been worth
 {e.xgf_g:.2f} goals a game, {ordn(e.xgf_g_rk)} of 32. But they've scored {e.gf_g:.2f} a game, {ordn(e.gf_g_rk)}-most, about {e.fin_tot:.0f} more goals than their chances were worth. No team has
-finished better; the next best is {second_fin:+.2f} a game to Edmonton's {e.fin:+.2f}. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
-its chances were worth or less. Teams that finish this well in the first half of a season have mostly come back to average in the second.
-Our model, which counts chances, not finishing, makes Edmonton the favorite at home: Sabres {p_b:.0%}.**
+finished better; Edmonton is {e.fin:.2f} goals a game beyond its chances; the next-best team is {second_fin:.2f}. It isn't who they've been: in each of the last three seasons, Edmonton scored about what
+its chances were worth or less. Teams that finish as well as Edmonton has this season have mostly come back to average in the second half.
+Our model, which counts chances, not finishing, still gives Edmonton the edge at home: Sabres {p_b:.0%}.**
 
 *Sabres at Oilers, Tuesday, Dec. 1, 8 p.m. ET (6 p.m. in Edmonton). Sabres {rstr(rec[rec.team == US])} ({pts(US)} points), Oilers {rstr(rec[rec.team == THEM])} ({pts(THEM)} points), through Nov. {pd.Timestamp(as_of).day}.*
 
-![No team scores more beyond what its chances are worth than Edmonton]({PNG})
+![No NHL team outscores its scoring chances like Edmonton]({PNG})
 
 ## How Edmonton's scoring got so far ahead of its chances
 
 Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
 from within 10 feet has gone in about {p10:.1%} of the time; one from 40 feet or more, about {p40:.1%}. Add those up and you get what a team's chances were worth.
-Edmonton's have been worth about {e.xgf:.0f} goals in {int(e.gp)} games. The Oilers have scored {int(e.ngf)}, not counting empty nets.
+The shots come from the NHL's public play-by-play. We tested the shot values on a full season the model never saw (2025-26), and each season we
+scale them so the league's chances add up to the league's goals. Edmonton's have been worth about {e.xgf:.0f} goals in {int(e.gp)} games. The Oilers have scored {int(e.ngf)}, not counting empty nets.
 
 **Leon Draisaitl** leads the NHL with {g_of(DRAISAITL)} goals. On his own shots, {int(dr.g)} goals (empty nets left out) on chances worth about {dr.x:.0f}, from {int(dr.n)} shots.
 **Connor McDavid** has {g_of(MCDAVID)}.
@@ -237,7 +240,7 @@ None of that says it stops Tuesday. It says Edmonton's record is ahead of how it
 
 - **Buffalo gives up chances; Edmonton doesn't usually make many.** The Sabres allow the {ordn(b.xga_g_rk)}-most in the NHL ({b.xga_g:.2f} goals' worth a game). Edmonton creates the {ordn(33 - e.xgf_g_rk)}-fewest ({e.xgf_g:.2f}).
 - **Goaltending:** Buffalo's goalies have allowed about {abs(b.sv_tot):.0f} more goals than an average goalie would have ({ordn(b.sv_rk)} of 32). Edmonton's are about average ({ordn(e.sv_rk)}).
-- **Tage Thompson** has {g_of(THOMPSON)} goals, {ordn(rk_of(THOMPSON))} in the NHL.
+- **The Sabres' Tage Thompson** has {g_of(THOMPSON)} goals, {ordn(rk_of(THOMPSON))} in the NHL.
 - **Devon Levi**, in Edmonton's net for {int(eg[eg.goalie_id == LEVI].gp.iloc[0])} games this season, dressed for {levi_buf} Sabres games over 2023-24 and 2024-25.
 - **Rest:** the Sabres last played Friday, three days off. The Oilers played Saturday in Seattle, two days off.
 - **Home and road:** the Sabres are {rstr(b_road)} away from Buffalo; the Oilers are {rstr(e_home)} at home.
@@ -259,7 +262,7 @@ Ranks are among all {n_gk} goalies this season. Starters weren't confirmed when 
 
 Our model expects about **{mu_e:.1f} goals for Edmonton and {mu_b:.1f} for Buffalo**, with about a {p_tie:.0%} chance the game is tied after 60 minutes. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it already treats the Oilers as average finishers: the
-come-back-to-average the history above points to. Even then, Edmonton is favored, mostly because Buffalo allows so many chances and the game is in Edmonton.
+come-back-to-average the history above points to. Even then, Edmonton has the edge, mostly because Buffalo allows so many chances and the game is in Edmonton.
 
 ## For the stat-heads
 
