@@ -10,7 +10,7 @@ import urllib.request
 
 import pandas as pd
 
-from src.db import connect
+from src.db import connect, write
 
 URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv"
 
@@ -23,7 +23,7 @@ def main():
     df = df.astype({"season": "int64", "team": "string", "conf": "string", "division": "string"})
     con = connect()
     con.execute("DROP TABLE IF EXISTS raw_nfl_standings")
-    df.to_sql("raw_nfl_standings", con, index=False)
+    write(df, "raw_nfl_standings", con)
     con.commit()
     print("raw_nfl_standings", len(df), int(df.season.min()), int(df.season.max()))
 

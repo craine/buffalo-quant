@@ -76,7 +76,7 @@ All confirmed live for 2026 on 2026-09-20.
 | Snap counts | `snap_counts/snap_counts_{year}.parquet` | 2012+ (loaded 2018+); verified 2026-11-10; carries `pfr_player_id` |
 | Weekly rosters | `weekly_rosters/roster_weekly_{year}.parquet` | 2026 loaded; verified 2026-11-12; status (ACT, DEV practice squad, RES reserve, INA) and team by week |
 | Players (one file) | `players/players.parquet` | all; verified 2026-11-12; links `gsis_id` to `pfr_id` (snap counts, PFR charting) |
-| Standings with playoff seeds (nfldata, not nflverse-data) | `https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv` -> `raw_nfl_standings` (`src/ingest/nfldata.py`) | 2002+; verified 2026-11-30. Use `seed` only: its `playoff` column is incomplete. 1990-2001 seeds: `config/nfl_seeds_1990_2001.json` (Wikipedia, two pages per season checked). `src/metrics/nfl_seeds.py` checks all seeds against the bracket |
+| Standings with playoff seeds (nfldata, not nflverse-data) | `https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv` -> `raw_nfl_standings` (`src/ingest/nfldata.py`) | 2002+; verified 2026-11-30. Use `seed` only: its `playoff` column is incomplete. 1990-2001 seeds: `config/nfl_seeds_1990_2001.json` (each season's Wikipedia playoff page; Super Bowl matchups checked against a second page, 1999-2001 against raw_schedules). Wild cards are seeds 4-6 before 2002, 5-7 after (`nfl_seeds.wild_card`). `src/metrics/nfl_seeds.py` checks all seeds against the bracket |
 
 Current-season files update as games finish. Ingest must be idempotent: re-running replaces
 the season's rows, never duplicates them.

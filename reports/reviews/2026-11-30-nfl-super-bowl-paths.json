@@ -6,12 +6,49 @@
    "sha256": "1955a4b5db5877ac84fe817258461d2af3b3a4ed30dbd99a401c05156d59e06f",
    "at_utc": "2026-11-30T18:42:07Z",
    "notes": "All numbers pinned; seeds loaded through nfl_seeds (bracket checks every load); opponent strength excludes head-to-head games (fixed circularity; r fell from -0.42 to -0.20); franchise codes join 1990s names; tie claims computed; charts checked"
+  },
+  {
+   "stage": "quant",
+   "verdict": "fail",
+   "sha256": "1955a4b5db5877ac84fe817258461d2af3b3a4ed30dbd99a401c05156d59e06f",
+   "at_utc": "2026-11-30T18:49:21Z",
+   "notes": "Wild-card claim false (1990-2001 4 seeds were wild cards incl. 1992 Bills: 8 trips/6 titles); 3-vs-4 seed comparison mixes eras; 'few more games'/'real edge' overclaim (half a win; no No.1-seed gain); 'same record' split is pooled; tie binning label; small samples. All other numbers re-derived and match; 1990-2001 seeds spot-checked vs PFR 1992 + HOF bracket 1990-99, no discrepancy.",
+   "report": "2026-11-30-nfl-super-bowl-paths-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "fail",
+   "sha256": "1955a4b5db5877ac84fe817258461d2af3b3a4ed30dbd99a401c05156d59e06f",
+   "at_utc": "2026-11-30T18:49:21Z",
+   "notes": "Needs edits: wild-card/4-seed fact fix, 'win share' jargon in body, schedule close overclaim, table row format, 7-seed row and seed-meaning note, chart footer wording, ties line, small-sample label in lead.",
+   "report": "2026-11-30-nfl-super-bowl-paths-editor.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
+   "at_utc": "2026-11-30T18:52:40Z",
+   "notes": "r2: wild cards defined by era (4-6 pre-2002) -> 8 trips 6 titles; 3-vs-4 seed comparison now since 2002; schedule section reworded (half a win; no No. 1 seed edge, computed); 6-5 vs 7-4 split computed; lede backed by computed 10-1 by-seed split; ties grouped as in the table; seeds module gains divisional, conference and Super Bowl AFC-NFC checks; franchise codes for OAK/SD/STL; CLAUDE.md row fixed; db.write; card order; editor fixes"
   }
  ],
  "self": {
   "verdict": "pass",
+  "sha256": "2f6af096bf29ee018a617773c9bead363b2357cf2e9844bf3abfa29e7827309d",
+  "at_utc": "2026-11-30T18:52:40Z",
+  "notes": "r2: wild cards defined by era (4-6 pre-2002) -> 8 trips 6 titles; 3-vs-4 seed comparison now since 2002; schedule section reworded (half a win; no No. 1 seed edge, computed); 6-5 vs 7-4 split computed; lede backed by computed 10-1 by-seed split; ties grouped as in the table; seeds module gains divisional, conference and Super Bowl AFC-NFC checks; franchise codes for OAK/SD/STL; CLAUDE.md row fixed; db.write; card order; editor fixes"
+ },
+ "quant": {
+  "verdict": "fail",
   "sha256": "1955a4b5db5877ac84fe817258461d2af3b3a4ed30dbd99a401c05156d59e06f",
-  "at_utc": "2026-11-30T18:42:07Z",
-  "notes": "All numbers pinned; seeds loaded through nfl_seeds (bracket checks every load); opponent strength excludes head-to-head games (fixed circularity; r fell from -0.42 to -0.20); franchise codes join 1990s names; tie claims computed; charts checked"
+  "at_utc": "2026-11-30T18:49:21Z",
+  "notes": "Wild-card claim false (1990-2001 4 seeds were wild cards incl. 1992 Bills: 8 trips/6 titles); 3-vs-4 seed comparison mixes eras; 'few more games'/'real edge' overclaim (half a win; no No.1-seed gain); 'same record' split is pooled; tie binning label; small samples. All other numbers re-derived and match; 1990-2001 seeds spot-checked vs PFR 1992 + HOF bracket 1990-99, no discrepancy.",
+  "report": "2026-11-30-nfl-super-bowl-paths-quant.md"
+ },
+ "editor": {
+  "verdict": "fail",
+  "sha256": "1955a4b5db5877ac84fe817258461d2af3b3a4ed30dbd99a401c05156d59e06f",
+  "at_utc": "2026-11-30T18:49:21Z",
+  "notes": "Needs edits: wild-card/4-seed fact fix, 'win share' jargon in body, schedule close overclaim, table row format, 7-seed row and seed-meaning note, chart footer wording, ties line, small-sample label in lead.",
+  "report": "2026-11-30-nfl-super-bowl-paths-editor.md"
  }
 }
