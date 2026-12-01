@@ -64,6 +64,13 @@ CSS = """
 .nn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:14px}
 .nn-fig{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
 .nn-fig img{width:100%;height:auto;border-radius:10px;display:block}.nn-fig:hover span{text-decoration:underline}
+.gd-new{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:14px}
+.gd-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:12px;padding:20px 22px;color:var(--ink);text-decoration:none}
+.gd-card.sabres{border-top-color:#0B1530}.gd-card:hover{border-color:#B9C2D3;color:var(--ink)}.gd-card:hover .gd-ctl{text-decoration:underline}
+.gd-cmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4B5563}
+.gd-cmeta .new{background:var(--red);color:#fff;border-radius:4px;padding:2px 7px}
+.gd-cn{font-size:40px;font-weight:800;color:var(--navy);line-height:1}.gd-cnl{font-size:14px;color:#4B5563;line-height:1.4}
+.gd-ctl{font-size:20px;font-weight:800;line-height:1.25}.gd-cd{font-size:15px;color:#374151;line-height:1.45;margin:0}
 .rc-r small{display:block;color:#4B5563;font-size:12.5px}
 .rc-big{white-space:nowrap}@media(max-width:600px){.rc-trio .rc-big{font-size:22px}.rc-trio>div{padding:12px 10px}}
 """
@@ -144,6 +151,23 @@ def build_numbers(articles, texts, page, site):
             '<p class="dek">The stat that told the story, from each of our recaps. Every number comes from the story it links to.</p>'
             f'<div class="nn-grid">{figs or "<p>None yet.</p>"}</div>')
     (site / "numbers" / "index.html").write_text(page("Number of the Night | Buffalo Quant Desk", body, "", 1))
+
+
+def _new_card(a, texts, today):
+    """A story card for the top of the home page: team, date, headline number (from its hero file), title, summary."""
+    hj = ROOT / "reports" / a[1].replace(".md", ".hero.json")
+    num = ""
+    if hj.exists():
+        n, l = json.loads(hj.read_text())["big"][0]
+        num = f'<div><div class="gd-cn">{html.escape(str(n))}</div><div class="gd-cnl">{html.escape(l)}</div></div>'
+    d = _art_date(a)
+    flag = '<span class="new">New</span>' if (today - d).days <= 2 else ""
+    return (f'<a class="gd-card {_team(a).lower()}" href="analysis/{a[0]}.html"><div class="gd-cmeta">'
+            f'<span>{"NHL" if _team(a) == "Sabres" else "NFL"} · {_team(a)} · {d.strftime("%b.")} {d.day}</span>{flag}</div>'
+            f'{num}<div class="gd-ctl">{html.escape(_title(texts, a[0]))}</div><p class="gd-cd">{html.escape(a[4])}</p></a>')
+
+
+NEW_ON_HOME = 3   # newest stories shown as cards right under the record strip
 
 
 def _call_for(m, game):
@@ -232,9 +256,20 @@ def build_home(articles, texts, m, page, site):
                 f'<span class="gd-up" style="color:#4B5563">After that</span></span></div>'
                 f'<h2>{html.escape(_matchup(other))}</h2><p style="margin:0;color:#374151">{_when(other["start_utc"])}</p>{last_line}</article>')
 
+    # the newest stories, as cards near the top; skip the preview the headline already links and the recap shown above
+    hero_pv = _preview_for(articles, nxt)[0] if nxt and _preview_for(articles, nxt) else None
+    fresh = [a for a in articles if a[0] not in used and a[0] != hero_pv][:NEW_ON_HOME]
+    used |= {a[0] for a in fresh}
+    if hero_pv:
+        used.add(hero_pv)
+    today = datetime.now(ET).date()
+    new_html = ('<section><div class="shead"><h2>New on the desk</h2><a href="analysis/">All stories &rarr;</a></div>'
+                f'<div class="gd-new">{"".join(_new_card(a, texts, today) for a in fresh)}</div></section>') if fresh else ""
+
     latest = {}
     for a, name in share_images(articles):
-        latest.setdefault(_team(a), (a, name))
+        if a[0] not in used:
+            latest.setdefault(_team(a), (a, name))
     night = ""
     if latest:
         used |= {a[0] for a, _ in latest.values()}   # each story shows once on the home page
@@ -257,6 +292,7 @@ def build_home(articles, texts, m, page, site):
           f"if(!g||!G.length||g===G[0])return;const t=document.getElementById('gd-title'),w=document.getElementById('gd-when');"
           f"if(t&&w){{t.textContent=g.title;w.textContent=g.when;}}}})();</script>")
     body = f"""{top}{strip}<div class="wrap">
+{new_html}
 <section><div class="gd-row">{last_html}{side}</div></section>
 {night}
 <section><div class="shead"><h2>Latest</h2><a href="analysis/">All {len(articles)} stories &rarr;</a></div><div class="gd-cols">{cols}</div></section>
