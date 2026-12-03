@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "42f0b21fa5418caa6439fb4423d55810bc912ac948d0278a668c3c0c99040381",
+   "at_utc": "2026-12-03T13:40:32Z",
+   "notes": "All numbers from the generator and pinned (PINS); AS_OF 2026-12-02 with every Dec. 2 game final and stale-table guard; model 52.1% matches logger assert 0.52; logger not run (needs Charlie's go); chart opened, labels clear; Calgary's three-season finishing history disclosed against the league-wide pattern; no betting language."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "42f0b21fa5418caa6439fb4423d55810bc912ac948d0278a668c3c0c99040381",
+  "at_utc": "2026-12-03T13:40:32Z",
+  "notes": "All numbers from the generator and pinned (PINS); AS_OF 2026-12-02 with every Dec. 2 game final and stale-table guard; model 52.1% matches logger assert 0.52; logger not run (needs Charlie's go); chart opened, labels clear; Calgary's three-season finishing history disclosed against the league-wide pattern; no betting language."
+ }
+}
