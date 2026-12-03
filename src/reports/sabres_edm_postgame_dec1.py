@@ -102,6 +102,15 @@ def main(as_of=AS_OF):
     n_so, n_big, big_won = len(sg), len(big), int(big.won.sum())
     edges = d[d.edge > 0]
     edge_won = float(edges.won.mean())
+    n_edge, n_edge_won, n_tied = len(edges), int(edges.won.sum()), int((d.edge == 0).sum() // 2)
+    others = big[big.game_id != GAME]
+    big_winner = others[others.won].team.tolist()
+    assert big_winner == ["TBL"] and GAME in set(big.game_id)
+    # shots on goal each goalie faced (goals included)
+    sog_vs = {t: int(gs[(gs.team == t)].on_goal.sum()) for t in ("BUF", "EDM")}
+    ot_late_e = gs[(gs.period == 4) & (gs.team == "EDM") & (gs.skaters_for > gs.skaters_against)]
+    ot_late_b_sh = int(((gs.period == 4) & (gs.team == "BUF") & (gs.on_goal == 1) & (gs.skaters_for < gs.skaters_against)).sum())
+    assert int(ot_late_e.on_goal.sum()) == 0 and ot_late_b_sh == 1
 
     # ---- Edmonton's finishing, before and after
     c = u[u.season == SEASON]
@@ -142,7 +151,7 @@ def main(as_of=AS_OF):
     vals = dict(x_b=round(x_b, 2), x_e=round(x_e, 2), reg_b=round(float(reg.BUF), 2), reg_e=round(float(reg.EDM), 2), ot_b=round(ot_b, 2), ot_e=round(ot_e, 2),
                 ot_sog=(ot_sog_b, ot_sog_e), sog=(sog_b, sog_e), ot_pp=ot_pp, so=(so_b_g, len(so_b), so_e_g, len(so_e)), so_scorers=so_scorers,
                 goalies=(int(gl.loc["BUF", "n"]), int(gl.loc["BUF", "ga"]), round(float(gl.loc["BUF", "x"]), 2), int(gl.loc["EDM", "n"]), int(gl.loc["EDM", "ga"]), round(float(gl.loc["EDM", "x"]), 2)),
-                rare=(n_so, n_big, big_won, round(edge_won, 3)), e_fin=(round(e_pre, 2), round(e_post, 2), round(e_pre_tot, 1), round(e_post_tot, 1), e_rank, e_under, n_e),
+                rare=(n_so, n_big, big_won, round(edge_won, 3), n_edge, n_edge_won, n_tied, big_winner), sog_vs=sog_vs, e_fin=(round(e_pre, 2), round(e_post, 2), round(e_pre_tot, 1), round(e_post_tot, 1), e_rank, e_under, n_e),
                 rec=(W, L, OTL, pts, len(bg), bso_w, len(bso)), nhl_sog=nhl_sog, ledger=(float(pr.probability), int(mg.outcome), round(float(mg.brier), 4), right, len(m)),
                 goals=[(r.name, int(r.period), round(float(r.dist)), round(float(r.xg), 2)) for r in goals.itertuples()])
     print(json.dumps(vals, indent=1, default=str))
@@ -178,12 +187,12 @@ def main(as_of=AS_OF):
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
-    md = f"""# Oilers 3, Sabres 2: Buffalo outshot Edmonton {ot_sog_b}-{ot_sog_e} in overtime and still lost the shootout
+    md = f"""# Oilers 3, Sabres 2: Buffalo outshot Edmonton {ot_sog_b}-{ot_sog_e} in overtime and lost the shootout
 
 **The Sabres took a point in Edmonton on Tuesday, and nearly two. Edmonton had the better chances in regulation, worth about {reg.EDM:.1f} goals to Buffalo's {reg.BUF:.1f}.
 Then Buffalo had all of overtime: {ot_sog_b} shots on goal to {ot_sog_e}, chances worth {ot_b:.1f} goals to Edmonton's {ot_e:.2f}. Former Sabre Devon Levi stopped every one,
-Buffalo went 0 for 2 in the shootout, and Edmonton won it {so_e_g}-{so_b_g}. Since 2023-24, {n_big} teams have outshot their opponent by {ot_sog_b - ot_sog_e} or more in an overtime
-that went to a shootout. {n_big - big_won} of the {n_big} lost. Our call gave Buffalo {pr.probability:.0%}, so Edmonton's win counts as a hit.**
+Buffalo went 0 for 2 in the shootout, and Edmonton won it {so_e_g}-{so_b_g}. Counting Buffalo, {n_big} teams since 2023-24 have outshot their opponent by {ot_sog_b - ot_sog_e} or more
+in an overtime that went to a shootout, and {n_big - big_won} of the {n_big} lost. It's a tiny sample, but it fits a bigger pattern: how a team plays in overtime says nothing about the shootout. Our call gave Buffalo {pr.probability:.0%}, so Edmonton's win counts as a hit.**
 
 ![Edmonton had the better of regulation. Buffalo had the overtime, {ot_sog_b} shots on goal to {ot_sog_e}]({PNG})
 
@@ -192,18 +201,20 @@ that went to a shootout. {n_big - big_won} of the {n_big} lost. Our call gave Bu
 Josh Doan and Josh Norris scored for Buffalo, and the Sabres led 2-0 late in the second period. Then Edmonton's stars tied it: Leon Draisaitl late in the second and
 Connor McDavid early in the third, {int(goals.t.iloc[3] - goals.t.iloc[2])} seconds of game time apart. Through three periods Edmonton had {1 - reg_share:.0%} of the chances.
 
-In overtime, {ot_pp} of Buffalo's {ot_sog_b} shots on goal came with an extra skater, on a power play or a delayed penalty. Edmonton didn't get a shot on goal.
+In overtime, {ot_pp} of Buffalo's {ot_sog_b} shots on goal came with an extra skater, on a power play or a delayed penalty. Edmonton didn't get a shot on goal, even when it had
+the extra skater late in overtime; Buffalo's last shot on goal came a man short.
 
-**In goal:** Colten Ellis allowed {vals['goalies'][1]} goals on {vals['goalies'][0]} unblocked shots worth about {vals['goalies'][2]:.1f}, about {vals['goalies'][2] - vals['goalies'][1]:.1f} fewer
-than an average goalie would have. Levi, who played for Buffalo in 2023-24 and 2024-25, allowed {vals['goalies'][4]} on {vals['goalies'][3]} worth about {vals['goalies'][5]:.1f}.
+**In goal:** Colten Ellis allowed {vals['goalies'][1]} goals on {sog_vs['EDM']} shots on goal ({vals['goalies'][0]} counting misses), chances worth about {vals['goalies'][2]:.1f}: about {vals['goalies'][2] - vals['goalies'][1]:.1f}
+fewer goals than an average goalie would have allowed. Levi, who played for Buffalo in 2023-24 and 2024-25, allowed {vals['goalies'][4]} on {sog_vs['BUF']} shots on goal ({vals['goalies'][3]} counting misses), worth about {vals['goalies'][5]:.1f}.
 
 **The shootout:** {so_scorers[0]} and {so_scorers[1]} scored for Edmonton. Buffalo went 0 for 2. The Sabres are {bso_w}-{len(bso) - bso_w} in shootouts this season.
 
 ## How rare that overtime was
 
 We counted shots on goal in overtime for both teams in every NHL game since 2023-24 that went to a shootout: {n_so:,} games. A team outshot its opponent by
-{ot_sog_b - ot_sog_e} or more in only {n_big} of them, and only {big_won} of those {n_big} won the shootout. Across all {n_so:,} games, the team with more overtime shots on goal
-won the shootout {edge_won:.0%} of the time, a little worse than a coin flip. Once the shootout starts, the overtime doesn't help.
+{ot_sog_b - ot_sog_e} or more in only {n_big} of them, Buffalo's included, and only one, Tampa Bay, won the shootout. Four games is far too few to prove anything on its own.
+The bigger sample says the same thing. In the {n_edge} games where one team had more overtime shots on goal, that team won the shootout {n_edge_won} times ({edge_won:.0%}), about a coin flip.
+How a team played in overtime told you nothing about who would win the shootout.
 
 ## What it means
 
@@ -216,7 +227,7 @@ in {e_under} of its {n_e} games. One game doesn't settle it either way.
 ## How we measure "chances"
 
 Every shot that isn't blocked gets a value: the share of similar shots that go in, based on distance, angle, shot type and whether it's a rebound or rush.
-Add them up and you get what a team's chances were worth. Draisaitl's goal from {vals['goals'][2][2]} feet was a chance worth about {vals['goals'][2][3]:.0%}; Norris's from
+Whether a team is on a power play counts too. Add them up and you get what a team's chances were worth. Draisaitl's goal from {vals['goals'][2][2]} feet was a chance worth about {vals['goals'][2][3]:.0%}; Norris's from
 {vals['goals'][1][2]} feet, about {vals['goals'][1][3]:.0%}. The values are scaled each season so that, across the league, chances add up to goals. Shootout attempts aren't counted.
 
 **How we checked it.** The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: {sog_b} for Buffalo and {sog_e}
@@ -235,21 +246,21 @@ Add each team's two goals and you get the same totals.
 - xG model: unblocked non-empty-net shots, rescaled per season so league xG equals league goals through {as_of} (2026-27 factor {cal.loc[SEASON]:.3f}).
 - Game, all situations incl. OT: xGF {x_b:.2f}, xGA {x_e:.2f}. Regulation: {reg.BUF:.2f} to {reg.EDM:.2f} (BUF xGF% {reg_share:.3f}). OT: {ot_b:.2f} to {ot_e:.2f}; SOG {ot_sog_b}-{ot_sog_e}.
 - GSAx: Ellis {vals['goalies'][2] - vals['goalies'][1]:+.2f}, Levi {vals['goalies'][5] - vals['goalies'][4]:+.2f}.
-- Shootout games 2023-24 on: {n_so}; teams with an OT SOG edge of {ot_sog_b - ot_sog_e}+: {n_big}, won SO {big_won}. Team with any OT SOG edge won the SO {edge_won:.3f}.
+- Shootout games 2023-24 on: {n_so}; teams with an OT SOG edge of {ot_sog_b - ot_sog_e}+: {n_big} (incl. BUF), won SO {big_won} (TBL). Team with any OT SOG edge won the SO {n_edge_won} of {n_edge} ({edge_won:.3f}); {n_tied} games tied on OT SOG excluded.
 - EDM finishing (G - xG per game): {e_pre:+.3f} before, {e_post:+.3f} after ({ordn(e_rank)}); games with G < xG: {e_under} of {n_e}.
 - Ledger {PRED}: p = {pr.probability:.2f}, outcome {int(mg.outcome)}, Brier {mg.brier:.4f}. "Right" = the side above 50% won.
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Oilers 3, Sabres 2 (shootout)",
-        "big": [[f"{ot_sog_b}-{ot_sog_e}", "Buffalo's edge in overtime shots on goal. Former Sabre Devon Levi stopped them all"],
-                [f"{big_won} of {n_big}", f"teams that outshot their opponent by {ot_sog_b - ot_sog_e}+ in overtime and won the shootout, since 2023-24"]],
+        "big": [[f"{ot_sog_b}-{ot_sog_e}", f"Buffalo's edge in overtime shots on goal, {ot_pp} with an extra skater. Former Sabre Devon Levi stopped them all"],
+                [f"{edge_won:.0%}", "how often the team with more overtime shots on goal wins the shootout, since 2023-24: a coin flip"]],
         "note": f"A point in Edmonton. Our {pr.probability:.0%} Sabres call counts as a hit.",
     }, indent=1))
     print(md)
 
 
-PINS = {"x_b": 2.85, "x_e": 3.36, "reg_b": 1.92, "reg_e": 3.32, "ot_b": 0.93, "ot_e": 0.04, "ot_sog": [7, 0], "sog": [31, 22], "ot_pp": 6, "so": [0, 2, 2, 3], "so_scorers": ["Connor McDavid", "Ryan Nugent-Hopkins"], "goalies": [40, 2, 3.36, 38, 2, 2.85], "rare": [314, 4, 1, 0.446], "e_fin": [0.74, 0.67, 21.5, 20.2, 1, 8, 30], "rec": [11, 11, 5, 27, 27, 0, 2], "nhl_sog": [29, 20], "ledger": [0.43, 0, 0.1849, 16, 26], "goals": [["Josh Doan", 1, 8, 0.05], ["Josh Norris", 2, 35, 0.04], ["Leon Draisaitl", 2, 11, 0.2], ["Connor McDavid", 3, 7, 0.31]]}
+PINS = {"x_b": 2.85, "x_e": 3.36, "reg_b": 1.92, "reg_e": 3.32, "ot_b": 0.93, "ot_e": 0.04, "ot_sog": [7, 0], "sog": [31, 22], "ot_pp": 6, "so": [0, 2, 2, 3], "so_scorers": ["Connor McDavid", "Ryan Nugent-Hopkins"], "goalies": [40, 2, 3.36, 38, 2, 2.85], "rare": [314, 4, 1, 0.446, 260, 116, 54, ["TBL"]], "sog_vs": {"BUF": 31, "EDM": 22}, "e_fin": [0.74, 0.67, 21.5, 20.2, 1, 8, 30], "rec": [11, 11, 5, 27, 27, 0, 2], "nhl_sog": [29, 20], "ledger": [0.43, 0, 0.1849, 16, 26], "goals": [["Josh Doan", 1, 8, 0.05], ["Josh Norris", 2, 35, 0.04], ["Leon Draisaitl", 2, 11, 0.2], ["Connor McDavid", 3, 7, 0.31]]}
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
+   "at_utc": "2026-12-03T13:36:40Z",
+   "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
+  "at_utc": "2026-12-03T13:36:40Z",
+  "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+ }
+}
