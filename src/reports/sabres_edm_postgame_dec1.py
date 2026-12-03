@@ -181,20 +181,20 @@ def main(as_of=AS_OF):
     ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    finish(fig, f"Edmonton had the better of regulation. Buffalo had the overtime, {ot_sog_b} shots on goal to {ot_sog_e}",
-           "Sabres at Oilers, Dec. 1: what each team's chances were worth, by period. Overtime is five minutes.", "x")
-    fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model. One game, {len(gu)} unblocked shots. Shootout not included.")
+    finish(fig, f"Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots to {ot_sog_e}",
+           "Sabres at Oilers, Dec. 1 (Oilers won 3-2 in a shootout): what each team's chances were worth, by period. Overtime is five minutes.", "x")
+    fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model. One game, {len(gu)} shots that weren't blocked. Shootout not included.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
     md = f"""# Oilers 3, Sabres 2: Buffalo outshot Edmonton {ot_sog_b}-{ot_sog_e} in overtime and lost the shootout
 
-**The Sabres took a point in Edmonton on Tuesday, and nearly two. Edmonton had the better chances in regulation, worth about {reg.EDM:.1f} goals to Buffalo's {reg.BUF:.1f}.
-Then Buffalo had all of overtime: {ot_sog_b} shots on goal to {ot_sog_e}, chances worth {ot_b:.1f} goals to Edmonton's {ot_e:.2f}. Former Sabre Devon Levi stopped every one,
-Buffalo went 0 for 2 in the shootout, and Edmonton won it {so_e_g}-{so_b_g}. Counting Buffalo, {n_big} teams since 2023-24 have outshot their opponent by {ot_sog_b - ot_sog_e} or more
-in an overtime that went to a shootout, and {n_big - big_won} of the {n_big} lost. It's a tiny sample, but it fits a bigger pattern: how a team plays in overtime says nothing about the shootout. Our call gave Buffalo {pr.probability:.0%}, so Edmonton's win counts as a hit.**
+**Buffalo had all of overtime in Edmonton on Tuesday: {ot_sog_b} shots on goal to {ot_sog_e}. Former Sabre Devon Levi stopped every one, Buffalo went 0 for 2 in the shootout,
+and the Oilers won 3-2. Don't read much into the shootout. Since 2023-24, the team with more overtime shots on goal has won it {edge_won:.0%} of the time, about a coin flip.
+The Sabres still took a point after Edmonton had the better chances in regulation, worth about {reg.EDM:.1f} goals to Buffalo's {reg.BUF:.1f}.
+We gave Buffalo a {pr.probability:.0%} chance to win, so Edmonton's win counts as a correct call.**
 
-![Edmonton had the better of regulation. Buffalo had the overtime, {ot_sog_b} shots on goal to {ot_sog_e}]({PNG})
+![Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots to {ot_sog_e}]({PNG})
 
 ## The game
 
@@ -202,10 +202,11 @@ Josh Doan and Josh Norris scored for Buffalo, and the Sabres led 2-0 late in the
 Connor McDavid early in the third, {int(goals.t.iloc[3] - goals.t.iloc[2])} seconds of game time apart. Through three periods Edmonton had {1 - reg_share:.0%} of the chances.
 
 In overtime, {ot_pp} of Buffalo's {ot_sog_b} shots on goal came with an extra skater, on a power play or a delayed penalty. Edmonton didn't get a shot on goal, even when it had
-the extra skater late in overtime; Buffalo's last shot on goal came a man short.
+the extra skater late in overtime. Buffalo's last shot on goal came while the Sabres were a man short.
 
-**In goal:** Colten Ellis allowed {vals['goalies'][1]} goals on {sog_vs['EDM']} shots on goal ({vals['goalies'][0]} counting misses), chances worth about {vals['goalies'][2]:.1f}: about {vals['goalies'][2] - vals['goalies'][1]:.1f}
-fewer goals than an average goalie would have allowed. Levi, who played for Buffalo in 2023-24 and 2024-25, allowed {vals['goalies'][4]} on {sog_vs['BUF']} shots on goal ({vals['goalies'][3]} counting misses), worth about {vals['goalies'][5]:.1f}.
+**In goal:** Colten Ellis allowed {vals['goalies'][1]} goals on {sog_vs['EDM']} shots on goal. Edmonton's chances against him were worth about {vals['goalies'][2]:.1f} goals, so he gave up
+about {vals['goalies'][2] - vals['goalies'][1]:.1f} fewer than an average goalie would have. Levi, who played for Buffalo in 2023-24 and 2024-25, allowed {vals['goalies'][4]} on {sog_vs['BUF']} shots on goal.
+Buffalo's chances against him were worth about {vals['goalies'][5]:.1f} goals.
 
 **The shootout:** {so_scorers[0]} and {so_scorers[1]} scored for Edmonton. Buffalo went 0 for 2. The Sabres are {bso_w}-{len(bso) - bso_w} in shootouts this season.
 
@@ -214,23 +215,24 @@ fewer goals than an average goalie would have allowed. Levi, who played for Buff
 We counted shots on goal in overtime for both teams in every NHL game since 2023-24 that went to a shootout: {n_so:,} games. A team outshot its opponent by
 {ot_sog_b - ot_sog_e} or more in only {n_big} of them, Buffalo's included, and only one, Tampa Bay, won the shootout. Four games is far too few to prove anything on its own.
 The bigger sample says the same thing. In the {n_edge} games where one team had more overtime shots on goal, that team won the shootout {n_edge_won} times ({edge_won:.0%}), about a coin flip.
-How a team played in overtime told you nothing about who would win the shootout.
+Outshooting the other team in overtime told you nothing about who would win the shootout.
 
 ## What it means
 
-The point matters more than the shootout. Buffalo is {W}-{L}-{OTL} with {pts} points in {len(bg)} games.
+The point matters more than the shootout. It keeps Buffalo at {W}-{L}-{OTL}, with {pts} points in {len(bg)} games: a point a game.
 
 Edmonton came into the game as the NHL's best finisher, scoring {e_pre:.2f} goals a game more than its chances were worth. On Tuesday it scored 2 on chances worth
-{x_e:.1f}, including overtime. That puts the Oilers at {e_post:+.2f} a game, still {ordn(e_rank)} in the league. Edmonton has now scored fewer goals than its chances were worth
-in {e_under} of its {n_e} games. One game doesn't settle it either way.
+{x_e:.1f}, including overtime. That drops the Oilers to {e_post:.2f} goals a game more than their chances were worth, still the best in the league. Edmonton has now scored fewer goals than its
+chances were worth in {e_under} of its {n_e} games.
 
 ## How we measure "chances"
 
 Every shot that isn't blocked gets a value: the share of similar shots that go in, based on distance, angle, shot type and whether it's a rebound or rush.
-Whether a team is on a power play counts too. Add them up and you get what a team's chances were worth. Draisaitl's goal from {vals['goals'][2][2]} feet was a chance worth about {vals['goals'][2][3]:.0%}; Norris's from
-{vals['goals'][1][2]} feet, about {vals['goals'][1][3]:.0%}. The values are scaled each season so that, across the league, chances add up to goals. Shootout attempts aren't counted.
+Whether a team is on a power play counts too. Add them up and you get what a team's chances were worth. Draisaitl's goal from {vals['goals'][2][2]} feet was the kind of shot that goes in about {vals['goals'][2][3]:.0%} of the time; Norris's from {vals['goals'][1][2]} feet,
+about {vals['goals'][1][3]:.0%}. Add up all {vals['goalies'][0]} of Edmonton's unblocked shots that way and you get about {x_e:.1f} goals. They scored 2. The values are adjusted each season
+so that, across the league, chances add up to the goals actually scored. Shootout attempts aren't counted.
 
-**How we checked it.** The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: {sog_b} for Buffalo and {sog_e}
+**How we checked it.** We tested the shot model on a full season it wasn't built on (2025-26). The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: {sog_b} for Buffalo and {sog_e}
 for Edmonton. The NHL's play-by-play keeps its own running count of shots that were stopped: {nhl_sog[0]} and {nhl_sog[1]} by the end of overtime.
 Add each team's two goals and you get the same totals.
 
@@ -238,7 +240,7 @@ Add each team's two goals and you get the same totals.
 
 - **Our preview** said Edmonton's finishing would probably come back toward average over the season, not necessarily in one game. On Tuesday Edmonton scored 2 on chances
   worth {x_e:.1f}, but one game can't confirm a season-long call. We'll keep tracking it.
-- **The Ledger** gave the Sabres {pr.probability:.0%}, so Edmonton's win counts as a hit. On our scorecard, where 0 is perfect and a coin flip scores 0.25, it scored {mg.brier:.2f}.
+- **The Ledger** gave the Sabres a {pr.probability:.0%} chance to win, so Edmonton's win counts as a correct call. On our scorecard, where 0 is perfect and a coin flip scores 0.25, it scored {mg.brier:.2f}.
   Our record is {right} right out of {len(m)}.
 
 ## For the stat-heads
@@ -254,8 +256,8 @@ Add each team's two goals and you get the same totals.
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Oilers 3, Sabres 2 (shootout)",
         "big": [[f"{ot_sog_b}-{ot_sog_e}", f"Buffalo's edge in overtime shots on goal, {ot_pp} with an extra skater. Former Sabre Devon Levi stopped them all"],
-                [f"{edge_won:.0%}", "how often the team with more overtime shots on goal wins the shootout, since 2023-24: a coin flip"]],
-        "note": f"A point in Edmonton. Our {pr.probability:.0%} Sabres call counts as a hit.",
+                [f"{edge_won:.0%}", "how often the team with more overtime shots on goal has won the shootout since 2023-24: about a coin flip"]],
+        "note": f"A point in Edmonton. We gave the Sabres a {pr.probability:.0%} chance to win, so Edmonton's win counts as a correct call.",
     }, indent=1))
     print(md)
 

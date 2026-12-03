@@ -6,6 +6,14 @@
    "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
    "at_utc": "2026-12-03T13:36:40Z",
    "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "a1d1e5b00ad0778087722e1870bcf4e98b9aa3bcd129ce3b07dbc3198555313a",
+   "at_utc": "2026-12-03T13:41:50Z",
+   "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
+   "report": "2026-12-01-sabres-edm-postgame-quant.md"
   }
  ],
  "self": {
@@ -13,5 +21,12 @@
   "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
   "at_utc": "2026-12-03T13:36:40Z",
   "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+ },
+ "quant": {
+  "verdict": "pass",
+  "sha256": "a1d1e5b00ad0778087722e1870bcf4e98b9aa3bcd129ce3b07dbc3198555313a",
+  "at_utc": "2026-12-03T13:41:50Z",
+  "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
+  "report": "2026-12-01-sabres-edm-postgame-quant.md"
  }
 }
