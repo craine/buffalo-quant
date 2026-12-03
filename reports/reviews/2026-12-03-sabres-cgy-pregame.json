@@ -6,6 +6,14 @@
    "sha256": "42f0b21fa5418caa6439fb4423d55810bc912ac948d0278a668c3c0c99040381",
    "at_utc": "2026-12-03T13:40:32Z",
    "notes": "All numbers from the generator and pinned (PINS); AS_OF 2026-12-02 with every Dec. 2 game final and stale-table guard; model 52.1% matches logger assert 0.52; logger not run (needs Charlie's go); chart opened, labels clear; Calgary's three-season finishing history disclosed against the league-wide pattern; no betting language."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "1226df5e524453efb6aa8c1dc0194f5aa7fd6448729859ba5d6d1ba8a46b20a1",
+   "at_utc": "2026-12-03T13:46:43Z",
+   "notes": "Publish with fixes; all numbers re-derived. Applied: Columbus near-tie stated with goal counts (hero no longer leans on it); Thompson tied for 6th; Dec. 1 method sentence restored verbatim; 85-goal average baseline added and pinned; chances carry-over computed (-11.8 -> -10.6) and roster line softened; ranks on season totals; neutral-ice wording; 'leading goal scorer'; Calgary five-game Eastern trip (asserted; Quant said four, data shows five incl. OTT).",
+   "report": "2026-12-03-sabres-cgy-pregame-quant.md"
   }
  ],
  "self": {
@@ -13,5 +21,12 @@
   "sha256": "42f0b21fa5418caa6439fb4423d55810bc912ac948d0278a668c3c0c99040381",
   "at_utc": "2026-12-03T13:40:32Z",
   "notes": "All numbers from the generator and pinned (PINS); AS_OF 2026-12-02 with every Dec. 2 game final and stale-table guard; model 52.1% matches logger assert 0.52; logger not run (needs Charlie's go); chart opened, labels clear; Calgary's three-season finishing history disclosed against the league-wide pattern; no betting language."
+ },
+ "quant": {
+  "verdict": "pass",
+  "sha256": "1226df5e524453efb6aa8c1dc0194f5aa7fd6448729859ba5d6d1ba8a46b20a1",
+  "at_utc": "2026-12-03T13:46:43Z",
+  "notes": "Publish with fixes; all numbers re-derived. Applied: Columbus near-tie stated with goal counts (hero no longer leans on it); Thompson tied for 6th; Dec. 1 method sentence restored verbatim; 85-goal average baseline added and pinned; chances carry-over computed (-11.8 -> -10.6) and roster line softened; ranks on season totals; neutral-ice wording; 'leading goal scorer'; Calgary five-game Eastern trip (asserted; Quant said four, data shows five incl. OTT).",
+  "report": "2026-12-03-sabres-cgy-pregame-quant.md"
  }
 }

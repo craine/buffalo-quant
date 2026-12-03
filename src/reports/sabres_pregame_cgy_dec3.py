@@ -201,7 +201,7 @@ def main(as_of=AS_OF):
         ax.annotate(lab, (x_, y_), xytext=off, textcoords="offset points", ha=ha, fontsize=11, fontweight="bold", color=col_)
     ax.invert_yaxis()
     ax.set_xlabel("Chances created: what a team's chances were worth, goals per game")
-    ax.set_ylabel("Chances allowed, goals per game (fewer is higher)")
+    ax.set_ylabel("Chances allowed, goals per game (higher = fewer allowed)")
     xl, yl = ax.get_xlim(), ax.get_ylim()
     ax.set_xlim(xl[0] - 0.05, xl[1] + 0.05); ax.set_ylim(yl[0] + 0.08, yl[1] - 0.12)      # y is inverted: room above the best team
     ax.text(0.99, 0.985, "Better at both", transform=ax.transAxes, ha="right", va="top", fontsize=9, color=MUTED)
@@ -210,6 +210,7 @@ def main(as_of=AS_OF):
     finish(fig, "Calgary makes few chances. Buffalo gives up a lot of them",
            f"Every NHL team, 2026-27 regular season through {pd.Timestamp(as_of):%b. %-d}. Dashed lines: league average.",
            f"{len(tm)} teams, {len(g26)} games. Unblocked shots, empty nets left out.")
+    fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model.\n{len(tm)} teams, {len(g26)} games. Shots that weren't blocked, empty nets left out.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
@@ -219,41 +220,24 @@ def main(as_of=AS_OF):
     gk_rows = "\n".join(f"| {'Sabres' if x.opp == US else 'Flames'} | {link(x['name'])} | {int(x.gp)} | {x.sv:.1%} | {('0.0, about average,' if abs(x.gsax) < 0.05 else f'{x.gsax:+.1f}')} ({ordn(x.rk)} of {n_gk}) |"
                         for _, x in pd.concat([bg[bg.gp >= 3], cg[cg.gp >= 3]]).iterrows())
 
-    md = f"""# Sabres at Flames: the NHL's lowest-scoring team meets a defense that gives up chances
+    md = f"""# Sabres at Flames: Buffalo {p_b:.0%} against the NHL's lowest-scoring team
 
-**Calgary scores fewer goals a game than any team in the NHL: {near_line[0]} in {near_line[1]} games, just behind Columbus ({near_line[2]} in {near_line[3]}). Two things are behind it. The Flames don't make many chances: theirs have been worth
+**Calgary scores fewer goals a game than any team in the NHL: {near_line[0]} in {near_line[1]} games, a hair below Columbus ({near_line[2]} in {near_line[3]}). Two things are behind it. The Flames don't make many chances: theirs have been worth
 {c.xgf_g:.2f} goals a game, {ordn(c.xgf_g_rk)} of 32. And they've scored about {abs(c.fin_tot):.0f} fewer goals than those chances were worth, {ordn(fin_tot_rk)} in the league.
-Buffalo is a good opponent for a team like that to face: the Sabres allow the {ordn(b.xga_g_rk)}-most chances in the NHL. Two nights after losing in a shootout in Edmonton,
+The catch for Buffalo: the Sabres allow the {ordn(b.xga_g_rk)}-most chances in the NHL. Two nights after losing in a shootout in Edmonton,
 the Sabres are {rstr(rec[rec.team == US])}. Our model, which counts chances, not finishing, gives Buffalo a {p_b:.0%} chance to win.**
 
 *Sabres at Flames, Thursday, Dec. 3, 8 p.m. ET (6 p.m. in Calgary). Sabres {rstr(rec[rec.team == US])} ({pts(US)} points), Flames {rstr(rec[rec.team == THEM])} ({pts(THEM)} points), through Dec. {pd.Timestamp(as_of).day}.*
 
 ![Calgary makes few chances. Buffalo gives up a lot of them]({PNG})
 
-## How Calgary got to the bottom
+## Our prediction: Sabres {p_b:.0%}, Flames {1 - p_b:.0%}
 
-Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
-from within 10 feet has gone in about {p10:.1%} of the time; one from 40 feet or more, about {p40:.1%}. Add those up and you get what a team's chances were worth.
-The shots come from the NHL's public play-by-play. We checked the method on a full season it wasn't built on (2025-26), this season's shots are never used to build it, and each
-season we scale the values so the league's chances add up to the league's goals.
+{ledger_status}
 
-Calgary's chances have been worth about {c.xgf:.0f} goals in {int(c.gp)} games. An average team's chances over that many games would be worth about {avg_chances:.0f}, so Calgary is
-about {short_chances:.0f} goals short on chances. The Flames have scored {int(c.ngf)}, not counting empty nets, about {abs(c.fin_tot):.0f} short of their chances. So most of the problem is
-the chances; the finishing makes it worse. Their leading goal scorer is {c_top} with {c_top_g}. Buffalo's Tage Thompson has {t_g}, {'tied for ' if t_tied else ''}{ordn(t_rk)} in the NHL.
-
-## Will the finishing last?
-
-We split every NHL team's season from the last three years ({len(r)} team-seasons) into its first 41 games and its last 41, the same split we used for Edmonton on Tuesday.
-
-- **Teams in the bottom quarter for finishing** in the first half scored about {abs(bot_fin_o):.0f} goals fewer than their chances were worth. In the second half, about {abs(bot_fin_e):.0f} {'fewer' if bot_fin_e < 0 else 'more'}: most of the gap closed.
-- **Calgary's own history:** over full seasons, the Flames scored {abs(cgy_hist.iloc[0]):.0f} {'fewer' if cgy_hist.iloc[0] < 0 else 'more'} goals than their chances were worth in 2023-24,
-  {abs(cgy_hist.iloc[1]):.0f} {'fewer' if cgy_hist.iloc[1] < 0 else 'more'} in 2024-25 and {abs(cgy_hist.iloc[2]):.0f} {'fewer' if cgy_hist.iloc[2] < 0 else 'more'} in 2025-26.
-
-- **Chances last longer.** Teams in the bottom quarter for creating chances in the first half were about {abs(x_gap_o):.0f} goals' worth behind the league average. In the second half
-  they were still about {abs(x_gap_e):.0f} behind.
-
-So across the league, bad finishing mostly hasn't lasted, but a shortage of chances has. Calgary has finished below its chances three seasons running, which could mean
-something about its shooters, or could be chance; three seasons isn't enough to tell. Either way, the chances are the bigger part of Calgary's problem.
+Our model expects about **{mu_b:.1f} goals for Buffalo and {mu_c:.1f} for Calgary**, with about a {p_tie:.0%} chance the game goes to overtime. It works from each team's
+chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Calgary as an average finisher. On neutral ice it would favor Buffalo, which makes more chances;
+Calgary's home ice narrows that to close to even.
 
 ## The matchup
 
@@ -266,7 +250,7 @@ something about its shooters, or could be chance; three seasons isn't enough to 
 
 ## In goal
 
-Goals saved compared with an average goalie facing the same shots. Positive is good. Goalies with three or more games.
+The last column is goals saved compared with an average goalie facing the same shots: above zero is better than average. Goalies with three or more games.
 
 | Team | Goalie | Games | Save % | Goals saved vs. average |
 |---|---|---|---|---|
@@ -274,19 +258,35 @@ Goals saved compared with an average goalie facing the same shots. Positive is g
 
 Ranks are among all {n_gk} goalies this season. Starters weren't confirmed when we published.
 
-## Our prediction: Sabres {p_b:.0%}, Flames {1 - p_b:.0%}
+## How Calgary got to the bottom
 
-{ledger_status}
+Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
+from within 10 feet has gone in about {p10:.1%} of the time; one from 40 feet or more, about {p40:.1%}. Add those up and you get what a team's chances were worth.
+The shots come from the NHL's public play-by-play. We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. Each
+season we adjust the values so the whole league's chances add up to the league's actual goals.
 
-Our model expects about **{mu_b:.1f} goals for Buffalo and {mu_c:.1f} for Calgary**, with about a {p_tie:.0%} chance the game is tied after 60 minutes. It works from each team's
-chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Calgary as an average finisher. On neutral ice it would favor Buffalo's
-better chances; Calgary's home ice narrows that to close to even.
+Calgary's chances have been worth about {c.xgf:.0f} goals in {int(c.gp)} games. An average team's chances over that many games would be worth about {avg_chances:.0f}, so Calgary is
+about {short_chances:.0f} goals short on chances. The Flames have scored {int(c.ngf)}, not counting empty nets, about {abs(c.fin_tot):.0f} short of their chances. So most of the problem is
+the chances; the finishing makes it worse. Their leading goal scorer is {c_top} with {c_top_g}. Buffalo's Tage Thompson has {t_g}, {'tied for ' if t_tied else ''}{ordn(t_rk)} in the NHL.
+
+## Will Calgary's poor finishing last?
+
+We split every NHL team's season from the last three years ({len(r)} team-seasons) into its first 41 games and its last 41.
+
+- **Teams in the bottom quarter for finishing** in the first half scored about {abs(bot_fin_o):.0f} goals fewer than their chances were worth. In the second half, about {abs(bot_fin_e):.0f} {'fewer' if bot_fin_e < 0 else 'more'}: most of the gap closed.
+- **Chances last longer.** Teams in the bottom quarter for creating chances in the first half were about {abs(x_gap_o):.0f} goals' worth behind the league average. In the second half
+  they were still about {abs(x_gap_e):.0f} behind.
+- **Calgary's own history:** over full seasons, the Flames scored {abs(cgy_hist.iloc[0]):.0f} {'fewer' if cgy_hist.iloc[0] < 0 else 'more'} goals than their chances were worth in 2023-24,
+  {abs(cgy_hist.iloc[1]):.0f} {'fewer' if cgy_hist.iloc[1] < 0 else 'more'} in 2024-25 and {abs(cgy_hist.iloc[2]):.0f} {'fewer' if cgy_hist.iloc[2] < 0 else 'more'} in 2025-26.
+
+So across the league, bad finishing mostly hasn't lasted, but a shortage of chances has. Calgary has finished below its chances three seasons running, which could mean
+something about its shooters, or could be luck; three seasons isn't enough to tell. Either way, the chances are the bigger part of Calgary's problem.
 
 ## For the stat-heads
 
 - xG: our model on unblocked, non-empty-net shots, rescaled per season (2026-27 factor {cal.loc[SEASON]:.3f}). Data through {as_of} ({len(g26)} games).
-- CGY: GF/gp (official) {gf_all[THEM]:.3f} ({c_gf_rk}); xGF/gp {c.xgf_g:.3f} ({int(c.xgf_g_rk)}), G - xG {c.fin_tot:+.1f} ({c.fin:+.3f}/gp, {int(c.fin_rk)}), xGA - GA {c.sv_tot:+.1f} ({int(c.sv_rk)}), xG share {c.share:.3f} ({int(c.share_rk)}).
-  BUF: xGA/gp {b.xga_g:.3f} ({int(b.xga_g_rk)}-highest), xG share {b.share:.3f} ({int(b.share_rk)}), xGA - GA {b.sv_tot:+.1f} ({int(b.sv_rk)}).
+- CGY: GF/gp (official) {gf_all[THEM]:.3f} ({c_gf_rk}); xGF/gp {c.xgf_g:.3f} ({int(c.xgf_g_rk)}), G - xG {c.fin_tot:+.1f} ({c.fin:+.3f}/gp, per-game rank {int(c.fin_rk)}), xGA - GA {c.sv_tot:+.1f} (per-game rank {int(c.sv_rk)}), xG share {c.share:.3f} ({int(c.share_rk)}).
+  BUF: xGA/gp {b.xga_g:.3f} ({int(b.xga_g_rk)}-highest), xG share {b.share:.3f} ({int(b.share_rk)}), xGA - GA {b.sv_tot:+.1f} (per-game rank {int(b.sv_rk)}).
 - Split-half (games 1-41 vs 42-82), 2023-24 to 2025-26, {len(r)} team-seasons: bottom-quartile first-half finishing {bot_fin_o:+.1f} -> {bot_fin_e:+.1f} (n {len(botf)}).
   CGY full-season G - xG: {cgy_hist.iloc[0]:+.1f}, {cgy_hist.iloc[1]:+.1f}, {cgy_hist.iloc[2]:+.1f}. Bottom-quartile first-half xGF (vs. season mean): {x_gap_o:+.1f} -> {x_gap_e:+.1f} (n {len(botx)}).
 - Ranks on season totals: CGY G - xG {fin_tot_rk}, GSAx BUF {b_sv_tot_rk}, CGY {c_sv_tot_rk}. League xGF/gp {lg_xgf_g:.3f}.
@@ -295,9 +295,9 @@ better chances; Calgary's home ice narrows that to close to even.
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
-        "label": "Sabres at Flames, Thursday 8 p.m.",
-        "big": [[f"{p_b:.0%}", "Buffalo's chance to win in Calgary, our model"],
-                [f"{c.xgf_g:.2f}", f"what Calgary's chances are worth a game, {ordn(c.xgf_g_rk)} of 32"]],
+        "label": "Sabres at Flames, Thursday 8 p.m. ET",
+        "big": [[f"{p_b:.0%}", "Buffalo's chance to win in Calgary tonight, per our model"],
+                [f"{c.xgf_g:.2f}", f"goals Calgary's chances are worth a game, {ordn(c.xgf_g_rk)} of 32 in the NHL"]],
         "note": "Calgary scores the fewest goals a game in the NHL. Buffalo gives up the 5th-most chances in the league.",
     }, indent=1))
     return dict(p_b=p_b)

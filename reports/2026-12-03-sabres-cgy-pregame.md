@@ -1,38 +1,21 @@
-# Sabres at Flames: the NHL's lowest-scoring team meets a defense that gives up chances
+# Sabres at Flames: Buffalo 52% against the NHL's lowest-scoring team
 
-**Calgary scores fewer goals a game than any team in the NHL: 73 in 29 games, just behind Columbus (63 in 25). Two things are behind it. The Flames don't make many chances: theirs have been worth
+**Calgary scores fewer goals a game than any team in the NHL: 73 in 29 games, a hair below Columbus (63 in 25). Two things are behind it. The Flames don't make many chances: theirs have been worth
 2.47 goals a game, 30th of 32. And they've scored about 6 fewer goals than those chances were worth, 24th in the league.
-Buffalo is a good opponent for a team like that to face: the Sabres allow the 5th-most chances in the NHL. Two nights after losing in a shootout in Edmonton,
+The catch for Buffalo: the Sabres allow the 5th-most chances in the NHL. Two nights after losing in a shootout in Edmonton,
 the Sabres are 11-11-5. Our model, which counts chances, not finishing, gives Buffalo a 52% chance to win.**
 
 *Sabres at Flames, Thursday, Dec. 3, 8 p.m. ET (6 p.m. in Calgary). Sabres 11-11-5 (27 points), Flames 12-15-2 (26 points), through Dec. 2.*
 
 ![Calgary makes few chances. Buffalo gives up a lot of them](sabres-cgy-dec3-chances.png)
 
-## How Calgary got to the bottom
+## Our prediction: Sabres 52%, Flames 48%
 
-Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
-from within 10 feet has gone in about 13.3% of the time; one from 40 feet or more, about 2.1%. Add those up and you get what a team's chances were worth.
-The shots come from the NHL's public play-by-play. We checked the method on a full season it wasn't built on (2025-26), this season's shots are never used to build it, and each
-season we scale the values so the league's chances add up to the league's goals.
+**This is our model's number.** It counts once it's logged on the [Ledger](../ledger.html) before puck drop; every logged call is graded after the game, hit or miss.
 
-Calgary's chances have been worth about 72 goals in 29 games. An average team's chances over that many games would be worth about 85, so Calgary is
-about 14 goals short on chances. The Flames have scored 66, not counting empty nets, about 6 short of their chances. So most of the problem is
-the chances; the finishing makes it worse. Their leading goal scorer is Joel Farabee with 9. Buffalo's Tage Thompson has 17, tied for 6th in the NHL.
-
-## Will the finishing last?
-
-We split every NHL team's season from the last three years (96 team-seasons) into its first 41 games and its last 41, the same split we used for Edmonton on Tuesday.
-
-- **Teams in the bottom quarter for finishing** in the first half scored about 12 goals fewer than their chances were worth. In the second half, about 2 fewer: most of the gap closed.
-- **Calgary's own history:** over full seasons, the Flames scored 5 fewer goals than their chances were worth in 2023-24,
-  7 fewer in 2024-25 and 15 fewer in 2025-26.
-
-- **Chances last longer.** Teams in the bottom quarter for creating chances in the first half were about 12 goals' worth behind the league average. In the second half
-  they were still about 11 behind.
-
-So across the league, bad finishing mostly hasn't lasted, but a shortage of chances has. Calgary has finished below its chances three seasons running, which could mean
-something about its shooters, or could be chance; three seasons isn't enough to tell. Either way, the chances are the bigger part of Calgary's problem.
+Our model expects about **3.2 goals for Buffalo and 3.0 for Calgary**, with about a 16% chance the game goes to overtime. It works from each team's
+chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Calgary as an average finisher. On neutral ice it would favor Buffalo, which makes more chances;
+Calgary's home ice narrows that to close to even.
 
 ## The matchup
 
@@ -45,7 +28,7 @@ something about its shooters, or could be chance; three seasons isn't enough to 
 
 ## In goal
 
-Goals saved compared with an average goalie facing the same shots. Positive is good. Goalies with three or more games.
+The last column is goals saved compared with an average goalie facing the same shots: above zero is better than average. Goalies with three or more games.
 
 | Team | Goalie | Games | Save % | Goals saved vs. average |
 |---|---|---|---|---|
@@ -57,19 +40,35 @@ Goals saved compared with an average goalie facing the same shots. Positive is g
 
 Ranks are among all 79 goalies this season. Starters weren't confirmed when we published.
 
-## Our prediction: Sabres 52%, Flames 48%
+## How Calgary got to the bottom
 
-**This is our model's number.** It counts once it's logged on the [Ledger](../ledger.html) before puck drop; every logged call is graded after the game, hit or miss.
+Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
+from within 10 feet has gone in about 13.3% of the time; one from 40 feet or more, about 2.1%. Add those up and you get what a team's chances were worth.
+The shots come from the NHL's public play-by-play. We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. Each
+season we adjust the values so the whole league's chances add up to the league's actual goals.
 
-Our model expects about **3.2 goals for Buffalo and 3.0 for Calgary**, with about a 16% chance the game is tied after 60 minutes. It works from each team's
-chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Calgary as an average finisher. On neutral ice it would favor Buffalo's
-better chances; Calgary's home ice narrows that to close to even.
+Calgary's chances have been worth about 72 goals in 29 games. An average team's chances over that many games would be worth about 85, so Calgary is
+about 14 goals short on chances. The Flames have scored 66, not counting empty nets, about 6 short of their chances. So most of the problem is
+the chances; the finishing makes it worse. Their leading goal scorer is Joel Farabee with 9. Buffalo's Tage Thompson has 17, tied for 6th in the NHL.
+
+## Will Calgary's poor finishing last?
+
+We split every NHL team's season from the last three years (96 team-seasons) into its first 41 games and its last 41.
+
+- **Teams in the bottom quarter for finishing** in the first half scored about 12 goals fewer than their chances were worth. In the second half, about 2 fewer: most of the gap closed.
+- **Chances last longer.** Teams in the bottom quarter for creating chances in the first half were about 12 goals' worth behind the league average. In the second half
+  they were still about 11 behind.
+- **Calgary's own history:** over full seasons, the Flames scored 5 fewer goals than their chances were worth in 2023-24,
+  7 fewer in 2024-25 and 15 fewer in 2025-26.
+
+So across the league, bad finishing mostly hasn't lasted, but a shortage of chances has. Calgary has finished below its chances three seasons running, which could mean
+something about its shooters, or could be luck; three seasons isn't enough to tell. Either way, the chances are the bigger part of Calgary's problem.
 
 ## For the stat-heads
 
 - xG: our model on unblocked, non-empty-net shots, rescaled per season (2026-27 factor 0.998). Data through 2026-12-02 (447 games).
-- CGY: GF/gp (official) 2.517 (32); xGF/gp 2.470 (30), G - xG -5.6 (-0.194/gp, 25), xGA - GA +1.6 (14), xG share 0.439 (30).
-  BUF: xGA/gp 3.178 (5-highest), xG share 0.483 (21), xGA - GA -3.2 (24).
+- CGY: GF/gp (official) 2.517 (32); xGF/gp 2.470 (30), G - xG -5.6 (-0.194/gp, per-game rank 25), xGA - GA +1.6 (per-game rank 14), xG share 0.439 (30).
+  BUF: xGA/gp 3.178 (5-highest), xG share 0.483 (21), xGA - GA -3.2 (per-game rank 24).
 - Split-half (games 1-41 vs 42-82), 2023-24 to 2025-26, 96 team-seasons: bottom-quartile first-half finishing -11.9 -> -1.7 (n 24).
   CGY full-season G - xG: -5.0, -7.0, -15.5. Bottom-quartile first-half xGF (vs. season mean): -11.8 -> -10.6 (n 24).
 - Ranks on season totals: CGY G - xG 24, GSAx BUF 23, CGY 14. League xGF/gp 2.945.
