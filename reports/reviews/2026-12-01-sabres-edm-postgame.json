@@ -22,6 +22,22 @@
    "at_utc": "2026-12-03T13:44:25Z",
    "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
    "report": "2026-12-01-sabres-edm-postgame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "fail",
+   "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+   "at_utc": "2026-12-03T13:47:28Z",
+   "notes": "Round 1: 'We tested the shot model on a season it wasn't built on' overclaimed (final model refit incl. 2025-26). Fixed to the Dec. 1 preview's wording.",
+   "report": "2026-12-01-sabres-edm-postgame-final.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+   "at_utc": "2026-12-03T13:47:28Z",
+   "notes": "Round 2 PASS: method sentence supported by nhl_xg.py, fingerprint and CLAUDE.md; chart title changed only; no other text changed.",
+   "report": "2026-12-01-sabres-edm-postgame-final.md"
   }
  ],
  "self": {
@@ -43,5 +59,12 @@
   "at_utc": "2026-12-03T13:44:25Z",
   "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
   "report": "2026-12-01-sabres-edm-postgame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+  "at_utc": "2026-12-03T13:47:28Z",
+  "notes": "Round 2 PASS: method sentence supported by nhl_xg.py, fingerprint and CLAUDE.md; chart title changed only; no other text changed.",
+  "report": "2026-12-01-sabres-edm-postgame-final.md"
  }
 }

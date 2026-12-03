@@ -255,9 +255,9 @@ Add each team's two goals and you get the same totals.
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Oilers 3, Sabres 2 (shootout)",
-        "big": [[f"{ot_sog_b}-{ot_sog_e}", f"Buffalo's edge in overtime shots on goal, {ot_pp} with an extra skater. Former Sabre Devon Levi stopped them all"],
+        "big": [[f"{ot_sog_b}-{ot_sog_e}", f"overtime shots on goal, {ot_pp} with an extra skater. Ex-Sabre Devon Levi stopped all {ot_sog_b}"],
                 [f"{edge_won:.0%}", "how often the team with more overtime shots on goal has won the shootout since 2023-24: about a coin flip"]],
-        "note": f"A point in Edmonton. We gave the Sabres a {pr.probability:.0%} chance to win, so Edmonton's win counts as a correct call.",
+        "note": f"A point in Edmonton. We gave the Sabres a {pr.probability:.0%} chance to win; the call was right.",
     }, indent=1))
     print(md)
 
