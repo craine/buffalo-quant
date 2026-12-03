@@ -1,0 +1,70 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
+   "at_utc": "2026-12-03T13:36:40Z",
+   "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "a1d1e5b00ad0778087722e1870bcf4e98b9aa3bcd129ce3b07dbc3198555313a",
+   "at_utc": "2026-12-03T13:41:50Z",
+   "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
+   "report": "2026-12-01-sabres-edm-postgame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "b46f0ca0704da8194dfedea58bc883e48c8fb02398b0102ffc4e3815e46deb92",
+   "at_utc": "2026-12-03T13:44:25Z",
+   "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
+   "report": "2026-12-01-sabres-edm-postgame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "fail",
+   "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+   "at_utc": "2026-12-03T13:47:28Z",
+   "notes": "Round 1: 'We tested the shot model on a season it wasn't built on' overclaimed (final model refit incl. 2025-26). Fixed to the Dec. 1 preview's wording.",
+   "report": "2026-12-01-sabres-edm-postgame-final.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+   "at_utc": "2026-12-03T13:47:28Z",
+   "notes": "Round 2 PASS: method sentence supported by nhl_xg.py, fingerprint and CLAUDE.md; chart title changed only; no other text changed.",
+   "report": "2026-12-01-sabres-edm-postgame-final.md"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "608730cdfa962c22ce04fc9eb4d4fcc43db0901823b6ccdac4b1c3cc94f5307c",
+  "at_utc": "2026-12-03T13:36:40Z",
+  "notes": "Every number from the generator and pinned (PINS); AS_OF 2026-12-01; stale-table guard; shot-on-goal totals cross-checked against the NHL's running counter plus goals; goal-timing words asserted; chart opened (OT label 0.04); no betting language; jargon only in stat-heads."
+ },
+ "quant": {
+  "verdict": "pass",
+  "sha256": "a1d1e5b00ad0778087722e1870bcf4e98b9aa3bcd129ce3b07dbc3198555313a",
+  "at_utc": "2026-12-03T13:41:50Z",
+  "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
+  "report": "2026-12-01-sabres-edm-postgame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "b46f0ca0704da8194dfedea58bc883e48c8fb02398b0102ffc4e3815e46deb92",
+  "at_utc": "2026-12-03T13:44:25Z",
+  "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
+  "report": "2026-12-01-sabres-edm-postgame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "a7ac6231f8eaa69b0a6478fa91bc0bb56f48145f3d4ebfc15de2d9e9ca8d7adc",
+  "at_utc": "2026-12-03T13:47:28Z",
+  "notes": "Round 2 PASS: method sentence supported by nhl_xg.py, fingerprint and CLAUDE.md; chart title changed only; no other text changed.",
+  "report": "2026-12-01-sabres-edm-postgame-final.md"
+ }
+}
