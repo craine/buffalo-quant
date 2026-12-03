@@ -22,6 +22,14 @@
    "at_utc": "2026-12-03T13:50:25Z",
    "notes": "Needs edits; applied all: prediction moved up, headline carries the 52% call, 'a hair below Columbus', 'The catch for Buffalo', 'luck' not 'chance', bullets reordered, standalone split line, 'goes to overtime', neutral-ice line, goalie intro, hero lines; method sentence kept to the Quant-approved wording; chart y-label and footer; stat-heads per-game ranks labeled.",
    "report": "2026-12-03-sabres-cgy-pregame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "d6dafbd726eb23b64d1b78c7cf1f4ce53936f899daa3b6ee8b2540dc43b3968e",
+   "at_utc": "2026-12-03T13:57:24Z",
+   "notes": "Final check PASS (report attached). After merging main, the generator's templated Ledger status line switched from 'counts once it's logged' to 'Logged ... at 2026-12-03 13:51:07 UTC' (P0029, ledger/predictions.csv); diff confirmed that is the only change.",
+   "report": "2026-12-03-sabres-cgy-pregame-final.md"
   }
  ],
  "self": {
@@ -43,5 +51,12 @@
   "at_utc": "2026-12-03T13:50:25Z",
   "notes": "Needs edits; applied all: prediction moved up, headline carries the 52% call, 'a hair below Columbus', 'The catch for Buffalo', 'luck' not 'chance', bullets reordered, standalone split line, 'goes to overtime', neutral-ice line, goalie intro, hero lines; method sentence kept to the Quant-approved wording; chart y-label and footer; stat-heads per-game ranks labeled.",
   "report": "2026-12-03-sabres-cgy-pregame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "d6dafbd726eb23b64d1b78c7cf1f4ce53936f899daa3b6ee8b2540dc43b3968e",
+  "at_utc": "2026-12-03T13:57:24Z",
+  "notes": "Final check PASS (report attached). After merging main, the generator's templated Ledger status line switched from 'counts once it's logged' to 'Logged ... at 2026-12-03 13:51:07 UTC' (P0029, ledger/predictions.csv); diff confirmed that is the only change.",
+  "report": "2026-12-03-sabres-cgy-pregame-final.md"
  }
 }

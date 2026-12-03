@@ -11,7 +11,7 @@ the Sabres are 11-11-5. Our model, which counts chances, not finishing, gives Bu
 
 ## Our prediction: Sabres 52%, Flames 48%
 
-**This is our model's number.** It counts once it's logged on the [Ledger](../ledger.html) before puck drop; every logged call is graded after the game, hit or miss.
+**Logged on the [Ledger](../ledger.html) at 2026-12-03 13:51:07 UTC, before puck drop.** It gets graded after the game, hit or miss.
 
 Our model expects about **3.2 goals for Buffalo and 3.0 for Calgary**, with about a 16% chance the game goes to overtime. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Calgary as an average finisher. On neutral ice it would favor Buffalo, which makes more chances;
