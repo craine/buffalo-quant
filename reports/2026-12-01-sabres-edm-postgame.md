@@ -5,7 +5,7 @@ and the Oilers won 3-2. Don't read much into the shootout. Since 2023-24, the te
 The Sabres still took a point after Edmonton had the better chances in regulation, worth about 3.3 goals to Buffalo's 1.9.
 We gave Buffalo a 43% chance to win, so Edmonton's win counts as a correct call.**
 
-![Edmonton had the better chances in regulation. Buffalo had overtime, 7 shots to 0](sabres-edm-dec1-postgame.png)
+![Edmonton had the better chances in regulation. Buffalo had overtime, 7 shots on goal to 0](sabres-edm-dec1-postgame.png)
 
 ## The game
 
@@ -43,7 +43,7 @@ Whether a team is on a power play counts too. Add them up and you get what a tea
 about 4%. Add up all 40 of Edmonton's unblocked shots that way and you get about 3.4 goals. They scored 2. The values are adjusted each season
 so that, across the league, chances add up to the goals actually scored. Shootout attempts aren't counted.
 
-**How we checked it.** We tested the shot model on a full season it wasn't built on (2025-26). The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: 31 for Buffalo and 22
+**How we checked it.** We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: 31 for Buffalo and 22
 for Edmonton. The NHL's play-by-play keeps its own running count of shots that were stopped: 29 and 20 by the end of overtime.
 Add each team's two goals and you get the same totals.
 

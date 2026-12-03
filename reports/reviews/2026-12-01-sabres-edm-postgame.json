@@ -14,6 +14,14 @@
    "at_utc": "2026-12-03T13:41:50Z",
    "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
    "report": "2026-12-01-sabres-edm-postgame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "b46f0ca0704da8194dfedea58bc883e48c8fb02398b0102ffc4e3815e46deb92",
+   "at_utc": "2026-12-03T13:44:25Z",
+   "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
+   "report": "2026-12-01-sabres-edm-postgame-editor.md"
   }
  ],
  "self": {
@@ -28,5 +36,12 @@
   "at_utc": "2026-12-03T13:41:50Z",
   "notes": "Publish with fixes; all numbers re-derived and matched. Applied all 6: 4-team stat labeled as including Buffalo and tiny, Tampa Bay named; 45% reframed as coin flip with n=260 and 54 ties disclosed; goalie lines use shots on goal; late-OT Edmonton extra skater noted; power play in method; 'still' dropped from headline.",
   "report": "2026-12-01-sabres-edm-postgame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "b46f0ca0704da8194dfedea58bc883e48c8fb02398b0102ffc4e3815e46deb92",
+  "at_utc": "2026-12-03T13:44:25Z",
+  "notes": "Needs edits; applied all: lead rewritten around 7-0 OT and the coin flip, goalie lines spelled out, finishing line plain, 'a point a game', chance example tied to Edmonton's 3.4 total, 'correct call' wording, man-short clarified, 'Outshooting' wording, model-tested sentence (2025-26, same claim as Dec. 1 preview), chart title/subtitle/footer.",
+  "report": "2026-12-01-sabres-edm-postgame-editor.md"
  }
 }

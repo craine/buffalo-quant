@@ -181,7 +181,7 @@ def main(as_of=AS_OF):
     ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    finish(fig, f"Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots to {ot_sog_e}",
+    finish(fig, f"Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots on goal to {ot_sog_e}",
            "Sabres at Oilers, Dec. 1 (Oilers won 3-2 in a shootout): what each team's chances were worth, by period. Overtime is five minutes.", "x")
     fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model. One game, {len(gu)} shots that weren't blocked. Shootout not included.")
     fig.savefig(OUT / PNG)
@@ -194,7 +194,7 @@ and the Oilers won 3-2. Don't read much into the shootout. Since 2023-24, the te
 The Sabres still took a point after Edmonton had the better chances in regulation, worth about {reg.EDM:.1f} goals to Buffalo's {reg.BUF:.1f}.
 We gave Buffalo a {pr.probability:.0%} chance to win, so Edmonton's win counts as a correct call.**
 
-![Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots to {ot_sog_e}]({PNG})
+![Edmonton had the better chances in regulation. Buffalo had overtime, {ot_sog_b} shots on goal to {ot_sog_e}]({PNG})
 
 ## The game
 
@@ -232,7 +232,7 @@ Whether a team is on a power play counts too. Add them up and you get what a tea
 about {vals['goals'][1][3]:.0%}. Add up all {vals['goalies'][0]} of Edmonton's unblocked shots that way and you get about {x_e:.1f} goals. They scored 2. The values are adjusted each season
 so that, across the league, chances add up to the goals actually scored. Shootout attempts aren't counted.
 
-**How we checked it.** We tested the shot model on a full season it wasn't built on (2025-26). The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: {sog_b} for Buffalo and {sog_e}
+**How we checked it.** We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. The score and shootout come straight from the NHL's play-by-play. We counted shots on goal ourselves, shot by shot: {sog_b} for Buffalo and {sog_e}
 for Edmonton. The NHL's play-by-play keeps its own running count of shots that were stopped: {nhl_sog[0]} and {nhl_sog[1]} by the end of overtime.
 Add each team's two goals and you get the same totals.
 
