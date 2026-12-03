@@ -14,6 +14,14 @@
    "at_utc": "2026-12-03T13:46:43Z",
    "notes": "Publish with fixes; all numbers re-derived. Applied: Columbus near-tie stated with goal counts (hero no longer leans on it); Thompson tied for 6th; Dec. 1 method sentence restored verbatim; 85-goal average baseline added and pinned; chances carry-over computed (-11.8 -> -10.6) and roster line softened; ranks on season totals; neutral-ice wording; 'leading goal scorer'; Calgary five-game Eastern trip (asserted; Quant said four, data shows five incl. OTT).",
    "report": "2026-12-03-sabres-cgy-pregame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "57e585f3d2dd3e26b5f0680aaf47b27eb662f918d0f787f3782cef04e47c32db",
+   "at_utc": "2026-12-03T13:50:25Z",
+   "notes": "Needs edits; applied all: prediction moved up, headline carries the 52% call, 'a hair below Columbus', 'The catch for Buffalo', 'luck' not 'chance', bullets reordered, standalone split line, 'goes to overtime', neutral-ice line, goalie intro, hero lines; method sentence kept to the Quant-approved wording; chart y-label and footer; stat-heads per-game ranks labeled.",
+   "report": "2026-12-03-sabres-cgy-pregame-editor.md"
   }
  ],
  "self": {
@@ -28,5 +36,12 @@
   "at_utc": "2026-12-03T13:46:43Z",
   "notes": "Publish with fixes; all numbers re-derived. Applied: Columbus near-tie stated with goal counts (hero no longer leans on it); Thompson tied for 6th; Dec. 1 method sentence restored verbatim; 85-goal average baseline added and pinned; chances carry-over computed (-11.8 -> -10.6) and roster line softened; ranks on season totals; neutral-ice wording; 'leading goal scorer'; Calgary five-game Eastern trip (asserted; Quant said four, data shows five incl. OTT).",
   "report": "2026-12-03-sabres-cgy-pregame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "57e585f3d2dd3e26b5f0680aaf47b27eb662f918d0f787f3782cef04e47c32db",
+  "at_utc": "2026-12-03T13:50:25Z",
+  "notes": "Needs edits; applied all: prediction moved up, headline carries the 52% call, 'a hair below Columbus', 'The catch for Buffalo', 'luck' not 'chance', bullets reordered, standalone split line, 'goes to overtime', neutral-ice line, goalie intro, hero lines; method sentence kept to the Quant-approved wording; chart y-label and footer; stat-heads per-game ranks labeled.",
+  "report": "2026-12-03-sabres-cgy-pregame-editor.md"
  }
 }
