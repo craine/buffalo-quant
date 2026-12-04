@@ -42,13 +42,17 @@ def win_call(ne_backup_qb=True):
 
 
 def main():
-    p_win, pb, pn = win_call()
+    import sys
+    if "--maye-out" not in sys.argv and "--maye-plays" not in sys.argv:
+        raise SystemExit("Confirm Drake Maye's status first (Friday's report or Charlie's go): run with --maye-out or --maye-plays")
+    out = "--maye-out" in sys.argv
+    p_win, pb, pn = win_call(ne_backup_qb=out)
     p_bp, bo, nd = pg.call("BUF", "NE", thru=THRU)[:3]
-    assert (round(p_win, 2), round(p_bp, 2)) == (0.70, 0.66)
+    assert (round(p_win, 2), round(p_bp, 2)) == ((0.70, 0.66) if out else (0.60, 0.66)), "inputs changed: re-pin and re-review before logging"
     data = f"data through 2026 week {THRU}; story: Bills at Patriots preview"
     for subject, claim, metric, t, p, ver, note in [
-        ("BUF win", "Bills beat the Patriots in Foxborough (any result; a tie counts as a miss)", "BUF_win", "win", p_win, "points-win-v0.1",
-         f"projections BUF {pb:.1f}, NE {pn:.1f} with a backup QB starting for NE (qb_effect); paired training misses"),
+        ("BUF win", "Bills beat the Patriots in Foxborough (any result; a tie counts as a miss)", "BUF_win", "win", p_win, "points-win-v0.1+qb",
+         f"projections BUF {pb:.1f}, NE {pn:.1f}" + (" with a backup QB starting for NE (qb_effect)" if out else "") + "; paired training misses"),
         ("Bills passing game", "The Bills' passing game helps more than it hurts (average EPA per dropback above zero, every snap counted; dropbacks include sacks and QB scrambles; spikes, two-point tries and penalty no-plays don't count)",
          "BUF_pass_epa_pos", "0", p_bp, pg.VERSION, f"BUF offense {bo:+.3f}/dropback, NE defense allows {nd:+.3f}"),
     ]:

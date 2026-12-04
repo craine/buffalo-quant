@@ -46,13 +46,20 @@
    "at_utc": "2026-12-04T15:15:03Z",
    "notes": "Round 2 PASS: Maye wording claims only what the data supports; optional fixes verified; reviewer's one-word fix applied ('three' -> 'two' games, Buffalo's Weeks 5-7 stretch has 2 games), no numbers changed.",
    "report": "2026-wk13-ne-preview-final.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "ee25f6a35083a5ca524dce2e786aee371f754e2bd546defe232d6502526a8bbe",
+   "at_utc": "2026-12-04T15:43:59Z",
+   "notes": "Rewrite for Maye out: win call uses the tested backup-QB effect (qb_effect, 2019-25, 648 starts) via the logger's win_call; Patriots passing call dropped with the backup-term test in code (no gain on 2025); injuries from the saved official report; snap shares computed; version-1 label and Sunday-morning logging per Charlie; all numbers pinned."
   }
  ],
  "self": {
   "verdict": "pass",
-  "sha256": "58b675df960e64cb4c2a8fd386827833b79fb8a84297063100272df983dc9042",
-  "at_utc": "2026-12-04T14:40:07Z",
-  "notes": "All numbers from the generator and pinned; 2026 pbp fingerprint pinned (weeks 1-12); calls recomputed in the logger with asserts (0.64, 0.66, 0.59); new pass-game model trained 2018-24 and tested on 710 unseen games with calibration shown; Week 4 plays asserted from play text; weather from a saved NWS capture; Ledger status filtered to this preview's metrics (P0028 shares the game id); chart opened."
+  "sha256": "ee25f6a35083a5ca524dce2e786aee371f754e2bd546defe232d6502526a8bbe",
+  "at_utc": "2026-12-04T15:43:59Z",
+  "notes": "Rewrite for Maye out: win call uses the tested backup-QB effect (qb_effect, 2019-25, 648 starts) via the logger's win_call; Patriots passing call dropped with the backup-term test in code (no gain on 2025); injuries from the saved official report; snap shares computed; version-1 label and Sunday-morning logging per Charlie; all numbers pinned."
  },
  "quant": {
   "verdict": "pass",

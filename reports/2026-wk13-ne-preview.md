@@ -1,12 +1,12 @@
 # Bills at Patriots: Buffalo 70% with Drake Maye out
 
 **Our model gives the Bills a 70% chance to win at New England on Sunday, in a rematch of their only loss: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
-Maye isn't expected to play this time. He has a broken fibula, hasn't practiced this week, and Tommy DeVito has been working as the starter.**
+He has a fibula injury and hasn't practiced this week. The Patriots haven't announced his status; this version assumes he's out.**
 
-Maye's absence is worth about 10 points of win chance to Buffalo: with him, the same model would say 60%. And he isn't the Patriots' only injury. Linebacker Christian Elliss,
+Maye's absence is worth about 10 percentage points of win chance to Buffalo: with him, the same model would say 60%. And he isn't the Patriots' only injury. Linebacker Christian Elliss,
 who plays 95% of their defensive snaps, and defensive tackle Christian Barmore (45%) missed both practices this week. Eight more players were limited Thursday,
-including tackles Will Campbell (91% of offensive snaps) and Morgan Moses (84%) and center Jared Wilson (97%). Our model doesn't count any of those, so if anything,
-70% understates Buffalo's chances.
+including tackles Will Campbell (91% of offensive snaps) and Morgan Moses (84%) and center Jared Wilson (97%). Our model doesn't count any of those, or the Bills' own injuries
+(James Cook missed Thursday's practice with an illness).
 
 What decides it: Buffalo's pass defense against a backup quarterback. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
 
@@ -31,7 +31,7 @@ neither team's chance of winning was below 10%, so blowouts don't skew it.
   then fell to 19th in Weeks 8-12 (about zero). In the Week 4 win over Buffalo it gained +0.28 a dropback, every snap counted.
 - **Without Maye:** New England's passing has gained +0.13 a dropback with Maye this season (323 dropbacks) and -0.09 without him
   (66 dropbacks, too few to judge on their own; DeVito's only start, in Week 12, went +0.23). That's why we lean on the history of backup quarterbacks below,
-  not on DeVito's 66 dropbacks.
+  not on those 66 dropbacks.
 
 We picked the Week 8 break after looking at the numbers, and stretches of two to five games (small samples: 71 to 128 dropbacks) swing a lot by chance. So the calls below don't use them:
 they use full-season numbers. We checked that choice: on 576 calls from 288 games in 2025 and 2026 (from Week 6 on), season-long numbers predicted
@@ -44,8 +44,10 @@ These are version 1 numbers, not yet on the [Ledger](../ledger.html). We'll log 
 **1. Bills win, 70%.** Our scoring model projects points from each offense's points per drive and each defense's points allowed per drive,
 blended with last season's, plus home field. With Maye, it has Buffalo 26.3, New England 23.6, and the Bills at 60%.
 
-Then we account for the quarterback. In every game from 2019 through 2025, we checked whether a team started someone other than its main quarterback that season:
-648 games. Those teams scored 2.5 points fewer than the model expected (give or take 0.4), and their opponents scored 0.9 more.
+Then we account for the quarterback. In games from 2019 through 2025 (from Week 3 on), we checked whether a team started someone other than its main quarterback that season:
+648 games. Compared with the model's projections, those teams scored 2.5 points fewer than teams starting their main quarterback (give or take 0.4),
+and their opponents scored 0.9 more. **How we checked it:** we measured the effect on 2019-2023 only and applied it to 2024-2026 games the model hadn't seen. In the 233
+of those games with a backup starting, its win chances got more accurate.
 Applied to Sunday, that's Buffalo 27.2, New England 21.2. To turn that into a win chance, we look at how far real scores have landed from the model's projections in past games.
 Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), the model missed a team's score by 7.5 points on average,
 against 7.9 for guessing the league average, and the team it favored won 64% of 673 games.
@@ -99,7 +101,10 @@ and a 3% chance of rain at most. It shouldn't matter.
 - Backup-QB term in the pass model (2025 test, 448 calls): Brier 0.2334 with vs 0.2334 without; backup starts (105) 0.2477 vs 0.2471.
 - NE dropbacks by QB: Maye 323 at +0.130; others 66 at -0.086. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA); Week 13 shows ACT, which before game day only means not on injured reserve.
 - Win: points-win-v0.1, ratings through week 12 (clean_drives checked complete against raw_schedules), home = NE; projections with Maye 26.34 / 23.61;
-  backup-QB adjustment (src/metrics/nfl_playoffs.qb_effect, 2019-2025): team -2.45 (SE 0.42), opponent +0.85 (SE 0.43), 648 backup starts; adjusted 27.19 / 21.16;
+  backup-QB adjustment (src/metrics/nfl_playoffs.qb_effect, 2019-2025, week 3 on): team -2.45 (SE 0.42), opponent +0.85 (SE 0.43), 648 backup starts;
+  adjusted 27.19 / 21.16. Out of sample (fit 2019-23: team -2.52, opponent +0.10; applied to 2024-26): Brier 0.2232 -> 0.2199
+  on 675 games, 0.2302 -> 0.2206 on 233 with a backup starting. The opponent term is the less stable half; without it the call is about 68%.
+  NE's ratings already include DeVito's Week 10 relief and Week 12 start; dropping those games moves the call by about 1 point.
   out-of-sample MAE 7.48 vs 7.93; Brier 0.2232 (50/50 = 0.2493); ties scored as half.
 - Pass calls: pass-game-v0.1, logistic on season-to-date offense EPA/dropback and defense EPA/dropback allowed (through the prior week), trained 2018-2024 from week 4;
   test 710 calls, Brier 0.2324 vs 0.2447 (base rate 0.569). Buckets: 60-70% mean p 0.646, observed 0.686 (n 242);

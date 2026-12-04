@@ -310,3 +310,42 @@ def backtest(seasons=(2023, 2024, 2025), week=11, n=2000, shrink=1.0, drift_seas
         for t in tab.index:
             rows.append(dict(season=s, team=t, p=tab.loc[t, "playoffs"], p_coin=base.loc[t, "playoffs"], made=int(t in made)))
     return pd.DataFrame(rows)
+
+
+def qb_flags(seasons):
+    """(game_id, team) -> started someone other than the season's main QB so far (from Week 3 on; needs two earlier games)."""
+    st, cnt = _starters(seasons)
+    rows = []
+    for r in st.itertuples():
+        p = primary_to_date(cnt, r.season, r.team, r.week)
+        if p is not None:
+            rows.append((r.game_id, r.team, r.starter != p))
+    return pd.DataFrame(rows, columns=["game_id", "team", "backup"])
+
+
+def qb_adjust_test(fit_seasons=range(2019, 2024), test=None):
+    """Out-of-sample check of the backup-QB adjustment: estimate team/opponent effects on `fit_seasons`, apply them to the points
+    model's win chances on its blind seasons (2024, 2025, 2026 through week 12), and compare Brier with and without."""
+    test = test or {2024: 99, 2025: 99, 2026: 12}
+    coef, _ = pm.fit(pm.build_frame(pm.TRAIN))
+    f = pm.build_frame(list(fit_seasons))
+    f["miss"] = f.score - pm.predict(coef, f.raw, f.home)
+    m = f.merge(qb_flags(fit_seasons), on=["game_id", "team"])
+    o = m[["game_id", "team", "backup"]].rename(columns={"team": "opp", "backup": "opp_backup"})
+    m = m.merge(o, on=["game_id", "opp"])
+    eff_t = float(m.groupby("backup").miss.mean().pipe(lambda s: s[True] - s[False]))
+    eff_o = float(m.groupby("opp_backup").miss.mean().pipe(lambda s: s[True] - s[False]))
+    g, _ = pm.backtest_win(test=test)
+    fl = qb_flags(sorted(test)).set_index(["game_id", "team"]).backup
+    g = g.reset_index()
+    g["hb"] = [bool(fl.get((gid, t), False)) for gid, t in zip(g.game_id, g.team)]
+    g["ab"] = [bool(fl.get((gid, t), False)) for gid, t in zip(g.game_id, g.opp)]
+    _, pairs = pm.paired_misses()
+    ph = g.pred + eff_t * g.hb + eff_o * g.ab
+    pa = g.pred_a + eff_t * g.ab + eff_o * g.hb
+    g["p_adj"] = [pm.win_chance(x, y, pairs) for x, y in zip(ph, pa)]
+    anyb = g.hb | g.ab
+    b = lambda col, mask: float(((g.loc[mask, col] - g.loc[mask, "won"]) ** 2).mean())
+    allm = pd.Series(True, index=g.index)
+    return dict(eff_team=eff_t, eff_opp=eff_o, n=len(g), n_backup=int(anyb.sum()),
+                brier=b("p", allm), brier_adj=b("p_adj", allm), brier_backup=b("p", anyb), brier_backup_adj=b("p_adj", anyb))
