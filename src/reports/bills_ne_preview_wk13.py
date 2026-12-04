@@ -99,6 +99,16 @@ def main():
     lg_late_f = float(pf[pf.dropback & (pf.week >= 5)].epa.mean())
     swing_f = {f"{t}_{c}": (float(early_f.loc[t, c]), float(late_f.loc[t, c]), int(late_f.loc[t, c + "_rk"]),
                             int(early_f.loc[t, "n_" + c]), int(late_f.loc[t, "n_" + c])) for t, c in keyc}
+    # three stretches, competitive snaps: Weeks 1-4 (through the first meeting), 5-7, 8-12. The Week 8 break was picked after looking at the data.
+    STRETCH = ((1, 4), (5, 7), (8, 12))
+    st3 = {}
+    for lab, df in (("f", pf), ("all", p)):
+        for w in STRETCH:
+            uu = units(df[df.week.between(*w)])
+            st3[f"{lab}_{w[0]}"] = dict(bpd=float(uu.loc["BUF", "pass_def"]), bpd_rk=int(uu.loc["BUF", "pass_def_rk"]), bpd_n=int(uu.loc["BUF", "n_pass_def"]),
+                                         npo=float(uu.loc["NE", "pass_off"]), npo_rk=int(uu.loc["NE", "pass_off_rk"]), npo_n=int(uu.loc["NE", "n_pass_off"]),
+                                         lg=float(df[df.dropback & df.week.between(*w)].epa.mean()))
+    assert 7 not in set(p[p.posteam == "BUF"].week) and 11 not in set(p[p.posteam == "NE"].week)      # byes
     # Patriots' passing by quarterback (all snaps), and their last three games
     nd_ = p[p.dropback & (p.posteam == "NE")].copy()
     nd_["qb"] = nd_.passer_player_id.fillna(nd_.rusher_player_id)
@@ -128,7 +138,11 @@ def main():
     p_bp, bo, nd, m, base, g = pg.call("BUF", "NE", thru=THRU)
     p_np, no, bd = pg.call("NE", "BUF", thru=THRU)[:3]
     bt = pg.backtest(g, m, base)
-    l4 = pg.last4_test()
+    p_np_maye = float(m.predict_proba([[ne_maye[1], bd]])[0, 1])
+    p_np_backups = float(m.predict_proba([[ne_other[1], bd]])[0, 1])
+    dv = nd_[(nd_.qb != MAYE) & (nd_.week == 12)]
+    dv_start = (len(dv), float(dv.epa.mean()))
+    l4 = pg.last4_test(thru=THRU)
     lo_b = cal_bucket = None
     cal = pd.DataFrame({"p": bt["p"], "y": bt["y"]})
     band = cal[(cal.p >= 0.6) & (cal.p < 0.7)]
@@ -139,6 +153,7 @@ def main():
     fav_right = float(((gw.p > 0.5) == (gw.won == 1)).loc[gw.won != 0.5].mean())
     n_games = int((gw.won != 0.5).sum())
     brier_win = float(((gw.p - gw.won) ** 2).mean())
+    brier_5050 = float(((0.5 - gw.won) ** 2).mean())
     bpg = g[(g.season == 2026) & (g.posteam == "BUF")]
     dg = p[p.dropback].groupby(["game_id", "posteam", "defteam"]).epa.mean().reset_index()      # every game, weeks 1-12
     dg["y"] = (dg.epa > 0).astype(int)
@@ -173,40 +188,46 @@ def main():
                      + [int(uf.loc[t, c + "_rk"]) for t in ("BUF", "NE") for c in ("pass_off", "pass_def", "run_off", "run_def")],
                 swing={k: [round(v[0], 3), round(v[1], 3), *v[2:]] for k, v in swing.items()},
                 swing_f={k: [round(v[0], 3), round(v[1], 3), *v[2:]] for k, v in swing_f.items()}, lg_late_f=rnd(lg_late_f), buf_pd_early_rk=int(early_f.loc['BUF', 'pass_def_rk']),
-                ne_qb=(ne_maye[0], rnd(ne_maye[1]), ne_other[0], rnd(ne_other[1])), l4=(l4["n"], l4["games"], round(l4["last4"], 4), round(l4["season"], 4)),
-                band5=(len(band5), round(float(band5.p.mean()), 3), round(float(band5.y.mean()), 3)), brier_win=round(brier_win, 4), qb=(maye_rk, allen_rk, n_qb, rnd(maye_e), rnd(maye_l)),
+                ne_qb=(ne_maye[0], rnd(ne_maye[1]), ne_other[0], rnd(ne_other[1])), l4=(l4["n"], l4["games"], round(l4["last4"], 4), round(l4["season"], 4), l4["min_week"], l4["both_seasons"]),
+                band5=(len(band5), round(float(band5.p.mean()), 3), round(float(band5.y.mean()), 3)),
+                st3={k: {kk: (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in st3.items()},
+                np_range=(round(p_np_maye, 3), round(p_np_backups, 3), dv_start[0], rnd(dv_start[1])), brier_5050=round(brier_5050, 4), brier_win=round(brier_win, 4), qb=(maye_rk, allen_rk, n_qb, rnd(maye_e), rnd(maye_l)),
                 win=(round(p_win, 3), round(float(pb), 1), round(float(pn), 1), round(miss_model, 2), round(miss_lg, 2), round(fav_right, 3), n_games),
                 pass_calls=(round(p_bp, 3), round(p_np, 3), rnd(bo), rnd(nd), rnd(no), rnd(bd)),
                 pg_bt=(bt["n"], round(bt["brier"], 4), round(bt["brier_base"], 4), len(band), round(float(band.p.mean()), 3), round(float(band.y.mean()), 3), round(base, 3)),
                 bills_pos=(int(bpos.y.sum()), len(bpos)), ne_pos=ne_pos, buf_allowed=buf_allowed, ne_allowed_pos=(int(nneg.y.sum()), len(nneg)), wx=(min(temps), max(temps), max(winds), max(pops), gmax))
     print(json.dumps(vals, indent=1, default=str))
     if CHECK:
-        assert json.loads(json.dumps(vals)) == PINS, "numbers moved; re-check before publishing"
+        assert json.loads(json.dumps(vals)) == json.loads(json.dumps(PINS)), "numbers moved; re-check before publishing"
 
-    # ---- chart: the four pass units, Weeks 1-4 vs. Weeks 5-12
-    rows = [("Bills pass offense", "BUF", "pass_off", BLUE, False), ("Patriots pass defense", "NE", "pass_def", NE_NAVY, True),
-            ("Patriots pass offense", "NE", "pass_off", NE_NAVY, False), ("Bills pass defense", "BUF", "pass_def", BLUE, True)]
+    # ---- chart: the two units that decide it, three stretches, competitive snaps
     fig, ax = plt.subplots(figsize=(10.5, 5.4), dpi=200)
-    for i, (lab, t, c, col, is_def) in enumerate(rows):
-        y = len(rows) - 1 - i
-        e, l = float(early_f.loc[t, c]), float(late_f.loc[t, c])
-        ax.annotate("", xy=(l, y), xytext=(e, y), arrowprops=dict(arrowstyle="-|>", color=col, lw=2.2, mutation_scale=16))
-        ax.scatter([e], [y], s=70, color="white", edgecolor=col, lw=2, zorder=4)
-        ax.scatter([l], [y], s=90, color=col, zorder=5)
-        ax.text(e, y + 0.22, f"{e:+.2f}", ha="center", fontsize=9, color=MUTED)
-        ax.text(l, y + 0.22, f"{l:+.2f}", ha="center", fontsize=9.5, color=col, fontweight="bold")
-    ax.axvline(0, color=GRAY, lw=1, zorder=0)
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1], fontsize=10.5)
-    ax.set_ylim(-0.6, len(rows) - 0.3)
-    ax.set_xlabel("Points gained per dropback (offense) or allowed per dropback (defense)")
-    ax.grid(axis="x", color="#EEF0F3"); ax.set_axisbelow(True)
-    for sp in ("top", "right", "left"):
+    xs = [0, 1, 2]
+    labs = ["Weeks 1-4\n(through the first meeting)", "Weeks 5-7", "Weeks 8-12"]
+    offs = {"bpd": [(0, 12), (14, -6), (14, 0)], "npo": [(0, -18), (0, 12), (14, -12)]}
+    for key, rk, col, name in (("bpd", "bpd_rk", BLUE, "Bills pass defense (points allowed a dropback)"), ("npo", "npo_rk", NE_NAVY, "Patriots passing (points gained a dropback)")):
+        ys = [st3[f"f_{w[0]}"][key] for w in STRETCH]
+        ax.plot(xs, ys, color=col, lw=2.4, marker="o", ms=9, label=name, zorder=3)
+        for k_, (x_, y_, w) in enumerate(zip(xs, ys, STRETCH)):
+            ox, oy = offs[key][k_]
+            ax.annotate(f"{(0.0 if abs(y_) < 0.005 else y_):+.2f} ({ordn(st3[f'f_{w[0]}'][rk])})", (x_, y_), xytext=(ox, oy), textcoords="offset points",
+                        ha="left" if ox else "center", va="center", fontsize=9.5, color=col, fontweight="bold")
+    lgs = [st3[f"f_{w[0]}"]["lg"] for w in STRETCH]
+    ax.plot(xs, lgs, color=GRAY, lw=1.2, ls="--", label="League average", zorder=2)
+    ax.axhline(0, color="#D5D8DE", lw=1, zorder=1)
+    ax.set_xticks(xs, labs, fontsize=10)
+    ax.set_xlim(-0.4, 2.55)
+    ax.set_ylim(-0.42, 0.5)
+    ax.set_ylabel("Points per dropback")
+    ax.legend(loc="lower left", fontsize=9.5, frameon=False)
+    ax.grid(axis="y", color="#EEF0F3"); ax.set_axisbelow(True)
+    for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.tick_params(axis="y", length=0)
-    fig.subplots_adjust(left=0.22, right=0.97, bottom=0.14, top=0.8)
-    nmin = min(min(v[3], v[4]) for v in swing_f.values()); nmax = max(max(v[3], v[4]) for v in swing_f.values())
-    finish(fig, "Since the Patriots beat Buffalo, the Bills' pass defense has turned around",
-           "Each arrow runs from Weeks 1-4 (open dot) to Weeks 5-12 (solid dot). Competitive snaps only. For defenses, lower is better.", "x")
+    fig.subplots_adjust(left=0.1, right=0.97, bottom=0.16, top=0.8)
+    nmin = min(min(st3[f"f_{w[0]}"]["bpd_n"], st3[f"f_{w[0]}"]["npo_n"]) for w in STRETCH)
+    nmax = max(max(st3[f"f_{w[0]}"]["bpd_n"], st3[f"f_{w[0]}"]["npo_n"]) for w in STRETCH)
+    finish(fig, "Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled",
+           "Competitive snaps only. For the Bills' defense, lower is better. Ranks in parentheses. Buffalo's bye was Week 7.", "x")
     fig.texts[-1].set_text(f"Source: nflverse play-by-play, 2026 weeks 1-{THRU}. Snaps with win probability 10-90%. Dropbacks include sacks and scrambles; {nmin}-{nmax} per dot.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
@@ -215,29 +236,30 @@ def main():
     md = f"""# Bills at Patriots: Buffalo {p_win:.0%} in a rematch of its only loss
 
 **New England is the only team to beat the Bills this season: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
-Since then, Buffalo's pass defense has turned around, from {ordn(int(early_f.loc['BUF', 'pass_def_rk']))} in the NFL to {ordn(sf['BUF_pass_def'][2])} on competitive snaps. The big unknown is Maye: he was hurt
-early in Week 10 and didn't play in Week 12, and while the Patriots' Week 13 roster lists him as active, we can't confirm he'll start. Our model gives the Bills
-a {p_win:.0%} chance to win, and makes two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).**
+Since its Week 7 bye, Buffalo's pass defense has been the best in the NFL on competitive snaps. New England's passing peaked right after that win, then cooled.
+And Drake Maye was hurt early in Week 10 and didn't play in Week 12; he hasn't been put on injured reserve, but whether he plays won't be known until about
+90 minutes before kickoff. Our model gives the Bills a {p_win:.0%} chance to win, and makes two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).**
 
 *Bills ({b_rec[0]}-{b_rec[1]}) at Patriots ({n_rec[0]}-{n_rec[1]}), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week {THRU}.*
 
-![Since the Patriots beat Buffalo, the Bills' pass defense has turned around]({PNG})
+![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled]({PNG})
 
-## What changed since Week 4
+## The two stretches that matter
 
 We measure each play by how much it changed a team's expected points, based on down, distance and field position. Average it over a team's dropbacks (passes,
-sacks and scrambles) and you get points gained per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
-neither team's chance of winning was below 10%, so blowouts don't skew it. The league average on those snaps since Week 4 is {lg_late_f:+.2f}.
+sacks and scrambles) and you get points per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
+neither team's chance of winning was below 10%, so blowouts don't skew it.
 
-- **The Bills' pass defense:** {sf['BUF_pass_def'][0]:+.2f} allowed a dropback in Weeks 1-4 ({ordn(int(early_f.loc['BUF', 'pass_def_rk']))}), {sf['BUF_pass_def'][1]:+.2f} since ({ordn(sf['BUF_pass_def'][2])} in the NFL over Weeks 5-{THRU}).
-  In the Week 4 loss, New England gained {w4_ne_pass:+.2f} a dropback on all {w4_ne_db} of its dropbacks.
-- **The Patriots' passing game:** {sf['NE_pass_off'][0]:+.2f} in Weeks 1-4, {sf['NE_pass_off'][1]:+.2f} since ({ordn(sf['NE_pass_off'][2])}). With Maye at quarterback this season it has gained
-  {ne_maye[1]:+.2f} a dropback ({ne_maye[0]} dropbacks); with anyone else, {ne_other[1]:+.2f} ({ne_other[0]}). Maye ranks {ordn(maye_rk)} of {n_qb} quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
-- **The Patriots' pass defense** went the other way: {sf['NE_pass_def'][0]:+.2f} allowed in Weeks 1-4, {sf['NE_pass_def'][1]:+.2f} since ({ordn(sf['NE_pass_def'][2])}).
-- **The Bills' passing game** cooled: {sf['BUF_pass_off'][0]:+.2f} in Weeks 1-4, {sf['BUF_pass_off'][1]:+.2f} since ({ordn(sf['BUF_pass_off'][2])}), still above average.
+- **The Bills' pass defense** allowed {st3['f_1']['bpd']:+.2f} a dropback in Weeks 1-4 ({ordn(st3['f_1']['bpd_rk'])} in the NFL). It got worse in the two games right after the loss to New England
+  ({st3['f_5']['bpd']:+.2f}, {ordn(st3['f_5']['bpd_rk'])}). Since the Week 7 bye it has allowed {st3['f_8']['bpd']:+.2f}, {ordn(st3['f_8']['bpd_rk'])} in the league, on {st3['f_8']['bpd_n']} dropbacks.
+- **The Patriots' passing game** gained {st3['f_1']['npo']:+.2f} a dropback in Weeks 1-4 ({ordn(st3['f_1']['npo_rk'])}), then {st3['f_5']['npo']:+.2f} in Weeks 5-7 ({ordn(st3['f_5']['npo_rk'])} in the NFL),
+  then {('about zero' if abs(st3['f_8']['npo']) < 0.005 else format(st3['f_8']['npo'], '+.2f'))} in Weeks 8-12 ({ordn(st3['f_8']['npo_rk'])}). In the Week 4 win it gained {w4_ne_pass:+.2f} a dropback, every snap counted.
+- **Maye's status:** with Maye at quarterback this season, New England's passing has gained {ne_maye[1]:+.2f} a dropback ({ne_maye[0]} dropbacks). Without him, {ne_other[1]:+.2f}
+  ({ne_other[0]} dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went {dv_start[1]:+.2f}). Maye ranks {ordn(maye_rk)} of {n_qb} quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
-Four games against seven is a small split, and gaps like these can show up by chance. So the calls below use full-season numbers, not recent form. We checked
-that choice: on {l4['n']} calls from {l4['games']} games in 2025 and 2026, season-long numbers predicted better than each team's last four games did.
+We picked the Week 8 break after looking at the numbers, and stretches of three to five games swing a lot by chance. So the calls below don't use them:
+they use full-season numbers. We checked that choice: on {l4['n']} calls from {l4['games']} games in 2025 and 2026 (from Week {l4['min_week']} on), season-long numbers predicted
+a little better than each team's last four games did, in both seasons.
 
 ## Our calls
 
@@ -255,7 +277,8 @@ The call weighs Buffalo's passing this season ({bo:+.2f} a dropback) against New
 **3. The Patriots' passing game helps more than it hurts, {p_np:.0%}, whoever plays quarterback.** The same model, with New England's passing ({no:+.2f}) against
 Buffalo's pass defense ({bd:+.2f} allowed). New England's passing has been above zero in {ne_pos[0]} of {ne_pos[1]} games, and Buffalo's defense has allowed that in
 {buf_allowed[0]} of {buf_allowed[1]}. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks; if he doesn't play, treat 59% as too high.
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the backups' {ne_other[0]} it would say
+{p_np_backups:.0%}, but DeVito's one start went the other way, so our numbers can't tell how much a backup would change it.
 
 **How good is the passing model?** We built it on 2018-2024 games and tested it on {bt['n']} calls from {bt['n'] // 2} games in 2025 and 2026 that it never saw. Its calls scored
 {bt['brier']:.3f} on our scorecard (0 is perfect), against {bt['brier_base']:.3f} for always guessing the training-years rate of {base:.0%}. When it said 60-70%, as for the
@@ -283,34 +306,33 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
 
 - Units: EPA/play, 2026 weeks 1-{THRU}, regular season. Dropbacks = `pass == 1` (attempts, sacks, scrambles); designed runs = `rush == 1` and not a scramble.
   Spikes, kneels, two-point tries, no-plays out. Not opponent-adjusted. League EPA/play {lg:+.3f}, per dropback {lg_pass:+.3f}.
-- Splits, WP 10-90% (dropbacks early / late): BUF pass def {sf['BUF_pass_def'][0]:+.3f} -> {sf['BUF_pass_def'][1]:+.3f} ({sf['BUF_pass_def'][3]}/{sf['BUF_pass_def'][4]});
-  NE pass off {sf['NE_pass_off'][0]:+.3f} -> {sf['NE_pass_off'][1]:+.3f} ({sf['NE_pass_off'][3]}/{sf['NE_pass_off'][4]}); NE pass def {sf['NE_pass_def'][0]:+.3f} -> {sf['NE_pass_def'][1]:+.3f};
-  BUF pass off {sf['BUF_pass_off'][0]:+.3f} -> {sf['BUF_pass_off'][1]:+.3f}. All snaps: BUF pass def {sw['BUF_pass_def'][0]:+.3f} -> {sw['BUF_pass_def'][1]:+.3f} ({ordn(sw['BUF_pass_def'][2])});
-  NE pass off {sw['NE_pass_off'][0]:+.3f} -> {sw['NE_pass_off'][1]:+.3f}; NE pass def {sw['NE_pass_def'][0]:+.3f} -> {sw['NE_pass_def'][1]:+.3f}; BUF pass off {sw['BUF_pass_off'][0]:+.3f} -> {sw['BUF_pass_off'][1]:+.3f}.
-  Not opponent-adjusted; New England's Weeks 1-4 opponents defended the pass better than its later ones, so part of its gain is schedule.
 - Full season, WP 10-90%: BUF pass off {vals['filt'][0]:+.3f} ({vals['filt'][8]}), pass def {vals['filt'][1]:+.3f} ({vals['filt'][9]}), run off {vals['filt'][2]:+.3f} ({vals['filt'][10]}),
   run def {vals['filt'][3]:+.3f} ({vals['filt'][11]}); NE pass off {vals['filt'][4]:+.3f} ({vals['filt'][12]}), pass def {vals['filt'][5]:+.3f} ({vals['filt'][13]}),
   run off {vals['filt'][6]:+.3f} ({vals['filt'][14]}), run def {vals['filt'][7]:+.3f} ({vals['filt'][15]}).
-- NE dropbacks by QB: Maye {ne_maye[0]} at {ne_maye[1]:+.3f}; others {ne_other[0]} at {ne_other[1]:+.3f}. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA), ACT for Week 13.
+- NE dropbacks by QB: Maye {ne_maye[0]} at {ne_maye[1]:+.3f}; others {ne_other[0]} at {ne_other[1]:+.3f}. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA); Week 13 shows ACT, which before game day only means not on injured reserve.
 - Win: points-win-v0.1, ratings through week {THRU} (clean_drives checked complete against raw_schedules), home = NE; projections {pb:.2f} / {pn:.2f};
-  out-of-sample MAE {miss_model:.2f} vs {miss_lg:.2f}; Brier {brier_win:.4f} (50/50 = 0.25); ties scored as half.
+  out-of-sample MAE {miss_model:.2f} vs {miss_lg:.2f}; Brier {brier_win:.4f} (50/50 = {brier_5050:.4f}); ties scored as half.
 - Pass calls: {pg.VERSION}, logistic on season-to-date offense EPA/dropback and defense EPA/dropback allowed (through the prior week), trained 2018-2024 from week 4;
   test {bt['n']} calls, Brier {bt['brier']:.4f} vs {bt['brier_base']:.4f} (base rate {base:.3f}). Buckets: 60-70% mean p {band.p.mean():.3f}, observed {band.y.mean():.3f} (n {len(band)});
-  50-60% mean p {band5.p.mean():.3f}, observed {band5.y.mean():.3f} (n {len(band5)}). Last-4-games inputs instead: Brier {l4['last4']:.4f} vs {l4['season']:.4f} season-to-date ({l4['n']} calls, week 5 on).
+  50-60% mean p {band5.p.mean():.3f}, observed {band5.y.mean():.3f} (n {len(band5)}). Last-4-games inputs instead: Brier {l4['last4']:.4f} vs {l4['season']:.4f} season-to-date ({l4['n']} calls, week {l4['min_week']} on; better in both 2025 and 2026).
+- Stretches (WP 10-90%): BUF pass def {st3['f_1']['bpd']:+.3f}/{st3['f_5']['bpd']:+.3f}/{st3['f_8']['bpd']:+.3f} (n {st3['f_1']['bpd_n']}/{st3['f_5']['bpd_n']}/{st3['f_8']['bpd_n']});
+  NE pass off {st3['f_1']['npo']:+.3f}/{st3['f_5']['npo']:+.3f}/{st3['f_8']['npo']:+.3f} (n {st3['f_1']['npo_n']}/{st3['f_5']['npo_n']}/{st3['f_8']['npo_n']}). All snaps:
+  BUF {st3['all_1']['bpd']:+.3f}/{st3['all_5']['bpd']:+.3f}/{st3['all_8']['bpd']:+.3f} (ranks {st3['all_1']['bpd_rk']}/{st3['all_5']['bpd_rk']}/{st3['all_8']['bpd_rk']}); NE {st3['all_1']['npo']:+.3f}/{st3['all_5']['npo']:+.3f}/{st3['all_8']['npo']:+.3f}
+  (ranks {st3['all_1']['npo_rk']}/{st3['all_5']['npo_rk']}/{st3['all_8']['npo_rk']}). Break points chosen after looking. Not opponent-adjusted.
 - Weather: NWS gridpoint BOX/67,88, updated {fc['updateTime']}; saved in reports/weather/.
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Bills at Patriots, Sunday 4:25 p.m. ET",
         "big": [[f"{p_win:.0%}", "Buffalo's chance to beat the only team that has beaten it, per our model"],
-                [ordn(sf['BUF_pass_def'][2]), "where the Bills' pass defense ranks since that Week 4 loss, competitive snaps only"]],
+                [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, competitive snaps only"]],
         "note": "Drake Maye was hurt in Week 10 and missed Week 12. His status shapes Sunday.",
     }, indent=1))
     print(md)
 
 
 PBP26_FINGERPRINT = (30878, -282.0167)       # 2026 weeks 1-12, as loaded Dec. 4
-PINS = {"rec": [[10, 1, 0], [6, 5, 0]], "w4": [0.278, 42], "lg": [0.009, 0.038], "b": [0.147, -0.031, 0.066, -0.028, 7, 9, 2, 18], "n": [0.093, 0.081, -0.056, -0.05, 10, 23, 19, 9], "filt": [0.159, -0.024, 0.038, -0.01, 0.112, 0.103, -0.069, -0.074, 6, 9, 9, 23, 10, 26, 19, 6], "swing": {"BUF_pass_off": [0.229, 0.1, 11, 136, 234], "NE_pass_def": [-0.038, 0.145, 29, 139, 254], "NE_pass_off": [-0.022, 0.164, 7, 148, 241], "BUF_pass_def": [0.149, -0.139, 2, 166, 277]}, "swing_f": {"BUF_pass_off": [0.218, 0.124, 9, 115, 191], "NE_pass_def": [-0.053, 0.211, 30, 115, 166], "NE_pass_off": [0.015, 0.194, 5, 128, 152], "BUF_pass_def": [0.067, -0.076, 3, 122, 215]}, "lg_late_f": 0.036, "buf_pd_early_rk": 17, "ne_qb": [323, 0.13, 66, -0.086], "l4": [578, 289, 0.2372, 0.2325], "band5": [267, 0.555, 0.528], "brier_win": 0.2232, "qb": [9, 8, 28, -0.019, 0.246], "win": [0.601, 26.3, 23.6, 7.48, 7.93, 0.637, 673], "pass_calls": [0.656, 0.586, 0.147, 0.081, 0.093, -0.031], "pg_bt": [710, 0.2324, 0.2447, 242, 0.646, 0.686, 0.569], "bills_pos": [9, 11], "ne_pos": [7, 11], "buf_allowed": [6, 11], "ne_allowed_pos": [9, 11], "wx": [42, 43, 5, 3, 9]}
+PINS = {"rec": [[10, 1, 0], [6, 5, 0]], "w4": [0.278, 42], "lg": [0.009, 0.038], "b": [0.147, -0.031, 0.066, -0.028, 7, 9, 2, 18], "n": [0.093, 0.081, -0.056, -0.05, 10, 23, 19, 9], "filt": [0.159, -0.024, 0.038, -0.01, 0.112, 0.103, -0.069, -0.074, 6, 9, 9, 23, 10, 26, 19, 6], "swing": {"BUF_pass_off": [0.229, 0.1, 11, 136, 234], "NE_pass_def": [-0.038, 0.145, 29, 139, 254], "NE_pass_off": [-0.022, 0.164, 7, 148, 241], "BUF_pass_def": [0.149, -0.139, 2, 166, 277]}, "swing_f": {"BUF_pass_off": [0.218, 0.124, 9, 115, 191], "NE_pass_def": [-0.053, 0.211, 30, 115, 166], "NE_pass_off": [0.015, 0.194, 5, 128, 152], "BUF_pass_def": [0.067, -0.076, 3, 122, 215]}, "lg_late_f": 0.036, "buf_pd_early_rk": 17, "ne_qb": [323, 0.13, 66, -0.086], "l4": [576, 288, 0.2374, 0.2325, 6, True], "band5": [267, 0.555, 0.528], "st3": {"f_1": {"bpd": 0.067, "bpd_rk": 17, "bpd_n": 122, "npo": 0.015, "npo_rk": 20, "npo_n": 128, "lg": 0.061}, "f_5": {"bpd": 0.239, "bpd_rk": 30, "bpd_n": 94, "npo": 0.418, "npo_rk": 1, "npo_n": 71, "lg": 0.054}, "f_8": {"bpd": -0.321, "bpd_rk": 1, "bpd_n": 121, "npo": -0.002, "npo_rk": 19, "npo_n": 81, "lg": 0.023}, "all_1": {"bpd": 0.149, "bpd_rk": 26, "bpd_n": 166, "npo": -0.022, "npo_rk": 22, "npo_n": 148, "lg": 0.062}, "all_5": {"bpd": 0.269, "bpd_rk": 31, "bpd_n": 96, "npo": 0.405, "npo_rk": 1, "npo_n": 108, "lg": 0.047}, "all_8": {"bpd": -0.355, "bpd_rk": 1, "bpd_n": 181, "npo": -0.032, "npo_rk": 21, "npo_n": 133, "lg": 0.011}}, "np_range": [0.611, 0.455, 25, 0.226], "brier_5050": 0.2493, "brier_win": 0.2232, "qb": [9, 8, 28, -0.019, 0.246], "win": [0.601, 26.3, 23.6, 7.48, 7.93, 0.637, 673], "pass_calls": [0.656, 0.586, 0.147, 0.081, 0.093, -0.031], "pg_bt": [710, 0.2324, 0.2447, 242, 0.646, 0.686, 0.569], "bills_pos": [9, 11], "ne_pos": [7, 11], "buf_allowed": [6, 11], "ne_allowed_pos": [9, 11], "wx": [42, 43, 5, 3, 9]}
 
 if __name__ == "__main__":
     main()

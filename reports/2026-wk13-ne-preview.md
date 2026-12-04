@@ -1,29 +1,30 @@
 # Bills at Patriots: Buffalo 60% in a rematch of its only loss
 
 **New England is the only team to beat the Bills this season: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
-Since then, Buffalo's pass defense has turned around, from 17th in the NFL to 3rd on competitive snaps. The big unknown is Maye: he was hurt
-early in Week 10 and didn't play in Week 12, and while the Patriots' Week 13 roster lists him as active, we can't confirm he'll start. Our model gives the Bills
-a 60% chance to win, and makes two more calls: the Bills' passing game helps more than it hurts (66%), and so does the Patriots' (59%).**
+Since its Week 7 bye, Buffalo's pass defense has been the best in the NFL on competitive snaps. New England's passing peaked right after that win, then cooled.
+And Drake Maye was hurt early in Week 10 and didn't play in Week 12; he hasn't been put on injured reserve, but whether he plays won't be known until about
+90 minutes before kickoff. Our model gives the Bills a 60% chance to win, and makes two more calls: the Bills' passing game helps more than it hurts (66%), and so does the Patriots' (59%).**
 
 *Bills (10-1) at Patriots (6-5), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week 12.*
 
-![Since the Patriots beat Buffalo, the Bills' pass defense has turned around](bills-ne-wk13-preview.png)
+![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled](bills-ne-wk13-preview.png)
 
-## What changed since Week 4
+## The two stretches that matter
 
 We measure each play by how much it changed a team's expected points, based on down, distance and field position. Average it over a team's dropbacks (passes,
-sacks and scrambles) and you get points gained per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
-neither team's chance of winning was below 10%, so blowouts don't skew it. The league average on those snaps since Week 4 is +0.04.
+sacks and scrambles) and you get points per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
+neither team's chance of winning was below 10%, so blowouts don't skew it.
 
-- **The Bills' pass defense:** +0.07 allowed a dropback in Weeks 1-4 (17th), -0.08 since (3rd in the NFL over Weeks 5-12).
-  In the Week 4 loss, New England gained +0.28 a dropback on all 42 of its dropbacks.
-- **The Patriots' passing game:** +0.01 in Weeks 1-4, +0.19 since (5th). With Maye at quarterback this season it has gained
-  +0.13 a dropback (323 dropbacks); with anyone else, -0.09 (66). Maye ranks 9th of 28 quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
-- **The Patriots' pass defense** went the other way: -0.05 allowed in Weeks 1-4, +0.21 since (30th).
-- **The Bills' passing game** cooled: +0.22 in Weeks 1-4, +0.12 since (9th), still above average.
+- **The Bills' pass defense** allowed +0.07 a dropback in Weeks 1-4 (17th in the NFL). It got worse in the two games right after the loss to New England
+  (+0.24, 30th). Since the Week 7 bye it has allowed -0.32, 1st in the league, on 121 dropbacks.
+- **The Patriots' passing game** gained +0.01 a dropback in Weeks 1-4 (20th), then +0.42 in Weeks 5-7 (1st in the NFL),
+  then about zero in Weeks 8-12 (19th). In the Week 4 win it gained +0.28 a dropback, every snap counted.
+- **Maye's status:** with Maye at quarterback this season, New England's passing has gained +0.13 a dropback (323 dropbacks). Without him, -0.09
+  (66 dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went +0.23). Maye ranks 9th of 28 quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
-Four games against seven is a small split, and gaps like these can show up by chance. So the calls below use full-season numbers, not recent form. We checked
-that choice: on 578 calls from 289 games in 2025 and 2026, season-long numbers predicted better than each team's last four games did.
+We picked the Week 8 break after looking at the numbers, and stretches of three to five games swing a lot by chance. So the calls below don't use them:
+they use full-season numbers. We checked that choice: on 576 calls from 288 games in 2025 and 2026 (from Week 6 on), season-long numbers predicted
+a little better than each team's last four games did, in both seasons.
 
 ## Our calls
 
@@ -41,7 +42,8 @@ The call weighs Buffalo's passing this season (+0.15 a dropback) against New Eng
 **3. The Patriots' passing game helps more than it hurts, 59%, whoever plays quarterback.** The same model, with New England's passing (+0.09) against
 Buffalo's pass defense (-0.03 allowed). New England's passing has been above zero in 7 of 11 games, and Buffalo's defense has allowed that in
 6 of 11. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks; if he doesn't play, treat 59% as too high.
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say 61%; on the backups' 66 it would say
+46%, but DeVito's one start went the other way, so our numbers can't tell how much a backup would change it.
 
 **How good is the passing model?** We built it on 2018-2024 games and tested it on 710 calls from 355 games in 2025 and 2026 that it never saw. Its calls scored
 0.232 on our scorecard (0 is perfect), against 0.245 for always guessing the training-years rate of 57%. When it said 60-70%, as for the
@@ -69,18 +71,17 @@ and a 3% chance of rain at most. It shouldn't matter.
 
 - Units: EPA/play, 2026 weeks 1-12, regular season. Dropbacks = `pass == 1` (attempts, sacks, scrambles); designed runs = `rush == 1` and not a scramble.
   Spikes, kneels, two-point tries, no-plays out. Not opponent-adjusted. League EPA/play +0.009, per dropback +0.038.
-- Splits, WP 10-90% (dropbacks early / late): BUF pass def +0.067 -> -0.076 (122/215);
-  NE pass off +0.015 -> +0.194 (128/152); NE pass def -0.053 -> +0.211;
-  BUF pass off +0.218 -> +0.124. All snaps: BUF pass def +0.149 -> -0.139 (2nd);
-  NE pass off -0.022 -> +0.164; NE pass def -0.038 -> +0.145; BUF pass off +0.229 -> +0.100.
-  Not opponent-adjusted; New England's Weeks 1-4 opponents defended the pass better than its later ones, so part of its gain is schedule.
 - Full season, WP 10-90%: BUF pass off +0.159 (6), pass def -0.024 (9), run off +0.038 (9),
   run def -0.010 (23); NE pass off +0.112 (10), pass def +0.103 (26),
   run off -0.069 (19), run def -0.074 (6).
-- NE dropbacks by QB: Maye 323 at +0.130; others 66 at -0.086. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA), ACT for Week 13.
+- NE dropbacks by QB: Maye 323 at +0.130; others 66 at -0.086. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA); Week 13 shows ACT, which before game day only means not on injured reserve.
 - Win: points-win-v0.1, ratings through week 12 (clean_drives checked complete against raw_schedules), home = NE; projections 26.34 / 23.61;
-  out-of-sample MAE 7.48 vs 7.93; Brier 0.2232 (50/50 = 0.25); ties scored as half.
+  out-of-sample MAE 7.48 vs 7.93; Brier 0.2232 (50/50 = 0.2493); ties scored as half.
 - Pass calls: pass-game-v0.1, logistic on season-to-date offense EPA/dropback and defense EPA/dropback allowed (through the prior week), trained 2018-2024 from week 4;
   test 710 calls, Brier 0.2324 vs 0.2447 (base rate 0.569). Buckets: 60-70% mean p 0.646, observed 0.686 (n 242);
-  50-60% mean p 0.555, observed 0.528 (n 267). Last-4-games inputs instead: Brier 0.2372 vs 0.2325 season-to-date (578 calls, week 5 on).
+  50-60% mean p 0.555, observed 0.528 (n 267). Last-4-games inputs instead: Brier 0.2374 vs 0.2325 season-to-date (576 calls, week 6 on; better in both 2025 and 2026).
+- Stretches (WP 10-90%): BUF pass def +0.067/+0.239/-0.321 (n 122/94/121);
+  NE pass off +0.015/+0.418/-0.002 (n 128/71/81). All snaps:
+  BUF +0.149/+0.269/-0.355 (ranks 26/31/1); NE -0.022/+0.405/-0.032
+  (ranks 22/1/21). Break points chosen after looking. Not opponent-adjusted.
 - Weather: NWS gridpoint BOX/67,88, updated 2026-12-04T09:13:48+00:00; saved in reports/weather/.

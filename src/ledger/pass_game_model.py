@@ -58,9 +58,10 @@ def call(offense, defense, season=2026, thru=12):
     return float(m.predict_proba([[o, d]])[0, 1]), o, d, m, base, g
 
 
-def last4_test():
-    """Same model, but with each side's last four games as inputs instead of the season so far. Scored on 2025-26 games from week 5."""
-    g = games(dropbacks()).sort_values(["season", "week"]).reset_index(drop=True)
+def last4_test(thru=None):
+    """Same model, but with each side's last four games as inputs instead of the season so far. Scored on 2025-26 games where both
+    sides have four prior games."""
+    g = games(dropbacks(thru=thru)).sort_values(["season", "week"]).reset_index(drop=True)
     for key, col in (("posteam", "off4"), ("defteam", "def4")):
         out = pd.Series(index=g.index, dtype=float)
         for _, d in g.groupby(["season", key]):
@@ -70,8 +71,22 @@ def last4_test():
         g[col] = out
     g = g.dropna(subset=["off4", "def4"])
     tr, te = g[g.season.between(*TRAIN) & (g.week >= 5)], g[(g.season >= 2025) & (g.week >= 5)]
-    b = {}
+    b, by = {}, {}
     for name, cols in (("last4", ["off4", "def4"]), ("season", ["off_td", "def_td"])):
         m = LogisticRegression().fit(tr[cols].values, tr.y.values)
-        b[name] = float(((m.predict_proba(te[cols].values)[:, 1] - te.y) ** 2).mean())
-    return dict(n=len(te), games=int(te.game_id.nunique()), **b)
+        err = (m.predict_proba(te[cols].values)[:, 1] - te.y) ** 2
+        b[name] = float(err.mean())
+        by[name] = err.groupby(te.season).mean()
+    both = bool((by["season"] < by["last4"]).all())
+    return dict(n=len(te), games=int(te.game_id.nunique()), min_week=int(te.week.min()), both_seasons=both, **b)
+
+
+def grade(game_id, offense):
+    """Outcome for a pass-game call: 1 if `offense`'s average EPA per dropback in `game_id` is above zero, every snap counted,
+    with the same dropback rules the model uses (spikes, two-point tries and no-plays out)."""
+    season = int(game_id[:4])
+    p = dropbacks(seasons=(season, season))
+    d = p[(p.game_id == game_id) & (p.posteam == offense)]
+    assert len(d) > 0, f"no dropbacks for {offense} in {game_id}"
+    v = float(d.epa.mean())
+    return int(v > 0), v, len(d)
