@@ -53,6 +53,14 @@
    "sha256": "ee25f6a35083a5ca524dce2e786aee371f754e2bd546defe232d6502526a8bbe",
    "at_utc": "2026-12-04T15:43:59Z",
    "notes": "Rewrite for Maye out: win call uses the tested backup-QB effect (qb_effect, 2019-25, 648 starts) via the logger's win_call; Patriots passing call dropped with the backup-term test in code (no gain on 2025); injuries from the saved official report; snap shares computed; version-1 label and Sunday-morning logging per Charlie; all numbers pinned."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "603c9612a803888461ad02af7b713c3f4657d2b4885043c6702c828ad341785f",
+   "at_utc": "2026-12-04T15:53:23Z",
+   "notes": "Version 1: publish with fixes; 70% verified, double counting not material (69-72%). Applied: unsourced 'broken'/DeVito-starter removed, 'assumes he's out'; 'understates' replaced with both sides' injuries; 'those 66 dropbacks'; effect described as a difference, week 3 on; out-of-sample test of the adjustment added in code (qb_adjust_test: backup games Brier 0.2302 -> 0.2206) and stated; opponent-term caveat and double-count note in stat-heads; logger version points-win-v0.1+qb and requires --maye-out/--maye-plays; share card re-frozen (never published).",
+   "report": "2026-wk13-ne-preview-quant.md"
   }
  ],
  "self": {
@@ -63,9 +71,9 @@
  },
  "quant": {
   "verdict": "pass",
-  "sha256": "cdce68916003823deffc8ba1e7d099fdc186a0ed6a04deb80ca4c2e68efaa309",
-  "at_utc": "2026-12-04T15:06:26Z",
-  "notes": "Round 2: publish with fixes; calls verified (60/66/59), drives complete. Applied: timing rewritten as three stretches (BUF pass D 17th/30th/1st; NE passing 20th/1st/19th), break point disclosed as chosen after looking; Maye roster wording (not on IR; inactives ~90 min before); backup range computed (61% Maye-only, 46% backups, DeVito start noted, no direction claimed); last-4 test uses thru, week 6 on, both seasons; 50/50 Brier 0.2493; grader pg.grade + test added before kickoff.",
+  "sha256": "603c9612a803888461ad02af7b713c3f4657d2b4885043c6702c828ad341785f",
+  "at_utc": "2026-12-04T15:53:23Z",
+  "notes": "Version 1: publish with fixes; 70% verified, double counting not material (69-72%). Applied: unsourced 'broken'/DeVito-starter removed, 'assumes he's out'; 'understates' replaced with both sides' injuries; 'those 66 dropbacks'; effect described as a difference, week 3 on; out-of-sample test of the adjustment added in code (qb_adjust_test: backup games Brier 0.2302 -> 0.2206) and stated; opponent-term caveat and double-count note in stat-heads; logger version points-win-v0.1+qb and requires --maye-out/--maye-plays; share card re-frozen (never published).",
   "report": "2026-wk13-ne-preview-quant.md"
  },
  "editor": {
