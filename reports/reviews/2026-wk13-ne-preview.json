@@ -61,26 +61,49 @@
    "at_utc": "2026-12-04T15:53:23Z",
    "notes": "Version 1: publish with fixes; 70% verified, double counting not material (69-72%). Applied: unsourced 'broken'/DeVito-starter removed, 'assumes he's out'; 'understates' replaced with both sides' injuries; 'those 66 dropbacks'; effect described as a difference, week 3 on; out-of-sample test of the adjustment added in code (qb_adjust_test: backup games Brier 0.2302 -> 0.2206) and stated; opponent-term caveat and double-count note in stat-heads; logger version points-win-v0.1+qb and requires --maye-out/--maye-plays; share card re-frozen (never published).",
    "report": "2026-wk13-ne-preview-quant.md"
+  },
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+   "at_utc": "2026-12-04T15:56:30Z",
+   "notes": "v1 after editor edits; re-read whole story; Without-Maye split confirmed all-snaps in code (p, not pf)."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+   "at_utc": "2026-12-04T15:56:30Z",
+   "notes": "v1 numbers unchanged by editor edits (PINS unchanged, generator asserts pass).",
+   "report": "2026-wk13-ne-preview-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+   "at_utc": "2026-12-04T15:56:30Z",
+   "notes": "v1: applied edits 1-6 and moved chart below its section header. Kept chart (frozen; still true). Kept headline (Quant-accepted). Share-card 'NUMBER OF THE NIGHT' is a shared template label; left as is.",
+   "report": "2026-wk13-ne-preview-editor.md"
   }
  ],
  "self": {
   "verdict": "pass",
-  "sha256": "ee25f6a35083a5ca524dce2e786aee371f754e2bd546defe232d6502526a8bbe",
-  "at_utc": "2026-12-04T15:43:59Z",
-  "notes": "Rewrite for Maye out: win call uses the tested backup-QB effect (qb_effect, 2019-25, 648 starts) via the logger's win_call; Patriots passing call dropped with the backup-term test in code (no gain on 2025); injuries from the saved official report; snap shares computed; version-1 label and Sunday-morning logging per Charlie; all numbers pinned."
+  "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+  "at_utc": "2026-12-04T15:56:30Z",
+  "notes": "v1 after editor edits; re-read whole story; Without-Maye split confirmed all-snaps in code (p, not pf)."
  },
  "quant": {
   "verdict": "pass",
-  "sha256": "603c9612a803888461ad02af7b713c3f4657d2b4885043c6702c828ad341785f",
-  "at_utc": "2026-12-04T15:53:23Z",
-  "notes": "Version 1: publish with fixes; 70% verified, double counting not material (69-72%). Applied: unsourced 'broken'/DeVito-starter removed, 'assumes he's out'; 'understates' replaced with both sides' injuries; 'those 66 dropbacks'; effect described as a difference, week 3 on; out-of-sample test of the adjustment added in code (qb_adjust_test: backup games Brier 0.2302 -> 0.2206) and stated; opponent-term caveat and double-count note in stat-heads; logger version points-win-v0.1+qb and requires --maye-out/--maye-plays; share card re-frozen (never published).",
+  "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+  "at_utc": "2026-12-04T15:56:30Z",
+  "notes": "v1 numbers unchanged by editor edits (PINS unchanged, generator asserts pass).",
   "report": "2026-wk13-ne-preview-quant.md"
  },
  "editor": {
   "verdict": "pass",
-  "sha256": "05e0a57d9e0827f8bacac58b7a44cf9612526e1d50559fd176090a6571271673",
-  "at_utc": "2026-12-04T15:09:36Z",
-  "notes": "Needs edits; applied all 10: lead restructured (60% first, 'What decides it', Maye unknown, other calls), banned phrase removed, header, rank-first bullets, scorecard decimals to stat-heads, call 1/2 wording, run-game sentence split, hero lines, chart subtitle covers both lines. Quant caveats kept.",
+  "sha256": "d8317c169d9228c521291f278a5b7fe0fd76808d67ae590a7cf3b8a66e02ce5e",
+  "at_utc": "2026-12-04T15:56:30Z",
+  "notes": "v1: applied edits 1-6 and moved chart below its section header. Kept chart (frozen; still true). Kept headline (Quant-accepted). Share-card 'NUMBER OF THE NIGHT' is a shared template label; left as is.",
   "report": "2026-wk13-ne-preview-editor.md"
  },
  "final": {

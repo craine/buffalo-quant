@@ -138,6 +138,9 @@ def main():
     # ---- the calls
     p_win, pb, pn = win_call()                       # DeVito starting: backup-QB adjustment on
     p_win0, pb0, pn0 = win_call(ne_backup_qb=False)  # same model if Maye played
+    p_noopp = win_call(opp_term=False)[0]             # stat-heads: without the opponent bump
+    p_drop = win_call(drop_ne_off_weeks=(10, 12))[0]  # stat-heads: NE's DeVito games left out of its ratings
+    assert round(p_noopp, 2) == 0.68 and round((p_win - p_drop) * 100) == 1, (p_noopp, p_drop)
     qe = qb_effect()
     qa = qb_adjust_test()
     assert qa["brier_backup_adj"] < qa["brier_backup"] and qa["brier_adj"] < qa["brier"]
