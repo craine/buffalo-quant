@@ -54,6 +54,9 @@ def main(as_of=AS_OF):
     share_c = x_c / (x_b + x_c)
     per = gu.groupby(["period", "team"]).xg.sum().unstack()
     c_more_every_period = bool((per.CGY > per.BUF).all())
+    big = gu[gu.team == "CGY"].sort_values("xg", ascending=False).iloc[0]
+    big_name, big_dist, big_x = names[int(big.shooter_id)], float(big.dist), float(big.xg)
+    big_when = f"in the {ordn(int(big.period))} period"
     goals = gs[gs.goal == 1].sort_values("t")
     goals = goals.assign(name=goals.shooter_id.map(names))
     assert list(goals.team) == ["BUF"] * 4 and list(goals.period) == [2, 2, 3, 3]
@@ -133,7 +136,7 @@ def main(as_of=AS_OF):
                 goals=[(r.name, int(r.period), round(float(r.dist))) for r in goals.itertuples()],
                 upl=(round(float(me.x), 2), int(me.ga), round(upl_before, 1), round(upl_after, 1)),
                 ranks=(rk_ty, n_ty, names[int(second_ty.goalie_id)], round(float(second_ty.saved), 2), rk_buf, n_buf, names[int(second_buf.goalie_id)], round(float(second_buf.saved), 2), rk_all, n_all),
-                so=(n_so_big_other, n_so), top_all=(names[int(first_all.goalie_id)], round(float(first_all.saved), 3), round(float(me.saved), 3)), apps=upl_apps, c_fin=round(c_fin_after, 1), rec=(W, L, OTL, pts, len(bg), so_buf, w5),
+                so=(n_so_big_other, n_so), big=(big_name, round(big_dist), round(big_x, 3), int(big.period)), top_all=(names[int(first_all.goalie_id)], round(float(first_all.saved), 3), round(float(me.saved), 3)), apps=upl_apps, c_fin=round(c_fin_after, 1), rec=(W, L, OTL, pts, len(bg), so_buf, w5),
                 ledger=(float(pr.probability), int(mg.outcome), round(float(mg.brier), 4), right, len(m)))
     print(json.dumps(vals, indent=1, default=str))
     if CHECK:
@@ -164,20 +167,20 @@ def main(as_of=AS_OF):
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     fig.subplots_adjust(right=0.86)
-    finish(fig, f"Calgary's chances added up to {x_c:.1f} goals. Luukkonen stopped all of them",
+    finish(fig, f"Calgary's chances added up to {x_c:.1f} goals. Luukkonen let none in",
            "Sabres at Flames, Dec. 3 (Sabres won 4-0): each team's chances, added up shot by shot.", "x")
     fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model. One game, {len(gu)} shots that weren't blocked.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
-    md = f"""# Sabres 4, Flames 0: Luukkonen saved more goals than any NHL goalie has in a game this season
+    md = f"""# Sabres 4, Flames 0: Luukkonen saved more goals vs. an average goalie than any NHL goalie has in a game this season
 
-**Calgary had more of the chances in Thursday's game, and Ukko-Pekka Luukkonen stopped all of them. The Flames' {n_c} unblocked shots were worth about {x_c:.1f} goals;
-an average goalie would have allowed about five. Luukkonen allowed none, on {sog_c} shots on goal. By our count, that's the most goals saved compared with an average goalie
-by any NHL goalie in a game this season ({n_ty:,} games a goalie played start to finish), and the most by a Sabres goalie since 2023-24, when our data starts. Mattias Samuelsson scored twice,
-and Buffalo won 4-0. We gave the Sabres a {pr.probability:.0%} chance to win, so the call was right.**
+**By our count, Ukko-Pekka Luukkonen saved more goals in Calgary on Thursday than any NHL goalie has in a game this season. The Flames' {n_c} shots that weren't blocked were
+worth about {x_c:.1f} goals; an average goalie would have allowed about five. Luukkonen allowed none, on {sog_c} shots on goal. No goalie has done better in any of the {n_ty:,} times one
+played a full game this season, and no Sabres goalie has done better since 2023-24, when our data starts. Mattias Samuelsson scored twice, and Buffalo won 4-0.
+We gave the Sabres a {pr.probability:.0%} chance to win, so the call was right.**
 
-![Calgary's chances added up to {x_c:.1f} goals. Luukkonen stopped all of them]({PNG})
+![Calgary's chances added up to {x_c:.1f} goals. Luukkonen let none in]({PNG})
 
 ## The game
 
@@ -186,19 +189,20 @@ second, Zach Benson later in the second, then Samuelsson again from {vals['goals
 
 ## How good was it?
 
-We measured every game by every goalie since 2023-24 who faced all of his team's shots: {n_all:,} games. For each one, we added up what the shots he faced were worth
-and subtracted the goals he allowed.
+We looked at every time since 2023-24 that a goalie played a full game and faced all of his team's shots: {n_all:,} in all. For each one, we added up what the shots he faced were worth
+and subtracted the goals he allowed. That's goals saved compared with an average goalie.
 
-- **This season:** Luukkonen's {me.x:.1f} is first of {n_ty}. Next is {second_ty_name(vals)} at {vals['ranks'][3]:.1f}.
+- **This season:** Luukkonen's {me.x:.1f} goals saved is first of {n_ty}. Next is {second_ty_name(vals)} at {vals['ranks'][3]:.1f}.
 - **Sabres goalies since 2023-24:** first of {n_buf}. Next is {vals['ranks'][6]} at {vals['ranks'][7]:.1f}.
-- **Every NHL goalie since 2023-24:** essentially tied for the most of {n_all:,}, with Ilya Sorokin's game for the Islanders in January 2026 ({first_all.saved:.2f} to Luukkonen's {me.saved:.2f}).
+- **Every NHL goalie since 2023-24:** essentially tied for first of {n_all:,} with Ilya Sorokin's shutout for the Islanders in January 2026. Sorokin's game rates {first_all.saved:.2f}, Luukkonen's {me.saved:.2f}: too close to call.
 - **Shutouts:** of {n_so} shutouts since 2023-24, only one other, Sorokin's, came against chances worth this much.
-
-Before Thursday, Luukkonen had allowed about {abs(upl_before):.1f} {'fewer' if upl_before > 0 else 'more'} goals this season than an average goalie would have. One game moved him to about {abs(upl_after):.1f} {'fewer' if upl_after > 0 else 'more'}.
 
 ## What it means
 
-Buffalo is {W}-{L}-{OTL} with {pts} points in {len(bg)} games, and has won {w5} of its last five. It was the Sabres' {ordn(so_buf)} shutout this season.
+One night changed Luukkonen's season. Before Thursday, he had allowed about {abs(upl_before):.1f} more goals this season than an average goalie would have. Now he's at about
+{upl_after:.1f} fewer: better than average.
+
+Buffalo is {W}-{L}-{OTL} with {pts} points in {len(bg)} games, a little better than a point a game, and has won {w5} of its last 5. It was the Sabres' {['first', 'second', 'third', 'fourth'][so_buf - 1]} shutout this season.
 
 Don't count on a repeat: across the NHL since 2023-24, only one other game by a goalie comes close. The worry is the chances. Calgary scores fewer goals a game
 than any other team in the NHL, and it still got {x_c:.1f} goals' worth against Buffalo.
@@ -206,7 +210,8 @@ than any other team in the NHL, and it still got {x_c:.1f} goals' worth against 
 ## How we measure chances
 
 Every shot that isn't blocked gets a value: the share of similar shots that go in, based on distance, angle, shot type, whether it's a rebound or rush, and whether a team is on a
-power play. Add them up and you get what a team's chances were worth. Calgary's {n_c} unblocked shots added up to about {x_c:.1f}. The values are adjusted each season so that, across
+power play. Calgary's best chance of the night, {big_name}'s shot from {big_dist:.0f} feet {big_when}, was the kind that goes in about {big_x:.0%} of the time.
+Add them all up and you get what a team's chances were worth. Calgary's {n_c} shots that weren't blocked added up to about {x_c:.1f} goals. They scored none. The values are adjusted each season so that, across
 the league, chances add up to the goals actually scored.
 
 **How we checked it.** We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. The score and shots on goal
@@ -231,8 +236,8 @@ was pulled from; the ranks didn't change.
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Sabres 4, Flames 0",
-        "big": [[f"{me.x:.1f}", f"goals' worth of Calgary chances. Luukkonen stopped them all: the most goals saved in a game this season"],
-                [f"1 of {n_ty}", "Luukkonen's rank for goals saved vs. an average goalie, NHL games this season"]],
+        "big": [[f"{me.x:.1f}", f"goals' worth of Calgary chances, and Luukkonen let none in: the most goals saved vs. an average goalie in an NHL game this season"],
+                [f"1st of {n_ty}", f"Luukkonen's rank for goals saved vs. an average goalie, out of {n_ty} full games by NHL goalies this season"]],
         "note": f"We gave the Sabres a {pr.probability:.0%} chance to win; the call was right.",
     }, indent=1))
     print(md)
@@ -242,7 +247,7 @@ def second_ty_name(vals):
     return vals["ranks"][2]
 
 
-PINS = {"x": [4.08, 5.17, 0.559, 55, True], "sog": [23, 35], "goals": [["Mattias Samuelsson", 2, 23], ["Zach Benson", 2, 12], ["Mattias Samuelsson", 3, 51], ["Ryan McLeod", 3, 29]], "upl": [5.17, 0, -2.8, 2.3], "ranks": [1, 870, "Nikita Tolopilo", 4.13, 1, 257, "Alex Lyon", 3.75, 2, 8292], "so": [1, 443], "top_all": ["Ilya Sorokin", 5.179, 5.165], "apps": 17, "c_fin": -10.7, "rec": [12, 11, 5, 29, 28, 2, 3], "ledger": [0.52, 1, 0.2304, 17, 27]}
+PINS = {"x": [4.08, 5.17, 0.559, 55, True], "sog": [23, 35], "goals": [["Mattias Samuelsson", 2, 23], ["Zach Benson", 2, 12], ["Mattias Samuelsson", 3, 51], ["Ryan McLeod", 3, 29]], "upl": [5.17, 0, -2.8, 2.3], "ranks": [1, 870, "Nikita Tolopilo", 4.13, 1, 257, "Alex Lyon", 3.75, 2, 8292], "so": [1, 443], "big": ["Adam Klapka", 6, 0.511, 2], "top_all": ["Ilya Sorokin", 5.179, 5.165], "apps": 17, "c_fin": -10.7, "rec": [12, 11, 5, 29, 28, 2, 3], "ledger": [0.52, 1, 0.2304, 17, 27]}
 
 if __name__ == "__main__":
     main()

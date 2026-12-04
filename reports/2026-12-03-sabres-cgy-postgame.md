@@ -1,11 +1,11 @@
-# Sabres 4, Flames 0: Luukkonen saved more goals than any NHL goalie has in a game this season
+# Sabres 4, Flames 0: Luukkonen saved more goals vs. an average goalie than any NHL goalie has in a game this season
 
-**Calgary had more of the chances in Thursday's game, and Ukko-Pekka Luukkonen stopped all of them. The Flames' 55 unblocked shots were worth about 5.2 goals;
-an average goalie would have allowed about five. Luukkonen allowed none, on 35 shots on goal. By our count, that's the most goals saved compared with an average goalie
-by any NHL goalie in a game this season (870 games a goalie played start to finish), and the most by a Sabres goalie since 2023-24, when our data starts. Mattias Samuelsson scored twice,
-and Buffalo won 4-0. We gave the Sabres a 52% chance to win, so the call was right.**
+**By our count, Ukko-Pekka Luukkonen saved more goals in Calgary on Thursday than any NHL goalie has in a game this season. The Flames' 55 shots that weren't blocked were
+worth about 5.2 goals; an average goalie would have allowed about five. Luukkonen allowed none, on 35 shots on goal. No goalie has done better in any of the 870 times one
+played a full game this season, and no Sabres goalie has done better since 2023-24, when our data starts. Mattias Samuelsson scored twice, and Buffalo won 4-0.
+We gave the Sabres a 52% chance to win, so the call was right.**
 
-![Calgary's chances added up to 5.2 goals. Luukkonen stopped all of them](sabres-cgy-dec3-postgame.png)
+![Calgary's chances added up to 5.2 goals. Luukkonen let none in](sabres-cgy-dec3-postgame.png)
 
 ## The game
 
@@ -14,19 +14,20 @@ second, Zach Benson later in the second, then Samuelsson again from 51 feet and 
 
 ## How good was it?
 
-We measured every game by every goalie since 2023-24 who faced all of his team's shots: 8,292 games. For each one, we added up what the shots he faced were worth
-and subtracted the goals he allowed.
+We looked at every time since 2023-24 that a goalie played a full game and faced all of his team's shots: 8,292 in all. For each one, we added up what the shots he faced were worth
+and subtracted the goals he allowed. That's goals saved compared with an average goalie.
 
-- **This season:** Luukkonen's 5.2 is first of 870. Next is Nikita Tolopilo at 4.1.
+- **This season:** Luukkonen's 5.2 goals saved is first of 870. Next is Nikita Tolopilo at 4.1.
 - **Sabres goalies since 2023-24:** first of 257. Next is Alex Lyon at 3.8.
-- **Every NHL goalie since 2023-24:** essentially tied for the most of 8,292, with Ilya Sorokin's game for the Islanders in January 2026 (5.18 to Luukkonen's 5.17).
+- **Every NHL goalie since 2023-24:** essentially tied for first of 8,292 with Ilya Sorokin's shutout for the Islanders in January 2026. Sorokin's game rates 5.18, Luukkonen's 5.17: too close to call.
 - **Shutouts:** of 443 shutouts since 2023-24, only one other, Sorokin's, came against chances worth this much.
-
-Before Thursday, Luukkonen had allowed about 2.8 more goals this season than an average goalie would have. One game moved him to about 2.3 fewer.
 
 ## What it means
 
-Buffalo is 12-11-5 with 29 points in 28 games, and has won 3 of its last five. It was the Sabres' 2nd shutout this season.
+One night changed Luukkonen's season. Before Thursday, he had allowed about 2.8 more goals this season than an average goalie would have. Now he's at about
+2.3 fewer: better than average.
+
+Buffalo is 12-11-5 with 29 points in 28 games, a little better than a point a game, and has won 3 of its last 5. It was the Sabres' second shutout this season.
 
 Don't count on a repeat: across the NHL since 2023-24, only one other game by a goalie comes close. The worry is the chances. Calgary scores fewer goals a game
 than any other team in the NHL, and it still got 5.2 goals' worth against Buffalo.
@@ -34,7 +35,8 @@ than any other team in the NHL, and it still got 5.2 goals' worth against Buffal
 ## How we measure chances
 
 Every shot that isn't blocked gets a value: the share of similar shots that go in, based on distance, angle, shot type, whether it's a rebound or rush, and whether a team is on a
-power play. Add them up and you get what a team's chances were worth. Calgary's 55 unblocked shots added up to about 5.2. The values are adjusted each season so that, across
+power play. Calgary's best chance of the night, Adam Klapka's shot from 6 feet in the 2nd period, was the kind that goes in about 51% of the time.
+Add them all up and you get what a team's chances were worth. Calgary's 55 shots that weren't blocked added up to about 5.2 goals. They scored none. The values are adjusted each season so that, across
 the league, chances add up to the goals actually scored.
 
 **How we checked it.** We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. The score and shots on goal
