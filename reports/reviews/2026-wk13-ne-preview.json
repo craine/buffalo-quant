@@ -22,6 +22,14 @@
    "at_utc": "2026-12-04T15:06:26Z",
    "notes": "Round 2: publish with fixes; calls verified (60/66/59), drives complete. Applied: timing rewritten as three stretches (BUF pass D 17th/30th/1st; NE passing 20th/1st/19th), break point disclosed as chosen after looking; Maye roster wording (not on IR; inactives ~90 min before); backup range computed (61% Maye-only, 46% backups, DeVito start noted, no direction claimed); last-4 test uses thru, week 6 on, both seasons; 50/50 Brier 0.2493; grader pg.grade + test added before kickoff.",
    "report": "2026-wk13-ne-preview-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "05e0a57d9e0827f8bacac58b7a44cf9612526e1d50559fd176090a6571271673",
+   "at_utc": "2026-12-04T15:09:36Z",
+   "notes": "Needs edits; applied all 10: lead restructured (60% first, 'What decides it', Maye unknown, other calls), banned phrase removed, header, rank-first bullets, scorecard decimals to stat-heads, call 1/2 wording, run-game sentence split, hero lines, chart subtitle covers both lines. Quant caveats kept.",
+   "report": "2026-wk13-ne-preview-editor.md"
   }
  ],
  "self": {
@@ -36,5 +44,12 @@
   "at_utc": "2026-12-04T15:06:26Z",
   "notes": "Round 2: publish with fixes; calls verified (60/66/59), drives complete. Applied: timing rewritten as three stretches (BUF pass D 17th/30th/1st; NE passing 20th/1st/19th), break point disclosed as chosen after looking; Maye roster wording (not on IR; inactives ~90 min before); backup range computed (61% Maye-only, 46% backups, DeVito start noted, no direction claimed); last-4 test uses thru, week 6 on, both seasons; 50/50 Brier 0.2493; grader pg.grade + test added before kickoff.",
   "report": "2026-wk13-ne-preview-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "05e0a57d9e0827f8bacac58b7a44cf9612526e1d50559fd176090a6571271673",
+  "at_utc": "2026-12-04T15:09:36Z",
+  "notes": "Needs edits; applied all 10: lead restructured (60% first, 'What decides it', Maye unknown, other calls), banned phrase removed, header, rank-first bullets, scorecard decimals to stat-heads, call 1/2 wording, run-game sentence split, hero lines, chart subtitle covers both lines. Quant caveats kept.",
+  "report": "2026-wk13-ne-preview-editor.md"
  }
 }

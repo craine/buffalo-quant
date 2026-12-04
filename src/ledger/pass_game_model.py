@@ -60,7 +60,7 @@ def call(offense, defense, season=2026, thru=12):
 
 def last4_test(thru=None):
     """Same model, but with each side's last four games as inputs instead of the season so far. Scored on 2025-26 games where both
-    sides have four prior games."""
+    sides have a full four-game window (in practice, week 6 on)."""
     g = games(dropbacks(thru=thru)).sort_values(["season", "week"]).reset_index(drop=True)
     for key, col in (("posteam", "off4"), ("defteam", "def4")):
         out = pd.Series(index=g.index, dtype=float)
@@ -85,6 +85,8 @@ def grade(game_id, offense):
     """Outcome for a pass-game call: 1 if `offense`'s average EPA per dropback in `game_id` is above zero, every snap counted,
     with the same dropback rules the model uses (spikes, two-point tries and no-plays out)."""
     season = int(game_id[:4])
+    fin = query(f"SELECT home_score FROM raw_schedules WHERE game_id = '{game_id}'")
+    assert len(fin) == 1 and fin.home_score.notna().all(), f"{game_id} isn't final yet"
     p = dropbacks(seasons=(season, season))
     d = p[(p.game_id == game_id) & (p.posteam == offense)]
     assert len(d) > 0, f"no dropbacks for {offense} in {game_id}"

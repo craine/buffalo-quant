@@ -240,8 +240,8 @@ def main():
 What decides it: Buffalo's pass defense against New England's passing game. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
 New England's passing peaked right after that Week 4 win, then cooled.
 
-The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, but whether he plays won't be known until about
-90 minutes before kickoff.
+The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, and our data can't tell whether he'll play: the final word on who's
+active comes about 90 minutes before kickoff.
 
 We also make two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).
 
@@ -262,7 +262,7 @@ neither team's chance of winning was below 10%, so blowouts don't skew it.
 - **Maye's status:** with Maye at quarterback this season, New England's passing has gained {ne_maye[1]:+.2f} a dropback ({ne_maye[0]} dropbacks). Without him, {ne_other[1]:+.2f}
   ({ne_other[0]} dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went {dv_start[1]:+.2f}). Maye ranks {ordn(maye_rk)} of {n_qb} quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
-We picked the Week 8 break after looking at the numbers, and stretches of three to five games swing a lot by chance. So the calls below don't use them:
+We picked the Week 8 break after looking at the numbers, and stretches of three to five games (small samples: {nmin} to {nmax} dropbacks) swing a lot by chance. So the calls below don't use them:
 they use full-season numbers. We checked that choice: on {l4['n']} calls from {l4['games']} games in 2025 and 2026 (from Week {l4['min_week']} on), season-long numbers predicted
 a little better than each team's last four games did, in both seasons.
 
@@ -282,7 +282,7 @@ The call weighs Buffalo's passing this season ({bo:+.2f} a dropback) against New
 **3. The Patriots' passing game helps more than it hurts, {p_np:.0%}, whoever plays quarterback.** The same model, with New England's passing ({no:+.2f}) against
 Buffalo's pass defense ({bd:+.2f} allowed). New England's passing has been above zero in {ne_pos[0]} of {ne_pos[1]} games, and Buffalo's defense has allowed that in
 {buf_allowed[0]} of {buf_allowed[1]}. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the backups' {ne_other[0]} dropbacks it would say
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the other {ne_other[0]} dropbacks it would say
 {p_np_backups:.0%}. But in DeVito's one start, New England's passing gained {dv_start[1]:+.2f} a dropback, so our numbers can't tell how much a backup would change this call.
 
 **How good is the passing model?** We built it on 2018-2024 games and tested it on {bt['n']} calls from {bt['n'] // 2} games in 2025 and 2026 that it never saw. Its calls were
@@ -331,7 +331,7 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
         "label": "Bills at Patriots, Sunday 4:25 p.m. ET",
         "big": [[f"{p_win:.0%}", "Buffalo's chance to beat the only team that has beaten it, per our model"],
                 [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, blowout snaps left out"]],
-        "note": "Drake Maye was hurt in Week 10 and missed Week 12. Whether he plays won't be known until about 90 minutes before kickoff.",
+        "note": "Drake Maye was hurt in Week 10 and missed Week 12. Our data can't tell whether he plays Sunday.",
     }, indent=1))
     print(md)
 

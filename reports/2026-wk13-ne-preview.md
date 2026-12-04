@@ -5,8 +5,8 @@
 What decides it: Buffalo's pass defense against New England's passing game. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
 New England's passing peaked right after that Week 4 win, then cooled.
 
-The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, but whether he plays won't be known until about
-90 minutes before kickoff.
+The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, and our data can't tell whether he'll play: the final word on who's
+active comes about 90 minutes before kickoff.
 
 We also make two more calls: the Bills' passing game helps more than it hurts (66%), and so does the Patriots' (59%).
 
@@ -27,7 +27,7 @@ neither team's chance of winning was below 10%, so blowouts don't skew it.
 - **Maye's status:** with Maye at quarterback this season, New England's passing has gained +0.13 a dropback (323 dropbacks). Without him, -0.09
   (66 dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went +0.23). Maye ranks 9th of 28 quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
-We picked the Week 8 break after looking at the numbers, and stretches of three to five games swing a lot by chance. So the calls below don't use them:
+We picked the Week 8 break after looking at the numbers, and stretches of three to five games (small samples: 71 to 128 dropbacks) swing a lot by chance. So the calls below don't use them:
 they use full-season numbers. We checked that choice: on 576 calls from 288 games in 2025 and 2026 (from Week 6 on), season-long numbers predicted
 a little better than each team's last four games did, in both seasons.
 
@@ -47,7 +47,7 @@ The call weighs Buffalo's passing this season (+0.15 a dropback) against New Eng
 **3. The Patriots' passing game helps more than it hurts, 59%, whoever plays quarterback.** The same model, with New England's passing (+0.09) against
 Buffalo's pass defense (-0.03 allowed). New England's passing has been above zero in 7 of 11 games, and Buffalo's defense has allowed that in
 6 of 11. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say 61%; on the backups' 66 dropbacks it would say
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say 61%; on the other 66 dropbacks it would say
 46%. But in DeVito's one start, New England's passing gained +0.23 a dropback, so our numbers can't tell how much a backup would change this call.
 
 **How good is the passing model?** We built it on 2018-2024 games and tested it on 710 calls from 355 games in 2025 and 2026 that it never saw. Its calls were
