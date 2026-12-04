@@ -14,6 +14,22 @@
    "at_utc": "2026-12-04T14:10:02Z",
    "notes": "Publish with fixes; applied all: season total over all 17 appearances (-2.8 -> +2.3); 'essentially tied' with Sorokin (5.18 vs 5.17); shutouts by official score (443) and 'only one other, Sorokin's'; headline/hero say most goals saved; SOG second-source claim dropped and replaced with the all-appearances re-rank (asserted); '870 games a goalie played start to finish'.",
    "report": "2026-12-03-sabres-cgy-postgame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "473de7e39f79dddde58263c92b62b776a0870544ecd1c53117dbf2bff53947f8",
+   "at_utc": "2026-12-04T14:13:21Z",
+   "notes": "Needs edits; applied all: lead rewritten around the record, 'times one played a full game', clearer Sorokin bullet, method names the measure, season paragraph moved into What it means, record so-what, single-shot example added (Klapka, 6 ft, 51%, computed and pinned), hero lines, headline 'vs. an average goalie', chart title 'let none in'.",
+   "report": "2026-12-03-sabres-cgy-postgame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "473de7e39f79dddde58263c92b62b776a0870544ecd1c53117dbf2bff53947f8",
+   "at_utc": "2026-12-04T14:15:19Z",
+   "notes": "Final check PASS: season total (17 appearances), Sorokin near-tie, 443 official shutouts, Klapka example, 870 full games, record lines, headline/hero/chart all verified from the DB without the generator.",
+   "report": "2026-12-03-sabres-cgy-postgame-final.md"
   }
  ],
  "self": {
@@ -28,5 +44,19 @@
   "at_utc": "2026-12-04T14:10:02Z",
   "notes": "Publish with fixes; applied all: season total over all 17 appearances (-2.8 -> +2.3); 'essentially tied' with Sorokin (5.18 vs 5.17); shutouts by official score (443) and 'only one other, Sorokin's'; headline/hero say most goals saved; SOG second-source claim dropped and replaced with the all-appearances re-rank (asserted); '870 games a goalie played start to finish'.",
   "report": "2026-12-03-sabres-cgy-postgame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "473de7e39f79dddde58263c92b62b776a0870544ecd1c53117dbf2bff53947f8",
+  "at_utc": "2026-12-04T14:13:21Z",
+  "notes": "Needs edits; applied all: lead rewritten around the record, 'times one played a full game', clearer Sorokin bullet, method names the measure, season paragraph moved into What it means, record so-what, single-shot example added (Klapka, 6 ft, 51%, computed and pinned), hero lines, headline 'vs. an average goalie', chart title 'let none in'.",
+  "report": "2026-12-03-sabres-cgy-postgame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "473de7e39f79dddde58263c92b62b776a0870544ecd1c53117dbf2bff53947f8",
+  "at_utc": "2026-12-04T14:15:19Z",
+  "notes": "Final check PASS: season total (17 appearances), Sorokin near-tie, 443 official shutouts, Klapka example, 870 full games, record lines, headline/hero/chart all verified from the DB without the generator.",
+  "report": "2026-12-03-sabres-cgy-postgame-final.md"
  }
 }

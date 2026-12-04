@@ -236,7 +236,7 @@ was pulled from; the ranks didn't change.
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Sabres 4, Flames 0",
-        "big": [[f"{me.x:.1f}", f"goals' worth of Calgary chances, and Luukkonen let none in: the most goals saved vs. an average goalie in an NHL game this season"],
+        "big": [[f"{me.x:.1f}", f"goals saved vs. an average goalie by Luukkonen, the most in an NHL game this season"],
                 [f"1st of {n_ty}", f"Luukkonen's rank for goals saved vs. an average goalie, out of {n_ty} full games by NHL goalies this season"]],
         "note": f"We gave the Sabres a {pr.probability:.0%} chance to win; the call was right.",
     }, indent=1))
