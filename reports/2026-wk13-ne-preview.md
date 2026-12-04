@@ -27,7 +27,7 @@ neither team's chance of winning was below 10%, so blowouts don't skew it.
 - **Maye's status:** with Maye at quarterback this season, New England's passing has gained +0.13 a dropback (323 dropbacks). Without him, -0.09
   (66 dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went +0.23). Maye ranks 9th of 28 quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
-We picked the Week 8 break after looking at the numbers, and stretches of three to five games (small samples: 71 to 128 dropbacks) swing a lot by chance. So the calls below don't use them:
+We picked the Week 8 break after looking at the numbers, and stretches of two to five games (small samples: 71 to 128 dropbacks) swing a lot by chance. So the calls below don't use them:
 they use full-season numbers. We checked that choice: on 576 calls from 288 games in 2025 and 2026 (from Week 6 on), season-long numbers predicted
 a little better than each team's last four games did, in both seasons.
 

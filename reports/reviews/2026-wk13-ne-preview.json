@@ -30,6 +30,22 @@
    "at_utc": "2026-12-04T15:09:36Z",
    "notes": "Needs edits; applied all 10: lead restructured (60% first, 'What decides it', Maye unknown, other calls), banned phrase removed, header, rank-first bullets, scorecard decimals to stat-heads, call 1/2 wording, run-game sentence split, hero lines, chart subtitle covers both lines. Quant caveats kept.",
    "report": "2026-wk13-ne-preview-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "fail",
+   "sha256": "2ecb072075fc66a7fdaf4bee1bab77ca6c72274f83dfff6c527c5c35475a6fe0",
+   "at_utc": "2026-12-04T15:13:23Z",
+   "notes": "Round 1: Maye timing sentence claimed when his status would be known; fixed to 'our data can't tell whether he'll play'. Optional fixes applied too.",
+   "report": "2026-wk13-ne-preview-final.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "5d5a9ed28b4485151745b287552e9a0f913ae7dd93b89aad284b87916802fa35",
+   "at_utc": "2026-12-04T15:15:03Z",
+   "notes": "Round 2 PASS: Maye wording claims only what the data supports; optional fixes verified; reviewer's one-word fix applied ('three' -> 'two' games, Buffalo's Weeks 5-7 stretch has 2 games), no numbers changed.",
+   "report": "2026-wk13-ne-preview-final.md"
   }
  ],
  "self": {
@@ -51,5 +67,12 @@
   "at_utc": "2026-12-04T15:09:36Z",
   "notes": "Needs edits; applied all 10: lead restructured (60% first, 'What decides it', Maye unknown, other calls), banned phrase removed, header, rank-first bullets, scorecard decimals to stat-heads, call 1/2 wording, run-game sentence split, hero lines, chart subtitle covers both lines. Quant caveats kept.",
   "report": "2026-wk13-ne-preview-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "5d5a9ed28b4485151745b287552e9a0f913ae7dd93b89aad284b87916802fa35",
+  "at_utc": "2026-12-04T15:15:03Z",
+  "notes": "Round 2 PASS: Maye wording claims only what the data supports; optional fixes verified; reviewer's one-word fix applied ('three' -> 'two' games, Buffalo's Weeks 5-7 stretch has 2 games), no numbers changed.",
+  "report": "2026-wk13-ne-preview-final.md"
  }
 }
