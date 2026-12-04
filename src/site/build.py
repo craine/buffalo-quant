@@ -19,6 +19,9 @@ from src.ledger.ledger import GRADE_COLS, GRADE_CSV, PRED_COLS, PRED_CSV, _read
 SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
+    ("bills-patriots-preview-wk13", "2026-wk13-ne-preview.md", "2026-12-05", "Bills &middot; Preview",
+     "The Patriots are the only team to beat Buffalo. Since then, Drake Maye's passing has taken off, and so has the Bills' pass defense. Our model: Bills 64%.",
+     "bills-ne-wk13-preview.png"),
     ("sabres-canucks-pregame-dec-4", "2026-12-04-sabres-van-pregame.md", "2026-12-04", "Sabres &middot; Preview",
      "Vancouver allows the most goals in the NHL: the most chances, and goalies who add to it. Our model: Sabres 56%.",
      "sabres-van-dec4-allowed.png"),
