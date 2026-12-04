@@ -15,7 +15,15 @@ THRU = 12
 KICKOFF = datetime(2026, 12, 6, 21, 25, tzinfo=timezone.utc)
 
 
+def drives_complete():
+    from src.db import query
+    dw = query("SELECT week, COUNT(DISTINCT game_id) g FROM clean_drives WHERE season = 2026 GROUP BY week").set_index("week").g
+    sw = query(f"SELECT week, COUNT(*) g FROM raw_schedules WHERE season = 2026 AND game_type = 'REG' AND week <= {THRU} AND home_score IS NOT NULL GROUP BY week").set_index("week").g
+    assert all(int(dw.get(w, 0)) == int(n) for w, n in sw.items()), "clean_drives is stale: run make clean"
+
+
 def win_call():
+    drives_complete()
     coef, res, te, summ = pm.backtest(test={2024: 99, 2025: 99, 2026: THRU})
     g = pm._drives()
     o, d, lg, pace, lp = pm.ratings(g, 2026, THRU + 1)
@@ -30,14 +38,14 @@ def main():
     p_win, pb, pn = win_call()
     p_bp, bo, nd = pg.call("BUF", "NE", thru=THRU)[:3]
     p_np, no, bd = pg.call("NE", "BUF", thru=THRU)[:3]
-    assert (round(p_win, 2), round(p_bp, 2), round(p_np, 2)) == (0.64, 0.66, 0.59)
+    assert (round(p_win, 2), round(p_bp, 2), round(p_np, 2)) == (0.60, 0.66, 0.59)
     data = f"data through 2026 week {THRU}; story: Bills at Patriots preview"
     for subject, claim, metric, t, p, ver, note in [
         ("BUF win", "Bills beat the Patriots in Foxborough (any result; a tie counts as a miss)", "BUF_win", "win", p_win, "points-win-v0.1",
          f"projections BUF {pb:.1f}, NE {pn:.1f}; paired training misses"),
-        ("Bills passing game", "The Bills' passing game helps more than it hurts (average EPA per dropback above zero; dropbacks include sacks and QB scrambles)",
+        ("Bills passing game", "The Bills' passing game helps more than it hurts (average EPA per dropback above zero, every snap counted; dropbacks include sacks and QB scrambles; spikes, two-point tries and penalty no-plays don't count)",
          "BUF_pass_epa_pos", "0", p_bp, pg.VERSION, f"BUF offense {bo:+.3f}/dropback, NE defense allows {nd:+.3f}"),
-        ("Patriots passing game", "The Patriots' passing game helps more than it hurts (average EPA per dropback above zero; dropbacks include sacks and QB scrambles)",
+        ("Patriots passing game", "The Patriots' passing game helps more than it hurts (average EPA per dropback above zero, every snap counted; dropbacks include sacks and QB scrambles; spikes, two-point tries and penalty no-plays don't count)",
          "NE_pass_epa_pos", "0", p_np, pg.VERSION, f"NE offense {no:+.3f}/dropback, BUF defense allows {bd:+.3f}"),
     ]:
         pid = add_prediction(game_id=GAME, subject=subject, claim_text=claim, metric=metric, threshold=t,

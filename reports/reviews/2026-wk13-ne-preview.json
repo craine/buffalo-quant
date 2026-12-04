@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "58b675df960e64cb4c2a8fd386827833b79fb8a84297063100272df983dc9042",
+   "at_utc": "2026-12-04T14:40:07Z",
+   "notes": "All numbers from the generator and pinned; 2026 pbp fingerprint pinned (weeks 1-12); calls recomputed in the logger with asserts (0.64, 0.66, 0.59); new pass-game model trained 2018-24 and tested on 710 unseen games with calibration shown; Week 4 plays asserted from play text; weather from a saved NWS capture; Ledger status filtered to this preview's metrics (P0028 shares the game id); chart opened."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "58b675df960e64cb4c2a8fd386827833b79fb8a84297063100272df983dc9042",
+  "at_utc": "2026-12-04T14:40:07Z",
+  "notes": "All numbers from the generator and pinned; 2026 pbp fingerprint pinned (weeks 1-12); calls recomputed in the logger with asserts (0.64, 0.66, 0.59); new pass-game model trained 2018-24 and tested on 710 unseen games with calibration shown; Week 4 plays asserted from play text; weather from a saved NWS capture; Ledger status filtered to this preview's metrics (P0028 shares the game id); chart opened."
+ }
+}

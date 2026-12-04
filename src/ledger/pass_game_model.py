@@ -56,3 +56,22 @@ def call(offense, defense, season=2026, thru=12):
     o = float(cur[cur.posteam == offense].epa.mean())
     d = float(cur[cur.defteam == defense].epa.mean())
     return float(m.predict_proba([[o, d]])[0, 1]), o, d, m, base, g
+
+
+def last4_test():
+    """Same model, but with each side's last four games as inputs instead of the season so far. Scored on 2025-26 games from week 5."""
+    g = games(dropbacks()).sort_values(["season", "week"]).reset_index(drop=True)
+    for key, col in (("posteam", "off4"), ("defteam", "def4")):
+        out = pd.Series(index=g.index, dtype=float)
+        for _, d in g.groupby(["season", key]):
+            s = d.s.shift().rolling(4, min_periods=4).sum()
+            n = d.n.shift().rolling(4, min_periods=4).sum()
+            out[d.index] = s / n
+        g[col] = out
+    g = g.dropna(subset=["off4", "def4"])
+    tr, te = g[g.season.between(*TRAIN) & (g.week >= 5)], g[(g.season >= 2025) & (g.week >= 5)]
+    b = {}
+    for name, cols in (("last4", ["off4", "def4"]), ("season", ["off_td", "def_td"])):
+        m = LogisticRegression().fit(tr[cols].values, tr.y.values)
+        b[name] = float(((m.predict_proba(te[cols].values)[:, 1] - te.y) ** 2).mean())
+    return dict(n=len(te), games=int(te.game_id.nunique()), **b)
