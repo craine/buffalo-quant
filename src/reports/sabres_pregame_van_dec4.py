@@ -85,6 +85,11 @@ def main(as_of=AS_OF):
     lg_xga_g = float(tm.xga.sum() / tm.gp.sum())
     v_extra_chances = float(v.xga - lg_xga_g * v.gp)           # chances allowed beyond an average team in as many games
     v_extra_goalies = float(-v.sv_tot)                          # goals allowed beyond what those chances were worth
+    second = tm.sort_values("xga_g", ascending=False).iloc[1]
+    assert second.name == "SJS" and tm.xga_g.idxmax() == THEM
+    sj_xga_g = float(second.xga_g)
+    sj_extra = float(second.xga - lg_xga_g * second.gp)
+    v_short_created = float(tm.xgf.sum() / tm.gp.sum() * v.gp - v.xgf)   # chances created below an average team's pace
 
     # ---- what carries over: first 41 vs last 41 games, 2023-24 to 2025-26 (same split as earlier previews)
     keep_all = gm[["game_id", "season", "game_date", "home", "away", "home_score", "away_score", "last_period_type"]]
@@ -145,7 +150,7 @@ def main(as_of=AS_OF):
         v_ga=(rnd(ga_all[THEM]), v_ga_rk, v_ga_n),
         v=[rnd(v[k]) for k in ("share", "xgf_g", "xga_g", "fin_tot", "sv_tot", "xga", "nga")] + [int(v[k]) for k in ("share_rk", "xgf_g_rk", "xga_g_rk", "sv_tot_rk", "gp")],
         b=[rnd(b[k]) for k in ("share", "xgf_g", "xga_g", "sv_tot")] + [int(b[k]) for k in ("share_rk", "xgf_g_rk", "xga_g_rk", "sv_tot_rk")],
-        extra=(round(v_extra_chances, 1), round(v_extra_goalies, 1)),
+        extra=(round(v_extra_chances, 1), round(v_extra_goalies, 1), round(sj_xga_g, 3), round(sj_extra, 1), round(v_short_created, 1)),
         split=(round(sv_o, 1), round(sv_e, 1), len(bots), round(xa_o, 1), round(xa_e, 1), len(topa), len(r)),
         p=(round(p10, 3), round(p40, 3)),
         rest=(rest_b, rest_v, ly_w, len(ly)),
@@ -174,12 +179,13 @@ def main(as_of=AS_OF):
         x_, y_ = tm.loc[tm_, "xga_g"], tm.loc[tm_, "nga_g"]
         ax.scatter([x_], [y_], s=110, color=col_, edgecolor="white", lw=1.5, zorder=4)
         ax.annotate(lab, (x_, y_), xytext=off, textcoords="offset points", ha=ha, va="center", fontsize=11, fontweight="bold", color=col_)
+    ax.annotate("San Jose", (second.xga_g, tm.loc["SJS", "nga_g"]), xytext=(-8, 0), textcoords="offset points", ha="right", va="center", fontsize=9, color=MUTED)
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.text(0.02, 0.97, "Above the line: goalies allowed more\ngoals than the chances were worth", transform=ax.transAxes, ha="left", va="top", fontsize=9, color=MUTED)
     ax.set_xlabel("Chances allowed: what opponents' chances were worth, goals per game")
     ax.set_ylabel("Goals allowed per game (empty nets left out)")
     ax.grid(color="#EEF0F3"); ax.set_axisbelow(True)
-    finish(fig, "Vancouver allows the most chances, and its goalies add to it",
+    finish(fig, "Vancouver allows the most chances a game, and its goalies add to it",
            f"Every NHL team, 2026-27 regular season through {pd.Timestamp(as_of):%b. %-d}. Dashed line: goals allowed equal to chances allowed.",
            f"{len(tm)} teams, {len(g26)} games.")
     fig.texts[-1].set_text(f"Source: NHL play-by-play; Buffalo Quant Desk chance model.\n{len(tm)} teams, {len(g26)} games. Shots that weren't blocked, empty nets left out.")
@@ -194,14 +200,14 @@ def main(as_of=AS_OF):
 
     md = f"""# Sabres at Canucks: Buffalo {p_b:.0%} against the team that allows the most goals in the NHL
 
-**Vancouver is {rstr(rec[rec.team == THEM])}, and {rstr(v_home)} at home. It has allowed {v_ga_n} goals in {int(v.gp)} games, {ga_all[THEM]:.2f} a game, the most in the NHL. Two things are behind that. The Canucks allow more chances than any
-team: about {v_extra_chances:.0f} goals' worth more than an average team would in as many games. And their goalies have allowed about {v_extra_goalies:.0f} more goals than those
+**Vancouver is {rstr(rec[rec.team == THEM])}, and {rstr(v_home)} at home. It has allowed {v_ga_n} goals in {int(v.gp)} games, {ga_all[THEM]:.2f} a game, the most in the NHL. Two things are behind that. The Canucks allow the most chances a game in the NHL, a hair
+ahead of San Jose: about {v_extra_chances:.0f} goals' worth more than an average team would in as many games. And their goalies have allowed about {v_extra_goalies:.0f} more goals than those
 chances were worth, {ordn(v.sv_tot_rk)} of 32. The Sabres come in off a 4-0 win in Calgary, and Vancouver comes home from a four-game road trip without a win.
 Our model, which counts chances, not goaltending, gives Buffalo a {p_b:.0%} chance to win.**
 
 *Sabres at Canucks, Friday, Dec. 4, 9 p.m. ET (6 p.m. in Vancouver). Sabres {rstr(rec[rec.team == US])} ({pts(US)} points), Canucks {rstr(rec[rec.team == THEM])} ({pts(THEM)} points), through Dec. {pd.Timestamp(as_of).day}.*
 
-![Vancouver allows the most chances, and its goalies add to it]({PNG})
+![Vancouver allows the most chances a game, and its goalies add to it]({PNG})
 
 ## Our prediction: Sabres {p_b:.0%}, Canucks {1 - p_b:.0%}
 
@@ -209,12 +215,12 @@ Our model, which counts chances, not goaltending, gives Buffalo a {p_b:.0%} chan
 
 Our model expects about **{mu_b:.1f} goals for Buffalo and {mu_v:.1f} for Vancouver**, with about a {p_tie:.0%} chance the game goes to overtime. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Vancouver's goalies as average.
-That leaves out the Canucks' biggest weakness this season, and on the history below, the part least likely to last.
+That leaves out one of the Canucks' two biggest weaknesses this season, and on the history below, the part least likely to last.
 
 ## The matchup
 
 - **Chances:** Buffalo gets {b.share:.0%} of the chances in its games ({ordn(b.share_rk)} in the NHL); Vancouver gets {v.share:.0%} ({ordn(v.share_rk)}, last).
-- **Vancouver's defense** allows {v.xga_g:.2f} goals' worth of chances a game, the most in the NHL. Buffalo allows {b.xga_g:.2f} ({ordn(b.xga_g_rk)}-most).
+- **Vancouver's defense** allows {v.xga_g:.2f} goals' worth of chances a game, the most in the NHL; San Jose is next at {sj_xga_g:.2f}. Buffalo allows {b.xga_g:.2f} ({ordn(b.xga_g_rk)}-most).
 - **Vancouver's offense** makes chances worth {v.xgf_g:.2f} goals a game ({ordn(v.xgf_g_rk)} of 32). Buffalo's are worth {b.xgf_g:.2f} ({ordn(b.xgf_g_rk)}).
 - **Goaltending:** Buffalo's goalies have saved about {abs(b.sv_tot):.0f} more goals than an average goalie would have ({ordn(b.sv_tot_rk)} of 32). Vancouver's have allowed about {abs(v.sv_tot):.0f} more ({ordn(v.sv_tot_rk)}).
 - **Rest:** Buffalo played Thursday in Calgary, so this is the second night of back-to-back games. Vancouver has had {rest_v} days off.
@@ -245,7 +251,7 @@ Vancouver's opponents have had chances worth about {v.xga:.0f} goals. They've sc
 We split every NHL team's season from the last three years ({len(r)} team-seasons) into its first 41 games and its last 41.
 
 - **Bad goaltending mostly didn't last.** The quarter of teams whose goalies were worst in the first half allowed about {abs(sv_o):.0f} more goals than their chances were worth.
-  In the second half, about {abs(sv_e):.0f} more.
+  In the second half, about {abs(sv_e):.0f} more: most of the gap closed.
 - **Allowing lots of chances mostly did.** The quarter of teams that allowed the most chances in the first half were about {xa_o:.0f} goals' worth above the league average.
   In the second half they were still about {xa_e:.0f} above.
 
@@ -255,7 +261,7 @@ So Vancouver's goaltending is the part most likely to improve. Its defense is th
 
 - xG: our model on unblocked, non-empty-net shots, rescaled per season (2026-27 factor {cal.loc[SEASON]:.3f}). Data through {as_of} ({len(g26)} games).
 - VAN: GA/gp (official, incl. EN) {ga_all[THEM]:.3f} ({v_ga_rk}); xGA/gp {v.xga_g:.3f} ({int(v.xga_g_rk)}-highest); xGA - GA {v.sv_tot:+.1f} ({int(v.sv_tot_rk)}); xG share {v.share:.3f} ({int(v.share_rk)});
-  xGA above league-average pace {v_extra_chances:+.1f} (league xGA/gp {lg_xga_g:.3f}).
+  xGA above league-average pace {v_extra_chances:+.1f} (league xGA/gp {lg_xga_g:.3f}); SJS 2nd at {sj_xga_g:.3f}/gp, {sj_extra:+.1f}. VAN xGF below average pace {v_short_created:.1f}.
   BUF: xG share {b.share:.3f} ({int(b.share_rk)}), xGF/gp {b.xgf_g:.3f} ({int(b.xgf_g_rk)}), xGA/gp {b.xga_g:.3f} ({int(b.xga_g_rk)}-highest), xGA - GA {b.sv_tot:+.1f} ({int(b.sv_tot_rk)}).
 - Split-half (games 1-41 vs 42-82), 2023-24 to 2025-26, {len(r)} team-seasons: bottom-quartile first-half GSAx {sv_o:+.1f} -> {sv_e:+.1f} (n {len(bots)});
   top-quartile first-half xGA vs. season mean {xa_o:+.1f} -> {xa_e:+.1f} (n {len(topa)}).
@@ -267,12 +273,12 @@ So Vancouver's goaltending is the part most likely to improve. Its defense is th
         "label": "Sabres at Canucks, Friday 9 p.m. ET",
         "big": [[f"{p_b:.0%}", "Buffalo's chance to win in Vancouver tonight, per our model"],
                 [f"{ga_all[THEM]:.2f}", "goals Vancouver allows a game, the most in the NHL"]],
-        "note": f"The Canucks are {rstr(rec[rec.team == THEM])}. They allow the most chances in the league, and their goalies make it worse.",
+        "note": f"The Canucks are {rstr(rec[rec.team == THEM])}. They allow the most chances a game in the league, and their goalies make it worse.",
     }, indent=1))
     return dict(p_b=p_b)
 
 
-PINS = {"rec": ["12-11-5", "6-22-2", "7-4-5", "2-10-0", 29, 14, "0-3-1"], "v_ga": [4.367, 1, 131], "v": [0.413, 2.456, 3.497, 3.324, -18.101, 104.899, 123.0, 32, 31, 1, 31, 30], "b": [0.48, 2.999, 3.244, 1.841, 23, 12, 4, 13], "extra": [16.6, 18.1], "split": [-14.0, -1.8, 24, 12.9, 8.9, 24, 96], "p": [0.133, 0.022], "rest": [0, 2, 2, 2], "model": [0.563, 3.52, 3.06, 0.156], "goalies": [["Ukko-Pekka Luukkonen", "BUF", 17, 2.3, 21], ["Colten Ellis", "BUF", 9, 0.9, 31], ["Alex Lyon", "BUF", 5, -1.4, 49], ["Leevi Meril\u00e4inen", "VAN", 21, -5.3, 70], ["Kevin Lankinen", "VAN", 11, -13.9, 80]], "n_gk": 80}
+PINS = {"rec": ["12-11-5", "6-22-2", "7-4-5", "2-10-0", 29, 14, "0-3-1"], "v_ga": [4.367, 1, 131], "v": [0.413, 2.456, 3.497, 3.324, -18.101, 104.899, 123.0, 32, 31, 1, 31, 30], "b": [0.48, 2.999, 3.244, 1.841, 23, 12, 4, 13], "extra": [16.6, 18.1, 3.484, 16.7, 14.7], "split": [-14.0, -1.8, 24, 12.9, 8.9, 24, 96], "p": [0.133, 0.022], "rest": [0, 2, 2, 2], "model": [0.563, 3.52, 3.06, 0.156], "goalies": [["Ukko-Pekka Luukkonen", "BUF", 17, 2.3, 21], ["Colten Ellis", "BUF", 9, 0.9, 31], ["Alex Lyon", "BUF", 5, -1.4, 49], ["Leevi Meril\u00e4inen", "VAN", 21, -5.3, 70], ["Kevin Lankinen", "VAN", 11, -13.9, 80]], "n_gk": 80}
 
 if __name__ == "__main__":
     main()

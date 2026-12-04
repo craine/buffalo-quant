@@ -1,13 +1,13 @@
 # Sabres at Canucks: Buffalo 56% against the team that allows the most goals in the NHL
 
-**Vancouver is 6-22-2, and 2-10-0 at home. It has allowed 131 goals in 30 games, 4.37 a game, the most in the NHL. Two things are behind that. The Canucks allow more chances than any
-team: about 17 goals' worth more than an average team would in as many games. And their goalies have allowed about 18 more goals than those
+**Vancouver is 6-22-2, and 2-10-0 at home. It has allowed 131 goals in 30 games, 4.37 a game, the most in the NHL. Two things are behind that. The Canucks allow the most chances a game in the NHL, a hair
+ahead of San Jose: about 17 goals' worth more than an average team would in as many games. And their goalies have allowed about 18 more goals than those
 chances were worth, 31st of 32. The Sabres come in off a 4-0 win in Calgary, and Vancouver comes home from a four-game road trip without a win.
 Our model, which counts chances, not goaltending, gives Buffalo a 56% chance to win.**
 
 *Sabres at Canucks, Friday, Dec. 4, 9 p.m. ET (6 p.m. in Vancouver). Sabres 12-11-5 (29 points), Canucks 6-22-2 (14 points), through Dec. 3.*
 
-![Vancouver allows the most chances, and its goalies add to it](sabres-van-dec4-allowed.png)
+![Vancouver allows the most chances a game, and its goalies add to it](sabres-van-dec4-allowed.png)
 
 ## Our prediction: Sabres 56%, Canucks 44%
 
@@ -15,12 +15,12 @@ Our model, which counts chances, not goaltending, gives Buffalo a 56% chance to 
 
 Our model expects about **3.5 goals for Buffalo and 3.1 for Vancouver**, with about a 16% chance the game goes to overtime. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Vancouver's goalies as average.
-That leaves out the Canucks' biggest weakness this season, and on the history below, the part least likely to last.
+That leaves out one of the Canucks' two biggest weaknesses this season, and on the history below, the part least likely to last.
 
 ## The matchup
 
 - **Chances:** Buffalo gets 48% of the chances in its games (23rd in the NHL); Vancouver gets 41% (32nd, last).
-- **Vancouver's defense** allows 3.50 goals' worth of chances a game, the most in the NHL. Buffalo allows 3.24 (4th-most).
+- **Vancouver's defense** allows 3.50 goals' worth of chances a game, the most in the NHL; San Jose is next at 3.48. Buffalo allows 3.24 (4th-most).
 - **Vancouver's offense** makes chances worth 2.46 goals a game (31st of 32). Buffalo's are worth 3.00 (12th).
 - **Goaltending:** Buffalo's goalies have saved about 2 more goals than an average goalie would have (13th of 32). Vancouver's have allowed about 18 more (31st).
 - **Rest:** Buffalo played Thursday in Calgary, so this is the second night of back-to-back games. Vancouver has had 2 days off.
@@ -55,7 +55,7 @@ Vancouver's opponents have had chances worth about 105 goals. They've scored 123
 We split every NHL team's season from the last three years (96 team-seasons) into its first 41 games and its last 41.
 
 - **Bad goaltending mostly didn't last.** The quarter of teams whose goalies were worst in the first half allowed about 14 more goals than their chances were worth.
-  In the second half, about 2 more.
+  In the second half, about 2 more: most of the gap closed.
 - **Allowing lots of chances mostly did.** The quarter of teams that allowed the most chances in the first half were about 13 goals' worth above the league average.
   In the second half they were still about 9 above.
 
@@ -65,7 +65,7 @@ So Vancouver's goaltending is the part most likely to improve. Its defense is th
 
 - xG: our model on unblocked, non-empty-net shots, rescaled per season (2026-27 factor 0.996). Data through 2026-12-03 (459 games).
 - VAN: GA/gp (official, incl. EN) 4.367 (1); xGA/gp 3.497 (1-highest); xGA - GA -18.1 (31); xG share 0.413 (32);
-  xGA above league-average pace +16.6 (league xGA/gp 2.944).
+  xGA above league-average pace +16.6 (league xGA/gp 2.944); SJS 2nd at 3.484/gp, +16.7. VAN xGF below average pace 14.7.
   BUF: xG share 0.480 (23), xGF/gp 2.999 (12), xGA/gp 3.244 (4-highest), xGA - GA +1.8 (13).
 - Split-half (games 1-41 vs 42-82), 2023-24 to 2025-26, 96 team-seasons: bottom-quartile first-half GSAx -14.0 -> -1.8 (n 24);
   top-quartile first-half xGA vs. season mean +12.9 -> +8.9 (n 24).

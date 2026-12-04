@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "610ae7de513b3d57b9c30d3bbedd52cf3740aaf9d91bc144b4ee509130016eab",
+   "at_utc": "2026-12-04T14:02:36Z",
+   "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03 with every game final and stale-table guard; model 56.3% matches logger assert 0.56; logger not run; chart opened; carry-over computed with the same split as earlier previews; road trip, last result and puck drop asserted; Vancouver's goalies called the part least likely to last per the split; no betting language."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "610ae7de513b3d57b9c30d3bbedd52cf3740aaf9d91bc144b4ee509130016eab",
+  "at_utc": "2026-12-04T14:02:36Z",
+  "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03 with every game final and stale-table guard; model 56.3% matches logger assert 0.56; logger not run; chart opened; carry-over computed with the same split as earlier previews; road trip, last result and puck drop asserted; Vancouver's goalies called the part least likely to last per the split; no betting language."
+ }
+}
