@@ -1,0 +1,70 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "610ae7de513b3d57b9c30d3bbedd52cf3740aaf9d91bc144b4ee509130016eab",
+   "at_utc": "2026-12-04T14:02:36Z",
+   "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03 with every game final and stale-table guard; model 56.3% matches logger assert 0.56; logger not run; chart opened; carry-over computed with the same split as earlier previews; road trip, last result and puck drop asserted; Vancouver's goalies called the part least likely to last per the split; no betting language."
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "77a74cbc4c8ef5d52de6115ad82c80b0c4768bc4ad8701a2c18b4301940c0f67",
+   "at_utc": "2026-12-04T14:06:41Z",
+   "notes": "Publish with fixes; all numbers re-derived. Applied: 'most chances a game, a hair ahead of San Jose' with SJS 3.48 in matchup and stat-heads, San Jose labeled on chart, chart title 'a game'; 'one of the Canucks' two biggest weaknesses'; 'most of the gap closed'. Ledger line will update after logging.",
+   "report": "2026-12-04-sabres-van-pregame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+   "at_utc": "2026-12-04T14:08:36Z",
+   "notes": "Needs edits; applied all 7: back-to-back note in the prediction, clearer carry-over bullets, lead rewording (per-game San Jose comparison kept), headers, closing line, 'winless', and the 123-of-131 tie-in (8 empty-net goals asserted in code).",
+   "report": "2026-12-04-sabres-van-pregame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+   "at_utc": "2026-12-04T14:11:33Z",
+   "notes": "Final check PASS: San Jose per-game wording, 123 of 131 with 8 empty-net goals (two ways), two-biggest-weaknesses, carry-over, back-to-back, chart label, logger (0.5631, inputs) all verified; generator reproduces byte for byte.",
+   "report": "2026-12-04-sabres-van-pregame-final.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "da6abfe34030ac52fa1bf9be0dbf2e8847cf893c2847aad71e5bff41b96a11e3",
+   "at_utc": "2026-12-04T14:22:55Z",
+   "notes": "Final check PASS (report attached). After logging P0030, the templated Ledger line switched to 'Logged ... at 2026-12-04 14:18:54 UTC'; diff confirmed that is the only change.",
+   "report": "2026-12-04-sabres-van-pregame-final.md"
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "610ae7de513b3d57b9c30d3bbedd52cf3740aaf9d91bc144b4ee509130016eab",
+  "at_utc": "2026-12-04T14:02:36Z",
+  "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03 with every game final and stale-table guard; model 56.3% matches logger assert 0.56; logger not run; chart opened; carry-over computed with the same split as earlier previews; road trip, last result and puck drop asserted; Vancouver's goalies called the part least likely to last per the split; no betting language."
+ },
+ "quant": {
+  "verdict": "pass",
+  "sha256": "77a74cbc4c8ef5d52de6115ad82c80b0c4768bc4ad8701a2c18b4301940c0f67",
+  "at_utc": "2026-12-04T14:06:41Z",
+  "notes": "Publish with fixes; all numbers re-derived. Applied: 'most chances a game, a hair ahead of San Jose' with SJS 3.48 in matchup and stat-heads, San Jose labeled on chart, chart title 'a game'; 'one of the Canucks' two biggest weaknesses'; 'most of the gap closed'. Ledger line will update after logging.",
+  "report": "2026-12-04-sabres-van-pregame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+  "at_utc": "2026-12-04T14:08:36Z",
+  "notes": "Needs edits; applied all 7: back-to-back note in the prediction, clearer carry-over bullets, lead rewording (per-game San Jose comparison kept), headers, closing line, 'winless', and the 123-of-131 tie-in (8 empty-net goals asserted in code).",
+  "report": "2026-12-04-sabres-van-pregame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "da6abfe34030ac52fa1bf9be0dbf2e8847cf893c2847aad71e5bff41b96a11e3",
+  "at_utc": "2026-12-04T14:22:55Z",
+  "notes": "Final check PASS (report attached). After logging P0030, the templated Ledger line switched to 'Logged ... at 2026-12-04 14:18:54 UTC'; diff confirmed that is the only change.",
+  "report": "2026-12-04-sabres-van-pregame-final.md"
+ }
+}
