@@ -1,24 +1,29 @@
 # Bills at Patriots: Buffalo 60% in a rematch of its only loss
 
-**New England is the only team to beat the Bills this season: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
-Since its Week 7 bye, Buffalo's pass defense has been the best in the NFL on competitive snaps. New England's passing peaked right after that win, then cooled.
-And Drake Maye was hurt early in Week 10 and didn't play in Week 12; he hasn't been put on injured reserve, but whether he plays won't be known until about
-90 minutes before kickoff. Our model gives the Bills a 60% chance to win, and makes two more calls: the Bills' passing game helps more than it hurts (66%), and so does the Patriots' (59%).**
+**Our model gives the Bills a 60% chance to win at New England on Sunday, in a rematch of their only loss: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.**
+
+What decides it: Buffalo's pass defense against New England's passing game. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
+New England's passing peaked right after that Week 4 win, then cooled.
+
+The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, but whether he plays won't be known until about
+90 minutes before kickoff.
+
+We also make two more calls: the Bills' passing game helps more than it hurts (66%), and so does the Patriots' (59%).
 
 *Bills (10-1) at Patriots (6-5), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week 12.*
 
 ![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled](bills-ne-wk13-preview.png)
 
-## The two stretches that matter
+## What decides Sunday: Buffalo's pass defense vs. New England's passing
 
 We measure each play by how much it changed a team's expected points, based on down, distance and field position. Average it over a team's dropbacks (passes,
 sacks and scrambles) and you get points per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
 neither team's chance of winning was below 10%, so blowouts don't skew it.
 
-- **The Bills' pass defense** allowed +0.07 a dropback in Weeks 1-4 (17th in the NFL). It got worse in the two games right after the loss to New England
-  (+0.24, 30th). Since the Week 7 bye it has allowed -0.32, 1st in the league, on 121 dropbacks.
-- **The Patriots' passing game** gained +0.01 a dropback in Weeks 1-4 (20th), then +0.42 in Weeks 5-7 (1st in the NFL),
-  then about zero in Weeks 8-12 (19th). In the Week 4 win it gained +0.28 a dropback, every snap counted.
+- **The Bills' pass defense** was 17th in the NFL in Weeks 1-4 (+0.07 allowed a dropback). It fell to 30th in the two games right after the loss to New England
+  (+0.24). Since the Week 7 bye it has been 1st in the league (-0.32, on 121 dropbacks).
+- **The Patriots' passing game** was 20th in Weeks 1-4 (+0.01 a dropback), jumped to 1st in the NFL in Weeks 5-7 (+0.42),
+  then fell to 19th in Weeks 8-12 (about zero). In the Week 4 win over Buffalo it gained +0.28 a dropback, every snap counted.
 - **Maye's status:** with Maye at quarterback this season, New England's passing has gained +0.13 a dropback (323 dropbacks). Without him, -0.09
   (66 dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went +0.23). Maye ranks 9th of 28 quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
@@ -31,22 +36,22 @@ a little better than each team's last four games did, in both seasons.
 These are our models' numbers. They count once they're logged on the [Ledger](../ledger.html) before kickoff; every logged call is graded after the game, hit or miss.
 
 **1. Bills win, 60%.** Our scoring model projects points from each offense's points per drive and each defense's points allowed per drive,
-blended with last season's, plus home field. It has Buffalo 26.3, New England 23.6. To turn that into a win chance, we replay how far real games have
-landed from its projections. Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), it missed a team's score by 7.5 points on average,
+blended with last season's, plus home field. It has Buffalo 26.3, New England 23.6. To turn that into a win chance, we look at how far real scores have
+landed from its projections in past games. Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), it missed a team's score by 7.5 points on average,
 against 7.9 for guessing the league average, and the team it favored won 64% of 673 games. It doesn't know who plays quarterback.
 
-**2. The Bills' passing game helps more than it hurts, 66%.** That means Buffalo's average points per dropback on Sunday, every snap counted, is above zero.
+**2. The Bills' passing game helps more than it hurts, 66%.** That means Buffalo's average points per dropback on Sunday, counting every snap, blowout or not, is above zero.
 It has been in 9 of the Bills' 11 games, and New England's defense has allowed it in 9 of 11.
 The call weighs Buffalo's passing this season (+0.15 a dropback) against New England's pass defense (+0.08 allowed).
 
 **3. The Patriots' passing game helps more than it hurts, 59%, whoever plays quarterback.** The same model, with New England's passing (+0.09) against
 Buffalo's pass defense (-0.03 allowed). New England's passing has been above zero in 7 of 11 games, and Buffalo's defense has allowed that in
 6 of 11. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say 61%; on the backups' 66 it would say
-46%, but DeVito's one start went the other way, so our numbers can't tell how much a backup would change it.
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say 61%; on the backups' 66 dropbacks it would say
+46%. But in DeVito's one start, New England's passing gained +0.23 a dropback, so our numbers can't tell how much a backup would change this call.
 
-**How good is the passing model?** We built it on 2018-2024 games and tested it on 710 calls from 355 games in 2025 and 2026 that it never saw. Its calls scored
-0.232 on our scorecard (0 is perfect), against 0.245 for always guessing the training-years rate of 57%. When it said 60-70%, as for the
+**How good is the passing model?** We built it on 2018-2024 games and tested it on 710 calls from 355 games in 2025 and 2026 that it never saw. Its calls were
+more accurate than always guessing 57%, the rate from the years it was built on. When it said 60-70%, as for the
 Bills' call, the passing game helped more than it hurt 69% of the time (242 calls). When it said 50-60%, as for the Patriots' call, it happened
 53% of the time (267 calls). It's a modest edge, and we're treating it that way.
 
@@ -60,7 +65,7 @@ Bills' call, the passing game helped more than it hurt 69% of the time (242 call
 | Run defense, allowed a designed run | -0.03 (18th) | -0.05 (9th) | -0.03 |
 
 Full season through Week 12, every snap counted, ranks out of 32. QB scrambles count as dropbacks, not runs. Buffalo's running game (2nd) meets a
-Patriots run defense that ranks 9th; New England's running game (19th) has been below average.
+Patriots run defense that ranks 9th. New England's running game (19th) has been below average.
 
 ## The weather
 

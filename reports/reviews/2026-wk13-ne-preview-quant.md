@@ -1,85 +1,67 @@
-# Quant review (stage 2): 2026-wk13-ne-preview
+# Quant review (stage 2, round 2): 2026-wk13-ne-preview
 
-**Verdict: don't publish, and don't run the logger, until issues 1 and 2 are fixed. After that it can publish with fixes 3-13.**
+**Verdict: publish with fixes, but issue 1 must be fixed first: the lede, chart title and hero describe the wrong timing.**
+**The Ledger side is clear. I verified 0.60, 0.66 and 0.59 independently, and `clean_drives` is now complete. The logger's numbers are right (I didn't run it).**
 
-The play-by-play numbers re-derive exactly. Two problems are serious. The 64% win call was computed from a stale `clean_drives` table; on current data it's 60%. And the story is built around Drake Maye's improvement without saying he got hurt in Week 10 and sat out Week 12.
+Round-1 issues 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 and 13 are resolved correctly. Issue 3 (timing and schedule) is only partly resolved, and checking it on competitive snaps turned up the new issue 1 below. Issue 4 is resolved; issue 7 below has a small wording problem.
 
 ## Ranked issues
 
-### 1. The win call uses stale drive data. With current data it's 60%, not 64%. (blocker: Ledger)
-- Text: headline "Buffalo 64%"; lede "a 64% chance to win"; call 1 "Bills win, 64%... It has Buffalo 27.6, New England 23.5"; hero "64%"; stat-heads "projections 27.58 / 23.55".
-- Evidence: `clean_drives` for 2026 has 8 of 13 Week 11 games and **no Week 12 games**. `raw_pbp` has all 16 Week 12 games. `points_model._drives()` reads `clean_drives`, so "ratings through week 12" really run through part of Week 11. It misses Buffalo's 13-10 win over KC and New England's 35-10 win at LAC. The generator's fingerprint check covers `raw_pbp` only, so it didn't catch this. I rebuilt drives in memory from raw_pbp with `src.clean.build.build_drives` on a read-only connection (2019-2025 totals match the stored table exactly). With those drives: **BUF 26.34, NE 23.61, Bills win 60.1%**. Backtest on fresh drives: MAE 7.48 vs 7.93 (unchanged), favored team won 63.7% of 673 games (still rounds to 64%).
-- The logger asserts 0.64, so it would put the stale number on the permanent Ledger.
-- Fix: run `make clean` (rebuild clean_*), regenerate, and change the logger assert to the new value. Add a freshness assert to both generator and logger: for every week through THRU, the number of games in `clean_drives` must equal the number of final games in `raw_schedules`. Side check: the Week 12 KC call (P0024, 55%) is not affected (55.1% either way).
+### 1. "Since the Week 4 loss" gets the timing wrong for both teams. (must fix before publishing)
+- Text: lede "Since then, Buffalo's pass defense has turned around, from 17th in the NFL to 3rd on competitive snaps"; chart title "Since the Patriots beat Buffalo, the Bills' pass defense has turned around"; hero "3rd: where the Bills' pass defense ranks since that Week 4 loss"; bullet "The Patriots' passing game: +0.01 in Weeks 1-4, +0.19 since (5th)".
+- Evidence (raw_pbp, my own week-by-week loop):
+  - Bills' pass defense, competitive snaps, allowed per dropback: Weeks 1-4 +0.067 (17th, 122 dropbacks). **Weeks 5-6 (the two games right after the loss; Week 7 bye) +0.239, 30th (94 dropbacks).** **Weeks 8-12 -0.321, 1st (121 dropbacks).** All snaps: +0.269 (31st), then -0.355 (1st, 181). By game: LA +0.30, LV +0.15, then BAL -0.59, MIN -0.82, NYJ -0.04, MIA -0.45, KC +0.02. It holds against schedule: relative to what each offense gains in its other games, it went +0.04 (Weeks 1-4), +0.18 (5-6), -0.40 (8-12). The defense got worse after the Patriots game and turned around after the bye. A 4-vs-7-game permutation of the competitive-snap split gives p = 0.55: the Week 4 cut isn't where the change happened.
+  - Patriots' passing, competitive snaps: Weeks 1-4 +0.015 (20th); **Weeks 5-7 +0.418, 1st (71 dropbacks)**; **Weeks 8-12 -0.002, 19th (81)**. All snaps: Weeks 8-12 -0.032 (21st, 133). Weeks 9-12 competitive: -0.125 on 57 dropbacks (GB -0.14, DET -0.38, LAC +0.14). The "+0.19 since (5th)" is a three-game spike averaged with a below-average month. A reader will take it as current form.
+- Fix: describe the stretches as they happened. For example: "It didn't happen right away. In the two games after that loss, Buffalo's pass defense was among the worst in the league. Since the Week 7 bye it has been the best: -0.32 a dropback on competitive snaps over five games (121 dropbacks)." And: "New England's passing peaked in Weeks 5-7, then cooled to about average (19th since Week 8)." Retitle the chart and hero to match, e.g. "Since its bye, the Bills' pass defense ranks 1st". Or plot three stretches (1-4, 5-7, 8-12). Say plainly that we picked the Week 8 break after looking at the weekly numbers, so it describes what happened and doesn't predict anything. The full-season inputs for the calls are unchanged. The generator must compute and pin these numbers; mine are only my own check.
 
-### 2. Maye's injury and absence aren't mentioned. (blocker: substance)
-- Text: "Maye's passing has taken off"; chart title "Since Week 4, Maye's passing took off"; hero note "Maye's passing has taken off since Week 4"; "Maye is now 9th of 28 quarterbacks".
-- Evidence: Maye was hurt on his 5th dropback of Week 10 (Q1 9:43, sacked by Hutchinson, "NE-10-D.Maye was injured during the play"). Tommy DeVito took 31 dropbacks that game. `raw_rosters_weekly` lists Maye **INA in Week 12**, and DeVito started at LAC (25 dropbacks). The Week 13 roster lists Maye as ACT, but nothing we have confirms who starts Sunday. The chart's "Patriots pass offense" Weeks 5-12 line (+0.164) includes 59 DeVito dropbacks (-0.087); Maye alone is +0.246. So the chart title names Maye while the chart shows the whole team.
-- Fix: say it plainly ("Maye was hurt early in Week 10 and missed Week 12; DeVito started that game; [status for Sunday, from a checked source]"). Retitle the chart around "the Patriots' passing game", or plot Maye only. Say that call 3 is about New England's passing game whoever plays QB. Optional sensitivity check: with Maye's dropbacks only (+0.130 for the season), the same model gives about 61% instead of 59% (my computation; the generator would need to produce it before it's published).
+### 2. "Lists him as active" reads as game-day status, and it isn't. (substance)
+- Text: lede "while the Patriots' Week 13 roster lists him as active, we can't confirm he'll start"; stat-heads "ACT for Week 13".
+- Evidence: `raw_rosters_weekly` week 13 has INA rows only for KC and LA (12 rows), the teams that played Thursday, Dec. 3. Every Sunday team's players show the pre-game default. DeVito also shows ACT for Week 13. So ACT tells us only that Maye is on the 53-man roster and not on injured reserve (his status is never RES). It says nothing about whether he'll be active Sunday. The Week 12 INA was set on game day.
+- Fix: "He hasn't been put on injured reserve, but game-day inactives aren't announced until about 90 minutes before kickoff, so we can't say whether he'll play." Stat-heads: "Week 13 ACT is the pre-game default; game-day inactives are set Sunday."
 
-### 3. "Has taken off" overclaims, both in tense and in size.
-- Evidence, timing: New England's surge was Weeks 5-8 (+0.65, +0.19, +0.36, +0.22 a dropback). Its last three games were -0.12 (GB), -0.27 (DET) and +0.23 (LAC, DeVito), which is **-0.09 over 107 dropbacks**. Present-tense "has taken off" doesn't fit the last month.
-- Evidence, schedule: in Weeks 1-4 the Patriots faced defenses that allow -0.054 a dropback in their other games (SEA, PIT, JAX, BUF). In Weeks 5-12 they faced defenses that allow +0.056. Measured against what each opponent usually allows, NE went from +0.03 to +0.11, a change of +0.08 rather than the raw +0.19. About 60% of the "take-off" is an easier schedule. The Bills' defensive change holds up after adjusting (+0.09 to -0.19 against what those offenses usually gain; opponents' average was similar in both stretches, +0.059 and +0.054). The Bills' offense cooling also holds (+0.17 to +0.07).
-- Fix: "New England's passing game surged in Weeks 5-8 against softer defenses, then cooled; Maye got hurt in Week 10." Show the schedule-adjusted check, as CLAUDE.md asks when a result is surprising (check it a second way).
+### 3. "If he doesn't play, treat 59% as too high" goes further than our data, and 66 dropbacks needs a small-sample label.
+- Text: "with anyone else, -0.09 (66)"; call 3 "if he doesn't play, treat 59% as too high."
+- Evidence: the 66 non-Maye dropbacks are DeVito: 31 in relief at DET in Week 10 at -0.364, his Week 12 start at LAC on 25 at +0.226, and 9 more in Weeks 3 and 9, plus 1 trick-play dropback. Feeding the model DeVito's one start (+0.226) gives 68%. Feeding it the backups' total (-0.086) gives 45%. Maye only (+0.130) gives 61%. My computation, same coefficients (2.927, 1.254, 0.111). The data can't settle which way a backup moves the call. CLAUDE.md requires an explicit label under ~100 plays.
+- Fix: "(66, too few to judge; DeVito's only start went +0.23)". Replace the "too high" line with a computed range the generator produces, or with "our numbers can't say how much a backup would change it."
 
-### 4. "Enough to see a change" isn't supported.
-- Text: "Each of those splits covers 136 to 277 dropbacks, enough to see a change but not to be sure it lasts."
-- Evidence: the splits are 4 games against 7. I randomly re-split each team's 11 games into groups of 4 and 7, 20,000 times. Gaps as large as the real ones happen often by chance: NE offense p=0.37, BUF defense p=0.20, NE defense p=0.33, BUF offense p=0.40. Play-level z-scores: 1.3, -2.4, 1.3, -0.9.
-- Fix: "That's only 4 games against 7, too few to be sure any of these changes is real, which is why our calls use full-season numbers." Also back the choice up: on 2025-26 (weeks 6+, 588 calls), full-season-to-date inputs predicted better than last-4-games inputs (Brier 0.2318 vs 0.2363). The generator should compute this before it goes in the story. Done that way, it's a real piece of reasoning the story can show.
+### 4. The schedule caveat understates. (minor, stat-heads)
+- Text: "part of its gain is schedule."
+- Evidence: on competitive snaps, NE's opponents in Weeks 1-4 allowed -0.057 a dropback in their other games, and its Weeks 5-12 opponents allowed +0.059. Relative to opponent, NE went +0.072 to +0.135: a gain of 0.063 against the raw 0.179, so about two-thirds is schedule. All snaps it's about 60%.
+- Fix: "most of its gain (about two-thirds) is schedule", computed in the generator. Better still, fold it into issue 1's rewrite.
 
-### 5. Garbage time: half of the Bills' defensive swing is blowout snaps, and the hero number doesn't say so.
-- Text: "-0.14 since (2nd)"; hero "-0.14".
-- Evidence: Bills' pass defense with garbage time out (win probability 10-90%): Weeks 1-4 +0.067 (17th), Weeks 5-12 **-0.076 (3rd)**. Unfiltered it's +0.149 (26th) to -0.139 (2nd). The BAL (36-10), MIN (23-6) and MIA (26-9) games drive the difference. With garbage time out, NE's offense goes +0.015 to +0.194 (5th) and NE's defense to +0.211 (30th). The stat-heads section gives filtered numbers for the full season only, not for the splits.
-- Fix: add the filtered splits to stat-heads. Say that the headline/hero numbers include all snaps (CLAUDE.md: "Say which one a headline number uses"), or use the filtered value in the hero.
+### 5. The last-4 test's description is slightly off. (minor)
+- Text: stat-heads "(578 calls, week 5 on)"; body "season-long numbers predicted better than each team's last four games did."
+- Evidence: I reproduced 578 calls, 289 games, 0.2372 vs 0.2325 exactly. Because `games()` drops each team's first game before the rolling window, a call needs 5 prior games. The earliest test week is therefore **6**, not 5. `last4_test()` calls `dropbacks()` with no `thru`, so the test includes the two Week 13 rows (LA-KC, Thursday). That isn't leakage for this call, but it's outside "numbers through Week 12". Size of the gap: 0.0047, game-clustered bootstrap 95% CI [-0.0001, 0.0093], one-sided p ≈ 0.03. It holds in both 2025 (0.2395 vs 0.2351) and 2026 (0.2329 vs 0.2276). With a clean 4-prior-games window: 648 calls, 0.2355 vs 0.2315, same conclusion.
+- Fix: "week 6 on"; pass `thru=THRU`; body "a little better, in both seasons".
 
-### 6. "Games" should be calls (team-games).
-- Text: "tested it on 710 games from 2025 and 2026"; "(242 games)".
-- Evidence: 710 rows are team-games: 355 games with two calls each (448 in 2025, 262 in 2026). The bucket has 242 calls. The self-check note repeats the error.
-- Fix: "tested it on 710 calls from 355 games..."; "(242 calls)".
+### 6. "50/50 = 0.25" is 0.2493. (nit)
+- Evidence: ties are scored as half, so a 50% guess scores 0 on the 2 ties. On these 675 games, 50/50 gives 0.2493. Fix: print the computed value.
 
-### 7. The calibration line picks the flattering bucket.
-- Text: "When it said 60-70%, the passing game helped more than it hurt 69% of the time".
-- Evidence: the Bills' 66% call is in that bucket (mean 0.646, observed 0.686, n=242). The **Patriots' 59% call is in the 50-60% bucket: mean 0.555, observed 0.528 (n=267)**, slightly overconfident. Other buckets: 40-50 .455/.443 (122), 70-80 .723/.707 (58), 30-40 .375/.222 (18). AUC 0.633. Brier 0.2324 vs 0.2447 (and 0.2500 for always saying 50%).
-- Fix: give both buckets the calls fall in ("When it said 50-60%, it happened 53% of the time; 60-70%, 69%"), or the whole calibration table in stat-heads.
+### 7. The grader should be in this PR. (recommended, not a publish blocker)
+- No grader exists for `BUF_pass_epa_pos` / `NE_pass_epa_pos`. The claim text now pins the definition, which is good. But writing the grader code before kickoff is what makes the receipt credible: it fixes the filter before anyone knows the outcome. It's small: reuse `pass_game_model.dropbacks()` and `games()` for the game_id, outcome = mean EPA > 0. Add a test that grades a 2025 game against a hand-computed value. If it doesn't go in this PR, it needs a tracked follow-up that lands before Monday.
 
-### 8. Call 3's explanation is half right.
-- Text: "It's lower than the Bills' call because Buffalo's pass defense is better than New England's."
-- Evidence: fitted coefficients are offense 2.93, defense 1.25, intercept 0.11. The gap in log-odds between the two calls is 0.298. The offense difference (+0.147 vs +0.093) accounts for 0.158 of it and the defense difference for 0.140. The offense is the bigger half.
-- Fix: "...because Buffalo's passing game has been better than New England's, and its pass defense is better too."
+## Round-1 issues: resolution check
+1. Stale drives: fixed. `clean_drives` games per week equal final games in `raw_schedules` for weeks 1-13. The stored table gives the same result as my in-memory rebuild from raw_pbp: BUF 26.34, NE 23.61, **p_win 0.601**. Freshness asserts are in both generator and logger. The logger assert is 0.60.
+2. Maye injury: now disclosed. Verified: 5 dropbacks in Week 10, all in Q1, the 5th the Hutchinson sack at 9:43 ("NE-10-D.Maye was injured during the play"). He has no plays after it; his 6th Week 10 row is a designed run at 14:55. NE has no Week 11 game (bye). Week 12: no Maye plays and roster INA. Wording problem in issue 2.
+3. "Taken off": the phrase is gone, but the split still mis-times both trends (issue 1). The schedule caveat appears only in stat-heads (issue 4).
+4. Small split: resolved, with a real check behind it (issue 5 has minor details).
+5. Garbage time: resolved. The body and chart use competitive snaps and say so. All-snap splits are in stat-heads.
+6. Calls vs games: resolved (710 calls, 355 games).
+7. Calibration: both buckets shown and correct.
+8. Call-3 reasoning: "two reasons of about equal size" holds. The log-odds gap is 0.298: 0.158 from offense, 0.140 from defense.
+9. Hero: reads on its own now, but it carries issue 1's framing.
+10. Claim text: definition pinned. Grader: issue 7.
+11. 7 of 11 / 6 of 11: correct.
+12. Week 2+ and Brier: correct, apart from the issue 6 nit.
+13. Weather wording: fixed.
 
-### 9. The hero's second item doesn't read on its own.
-- Text: ["-0.14", "points the Bills' pass defense has allowed a dropback since that loss"].
-- Evidence: a fan seeing a screenshot gets a negative "points allowed" with no rank, no league average and no garbage-time label. It breaks the "every label reads on its own" rule.
-- Fix, e.g.: "2nd in the NFL: the Bills' pass defense since that loss, in points allowed per dropback (league average +0.03)". Weeks 5-12 league average is +0.025; the story's +0.04 is the full-season figure.
-
-### 10. Ledger claim text should pin the exclusions, and there's no grader yet.
-- Text: claim "(average EPA per dropback above zero; dropbacks include sacks and QB scrambles)".
-- Evidence: the model target leaves out spikes, two-point tries and no-play penalties, and includes garbage time. P0028's claim states "two-point tries excluded". No grader exists for `BUF_pass_epa_pos` / `NE_pass_epa_pos`.
-- Fix: append "; spikes, two-point tries and penalty no-plays excluded; all snaps count". Write the grader to reuse `pass_game_model.dropbacks()` so the grade uses the same filter as the model.
-
-### 11. Call 3 is missing the context call 2 has.
-- Call 2 gives "9 of the Bills' 11 games... allowed it in 9 of 11". Call 3 gives no counts. Verified: New England's passing game has been above zero in **7 of 11** games, and Buffalo's defense has allowed it in **6 of 11**. Add them so each call reads on its own. A short line explaining why 9 of 11 becomes only 66% would help too: the model pulls single-game outcomes back toward average.
-
-### 12. The win-model test claims are accurate but incomplete. (minor)
-- "Tested on seasons it never saw (2024, 2025 and 2026 so far)": the test covers weeks 2+ only, and 2 ties are excluded from the 673. The headline 64% also equals "favored won 64%", which invites confusion; that goes away once the call is 60%.
-- Not reported: win Brier 0.2232 vs 0.2493 (50/50) and 0.2489 (training home rate 0.534). Calibration is weak in the 40-50% bucket (mean 0.449, observed 0.362, n=156), which is where a 60% road favorite's mirror sits for the home team. Consider one line in stat-heads.
-
-### 13. Weather wording. (minor)
-- Text: "Sunday's National Weather Service forecast for Foxborough during the game".
-- Evidence: the forecast was captured Friday 09:13Z, about 2.5 days before kickoff. Gusts were captured only through 23Z (6-7 PM ET); the 7-8 PM ET hour is missing, and the game runs to about 7:45. The values match the saved JSON (42-43°F, wind ≤5 mph, gusts ≤9, rain ≤3%). I couldn't reach api.weather.gov from my shell, so **not verified live**.
-- Fix: "Friday morning's NWS forecast for Sunday..."; capture the 00Z gust or say "through 7 p.m."
-
-## What I verified (independently, from raw_pbp / raw_schedules, read-only)
-- Records: BUF 10-1, NE 6-5 through Week 12. NE is the only team to beat BUF.
-- Week 4: NE 29, BUF 26 in Orchard Park. Maye 23-yard TD to Chism at 1:55 of Q4 (then a 2-point try, 27 to 29). Allen intercepted at 1:14. NE +0.278 on 42 dropbacks.
-- League: EPA/play +0.009 (+0.0095), per dropback +0.038, designed runs -0.034 (the story rounds to -0.03).
-- Full-season table, all 8 values and ranks match: BUF +0.147 (7), -0.031 (9), +0.066 (2), -0.028 (18); NE +0.093 (10), +0.081 (23), -0.056 (19), -0.050 (9).
-- Garbage-time-out full-season values and ranks: all 16 match.
-- Splits and sample sizes: NE off -0.022 / +0.164 (7th), 148/241; BUF def +0.149 / -0.139 (2nd), 166/277; NE def -0.038 / +0.145 (29th), 139/254; BUF off +0.229 / +0.100 (11th), 136/234. Maye -0.019 / +0.246.
-- QB ranks (200+ dropbacks, gsis id, scrambles credited via COALESCE): 28 QBs; Allen 8th (+0.139), Maye 9th (+0.130).
-- Pass-game model, rebuilt with my own prior-weeks loop (no cumsum): no leakage. Features use strictly earlier weeks of the same season; trained 2018-24 weeks 4+ (3,038 rows); test 2025-26 weeks 4+ (710 rows) is out of sample. Coefficients reproduce. Calls are 65.6% (BUF: +0.147 vs +0.081) and 58.6% (NE: +0.093 vs -0.031). Brier 0.2324 vs 0.2447; base rate 0.569; 60-70% bucket .646/.686, n=242. Target and inputs use the same dropback definition (pass==1; scrambles all have pass==1; no kneels in pass==1). Story and claim wording follow the "helps more than it hurts" rule.
-- "9 of 11" Bills games above zero and "9 of 11" allowed by NE: both correct.
-- Win model: projections and 64% reproduce on the stored table (27.58 / 23.55, 0.640). MAE 7.48 vs 7.93 (pooled and season-mean agree). Favored team won 63.9% of 673. Test seasons are out of sample (training 2019-23). The stale input is described in issue 1.
-- Ledger: logger probabilities, versions and kickoff 21:25Z (4:25 PM EST) are consistent with the story. I didn't run it.
-- Chart: values match. The title and Maye problem are in issue 2. The footer has source and sample size. Bills blue and NE navy are used.
-- No betting language. No jargon in the body (EPA, Brier and logistic appear only in stat-heads).
+## What I verified (independently, read-only)
+- Win: 26.34 / 23.61, 60.1%. MAE 7.48 vs 7.93, test weeks 2+ in 2024, 2025 and 2026. Favored team won 63.7% of 673 games (2 ties excluded). Brier 0.2232.
+- Competitive-snap splits and ranks, all match: BUF pass def +0.067 (17th) to -0.076 (3rd), 122/215 dropbacks. NE pass off +0.015 to +0.194 (5th), 128/152. NE pass def -0.053 to +0.211 (30th). BUF pass off +0.218 to +0.124 (9th). League competitive average Weeks 5-12 +0.036. Chart footer range 115-215. All-snap splits in stat-heads match round 1.
+- Maye 323 dropbacks at +0.130; others 66 at -0.086 (gsis id, COALESCE for scrambles).
+- Pass model: coefficients 2.927 / 1.254 / 0.111. Calls 0.6556 and 0.5856. Buckets: 50-60% mean 0.555, observed 0.528 (267 calls); 60-70% mean 0.646, observed 0.686 (242 calls). Test: 710 calls, 355 games.
+- Last-4 test: 578 / 289 / 0.2372 vs 0.2325 reproduced (issue 5).
+- Full-season table and full-season competitive values: unchanged from round 1, still match.
+- Chart: values match the body. The title has issue 1's problem. Footer has source, filter and sample range. Colours are right.
+- No betting language. No jargon in the body.
+- Scratch scripts: /tmp/qa-ne/r2/{fresh,v1,v2,v3}.py

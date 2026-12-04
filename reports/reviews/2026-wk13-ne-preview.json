@@ -14,6 +14,14 @@
    "at_utc": "2026-12-04T14:55:06Z",
    "notes": "Round 1: stale clean_drives (win call 64% -> 60% on complete data); Maye injury omitted; 'took off' overclaim; garbage-time splits; calls vs games; one-sided calibration; claim text. All addressed; re-review requested.",
    "report": "2026-wk13-ne-preview-quant.md"
+  },
+  {
+   "stage": "quant",
+   "verdict": "pass",
+   "sha256": "cdce68916003823deffc8ba1e7d099fdc186a0ed6a04deb80ca4c2e68efaa309",
+   "at_utc": "2026-12-04T15:06:26Z",
+   "notes": "Round 2: publish with fixes; calls verified (60/66/59), drives complete. Applied: timing rewritten as three stretches (BUF pass D 17th/30th/1st; NE passing 20th/1st/19th), break point disclosed as chosen after looking; Maye roster wording (not on IR; inactives ~90 min before); backup range computed (61% Maye-only, 46% backups, DeVito start noted, no direction claimed); last-4 test uses thru, week 6 on, both seasons; 50/50 Brier 0.2493; grader pg.grade + test added before kickoff.",
+   "report": "2026-wk13-ne-preview-quant.md"
   }
  ],
  "self": {
@@ -23,10 +31,10 @@
   "notes": "All numbers from the generator and pinned; 2026 pbp fingerprint pinned (weeks 1-12); calls recomputed in the logger with asserts (0.64, 0.66, 0.59); new pass-game model trained 2018-24 and tested on 710 unseen games with calibration shown; Week 4 plays asserted from play text; weather from a saved NWS capture; Ledger status filtered to this preview's metrics (P0028 shares the game id); chart opened."
  },
  "quant": {
-  "verdict": "fail",
-  "sha256": "789cd1aa8be625d0374e2d6b0751d08d3d37225fdca082cfad293bb4c327f0ad",
-  "at_utc": "2026-12-04T14:55:06Z",
-  "notes": "Round 1: stale clean_drives (win call 64% -> 60% on complete data); Maye injury omitted; 'took off' overclaim; garbage-time splits; calls vs games; one-sided calibration; claim text. All addressed; re-review requested.",
+  "verdict": "pass",
+  "sha256": "cdce68916003823deffc8ba1e7d099fdc186a0ed6a04deb80ca4c2e68efaa309",
+  "at_utc": "2026-12-04T15:06:26Z",
+  "notes": "Round 2: publish with fixes; calls verified (60/66/59), drives complete. Applied: timing rewritten as three stretches (BUF pass D 17th/30th/1st; NE passing 20th/1st/19th), break point disclosed as chosen after looking; Maye roster wording (not on IR; inactives ~90 min before); backup range computed (61% Maye-only, 46% backups, DeVito start noted, no direction claimed); last-4 test uses thru, week 6 on, both seasons; 50/50 Brier 0.2493; grader pg.grade + test added before kickoff.",
   "report": "2026-wk13-ne-preview-quant.md"
  }
 }

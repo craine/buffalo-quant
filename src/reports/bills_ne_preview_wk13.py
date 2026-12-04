@@ -227,7 +227,7 @@ def main():
     nmin = min(min(st3[f"f_{w[0]}"]["bpd_n"], st3[f"f_{w[0]}"]["npo_n"]) for w in STRETCH)
     nmax = max(max(st3[f"f_{w[0]}"]["bpd_n"], st3[f"f_{w[0]}"]["npo_n"]) for w in STRETCH)
     finish(fig, "Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled",
-           "Competitive snaps only. For the Bills' defense, lower is better. Ranks in parentheses. Buffalo's bye was Week 7.", "x")
+           "Competitive snaps only. Lower is better for the Bills' defense; higher is better for the Patriots' passing. Ranks in parentheses.", "x")
     fig.texts[-1].set_text(f"Source: nflverse play-by-play, 2026 weeks 1-{THRU}. Snaps with win probability 10-90%. Dropbacks include sacks and scrambles; {nmin}-{nmax} per dot.")
     fig.savefig(OUT / PNG)
     plt.close(fig)
@@ -235,25 +235,30 @@ def main():
     sw, sf = swing, swing_f
     md = f"""# Bills at Patriots: Buffalo {p_win:.0%} in a rematch of its only loss
 
-**New England is the only team to beat the Bills this season: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
-Since its Week 7 bye, Buffalo's pass defense has been the best in the NFL on competitive snaps. New England's passing peaked right after that win, then cooled.
-And Drake Maye was hurt early in Week 10 and didn't play in Week 12; he hasn't been put on injured reserve, but whether he plays won't be known until about
-90 minutes before kickoff. Our model gives the Bills a {p_win:.0%} chance to win, and makes two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).**
+**Our model gives the Bills a {p_win:.0%} chance to win at New England on Sunday, in a rematch of their only loss: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.**
+
+What decides it: Buffalo's pass defense against New England's passing game. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
+New England's passing peaked right after that Week 4 win, then cooled.
+
+The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, but whether he plays won't be known until about
+90 minutes before kickoff.
+
+We also make two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).
 
 *Bills ({b_rec[0]}-{b_rec[1]}) at Patriots ({n_rec[0]}-{n_rec[1]}), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week {THRU}.*
 
 ![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled]({PNG})
 
-## The two stretches that matter
+## What decides Sunday: Buffalo's pass defense vs. New England's passing
 
 We measure each play by how much it changed a team's expected points, based on down, distance and field position. Average it over a team's dropbacks (passes,
 sacks and scrambles) and you get points per dropback. Above zero means the passing game added points. Here we count only competitive snaps, when
 neither team's chance of winning was below 10%, so blowouts don't skew it.
 
-- **The Bills' pass defense** allowed {st3['f_1']['bpd']:+.2f} a dropback in Weeks 1-4 ({ordn(st3['f_1']['bpd_rk'])} in the NFL). It got worse in the two games right after the loss to New England
-  ({st3['f_5']['bpd']:+.2f}, {ordn(st3['f_5']['bpd_rk'])}). Since the Week 7 bye it has allowed {st3['f_8']['bpd']:+.2f}, {ordn(st3['f_8']['bpd_rk'])} in the league, on {st3['f_8']['bpd_n']} dropbacks.
-- **The Patriots' passing game** gained {st3['f_1']['npo']:+.2f} a dropback in Weeks 1-4 ({ordn(st3['f_1']['npo_rk'])}), then {st3['f_5']['npo']:+.2f} in Weeks 5-7 ({ordn(st3['f_5']['npo_rk'])} in the NFL),
-  then {('about zero' if abs(st3['f_8']['npo']) < 0.005 else format(st3['f_8']['npo'], '+.2f'))} in Weeks 8-12 ({ordn(st3['f_8']['npo_rk'])}). In the Week 4 win it gained {w4_ne_pass:+.2f} a dropback, every snap counted.
+- **The Bills' pass defense** was {ordn(st3['f_1']['bpd_rk'])} in the NFL in Weeks 1-4 ({st3['f_1']['bpd']:+.2f} allowed a dropback). It fell to {ordn(st3['f_5']['bpd_rk'])} in the two games right after the loss to New England
+  ({st3['f_5']['bpd']:+.2f}). Since the Week 7 bye it has been {ordn(st3['f_8']['bpd_rk'])} in the league ({st3['f_8']['bpd']:+.2f}, on {st3['f_8']['bpd_n']} dropbacks).
+- **The Patriots' passing game** was {ordn(st3['f_1']['npo_rk'])} in Weeks 1-4 ({st3['f_1']['npo']:+.2f} a dropback), jumped to {ordn(st3['f_5']['npo_rk'])} in the NFL in Weeks 5-7 ({st3['f_5']['npo']:+.2f}),
+  then fell to {ordn(st3['f_8']['npo_rk'])} in Weeks 8-12 ({('about zero' if abs(st3['f_8']['npo']) < 0.005 else format(st3['f_8']['npo'], '+.2f'))}). In the Week 4 win over Buffalo it gained {w4_ne_pass:+.2f} a dropback, every snap counted.
 - **Maye's status:** with Maye at quarterback this season, New England's passing has gained {ne_maye[1]:+.2f} a dropback ({ne_maye[0]} dropbacks). Without him, {ne_other[1]:+.2f}
   ({ne_other[0]} dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went {dv_start[1]:+.2f}). Maye ranks {ordn(maye_rk)} of {n_qb} quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
 
@@ -266,22 +271,22 @@ a little better than each team's last four games did, in both seasons.
 {ledger_status}
 
 **1. Bills win, {p_win:.0%}.** Our scoring model projects points from each offense's points per drive and each defense's points allowed per drive,
-blended with last season's, plus home field. It has Buffalo {pb:.1f}, New England {pn:.1f}. To turn that into a win chance, we replay how far real games have
-landed from its projections. Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), it missed a team's score by {miss_model:.1f} points on average,
+blended with last season's, plus home field. It has Buffalo {pb:.1f}, New England {pn:.1f}. To turn that into a win chance, we look at how far real scores have
+landed from its projections in past games. Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), it missed a team's score by {miss_model:.1f} points on average,
 against {miss_lg:.1f} for guessing the league average, and the team it favored won {fav_right:.0%} of {n_games} games. It doesn't know who plays quarterback.
 
-**2. The Bills' passing game helps more than it hurts, {p_bp:.0%}.** That means Buffalo's average points per dropback on Sunday, every snap counted, is above zero.
+**2. The Bills' passing game helps more than it hurts, {p_bp:.0%}.** That means Buffalo's average points per dropback on Sunday, counting every snap, blowout or not, is above zero.
 It has been in {vals['bills_pos'][0]} of the Bills' {vals['bills_pos'][1]} games, and New England's defense has allowed it in {vals['ne_allowed_pos'][0]} of {vals['ne_allowed_pos'][1]}.
 The call weighs Buffalo's passing this season ({bo:+.2f} a dropback) against New England's pass defense ({nd:+.2f} allowed).
 
 **3. The Patriots' passing game helps more than it hurts, {p_np:.0%}, whoever plays quarterback.** The same model, with New England's passing ({no:+.2f}) against
 Buffalo's pass defense ({bd:+.2f} allowed). New England's passing has been above zero in {ne_pos[0]} of {ne_pos[1]} games, and Buffalo's defense has allowed that in
 {buf_allowed[0]} of {buf_allowed[1]}. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the backups' {ne_other[0]} it would say
-{p_np_backups:.0%}, but DeVito's one start went the other way, so our numbers can't tell how much a backup would change it.
+The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the backups' {ne_other[0]} dropbacks it would say
+{p_np_backups:.0%}. But in DeVito's one start, New England's passing gained {dv_start[1]:+.2f} a dropback, so our numbers can't tell how much a backup would change this call.
 
-**How good is the passing model?** We built it on 2018-2024 games and tested it on {bt['n']} calls from {bt['n'] // 2} games in 2025 and 2026 that it never saw. Its calls scored
-{bt['brier']:.3f} on our scorecard (0 is perfect), against {bt['brier_base']:.3f} for always guessing the training-years rate of {base:.0%}. When it said 60-70%, as for the
+**How good is the passing model?** We built it on 2018-2024 games and tested it on {bt['n']} calls from {bt['n'] // 2} games in 2025 and 2026 that it never saw. Its calls were
+more accurate than always guessing {base:.0%}, the rate from the years it was built on. When it said 60-70%, as for the
 Bills' call, the passing game helped more than it hurt {band.y.mean():.0%} of the time ({len(band)} calls). When it said 50-60%, as for the Patriots' call, it happened
 {band5.y.mean():.0%} of the time ({len(band5)} calls). It's a modest edge, and we're treating it that way.
 
@@ -295,7 +300,7 @@ Bills' call, the passing game helped more than it hurt {band.y.mean():.0%} of th
 | Run defense, allowed a designed run | {b.run_def:+.2f} ({ordn(int(b.run_def_rk))}) | {n.run_def:+.2f} ({ordn(int(n.run_def_rk))}) | {float(p[p.designed_run].epa.mean()):+.2f} |
 
 Full season through Week {THRU}, every snap counted, ranks out of 32. QB scrambles count as dropbacks, not runs. Buffalo's running game ({ordn(int(b.run_off_rk))}) meets a
-Patriots run defense that ranks {ordn(int(n.run_def_rk))}; New England's running game ({ordn(int(n.run_off_rk))}) has been below average.
+Patriots run defense that ranks {ordn(int(n.run_def_rk))}. New England's running game ({ordn(int(n.run_off_rk))}) has been below average.
 
 ## The weather
 
@@ -325,8 +330,8 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Bills at Patriots, Sunday 4:25 p.m. ET",
         "big": [[f"{p_win:.0%}", "Buffalo's chance to beat the only team that has beaten it, per our model"],
-                [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, competitive snaps only"]],
-        "note": "Drake Maye was hurt in Week 10 and missed Week 12. His status shapes Sunday.",
+                [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, blowout snaps left out"]],
+        "note": "Drake Maye was hurt in Week 10 and missed Week 12. Whether he plays won't be known until about 90 minutes before kickoff.",
     }, indent=1))
     print(md)
 
