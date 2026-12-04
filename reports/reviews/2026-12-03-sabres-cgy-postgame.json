@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "stage": "self",
+   "verdict": "pass",
+   "sha256": "203b90630376ecbc037e19628fdf8d22e7f798582de403990cc975de9dbcf348",
+   "at_utc": "2026-12-04T14:05:07Z",
+   "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03; stale guard; SOG cross-checked with NHL running count plus goals; goalie-game ranking limited to goalies who faced every shot; no reference to the unpublished Flames preview; Calgary's lowest-scoring claim asserted after this game; chart opened."
+  }
+ ],
+ "self": {
+  "verdict": "pass",
+  "sha256": "203b90630376ecbc037e19628fdf8d22e7f798582de403990cc975de9dbcf348",
+  "at_utc": "2026-12-04T14:05:07Z",
+  "notes": "All numbers from the generator and pinned; AS_OF 2026-12-03; stale guard; SOG cross-checked with NHL running count plus goals; goalie-game ranking limited to goalies who faced every shot; no reference to the unpublished Flames preview; Calgary's lowest-scoring claim asserted after this game; chart opened."
+ }
+}

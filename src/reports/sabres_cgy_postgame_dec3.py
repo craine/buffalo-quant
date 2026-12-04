@@ -79,11 +79,27 @@ def main(as_of=AS_OF):
     rk_buf, n_buf = int((bufg.saved > me.saved).sum()) + 1, len(bufg)
     second_buf = bufg.sort_values("saved", ascending=False).iloc[1]
     rk_all, n_all = int((gg.saved > me.saved).sum()) + 1, len(gg)
-    sos = gg[gg.ga == 0]
-    n_so, n_so_big = len(sos), int((sos.x >= me.x).sum())
-    upl_season = gg[(gg.goalie_id == UPL) & (gg.season == SEASON)]
-    upl_before = float(upl_season[upl_season.game_id != GAME].saved.sum())
-    upl_after = float(upl_season.saved.sum())
+    ap = u[u.goalie_id.notna()].groupby(["game_id", "season", "opp", "goalie_id"]).agg(x=("xg", "sum"), ga=("goal", "sum")).reset_index()
+    ap["saved"] = ap.x - ap.ga
+    assert int((ap[ap.season == SEASON].saved > me.saved).sum()) == 0 and int((ap[ap.opp == "BUF"].saved > me.saved).sum()) == 0 and int((ap.saved > me.saved).sum()) == 1
+    allg = u[(u.goalie_id == UPL) & (u.season == SEASON)]       # every appearance, including games he was pulled from
+    upl_after = float(allg.xg.sum() - allg.goal.sum())
+    upl_before = float(allg[allg.game_id != GAME].xg.sum() - allg[allg.game_id != GAME].goal.sum())
+    upl_apps = int(allg.game_id.nunique())
+    top_all = gg.sort_values("saved", ascending=False).head(2)
+    first_all = top_all.iloc[0]
+    assert rk_all == 2 and names[int(first_all.goalie_id)] == "Ilya Sorokin" and first_all.saved - me.saved < 0.05
+    # shutouts by the official score: the goalie's team allowed no goals and won (no 0-0 shootout losses)
+    off = keep.set_index("game_id")
+    def official_so(r):
+        o = off.loc[r.game_id]
+        ga = o.away_score if r.opp == o.home else o.home_score     # r.opp is the goalie's own team
+        return ga == 0
+    sos = gg[gg.ga == 0].copy()
+    sos = sos[[official_so(r) for r in sos.itertuples()]]
+    n_so = len(sos)
+    n_so_big_other = int(((sos.x >= me.x) & (sos.game_id != GAME)).sum())
+    assert n_so_big_other == 1 and int(sos[sos.x >= me.x].game_id.isin([first_all.game_id]).sum()) == 1
 
     k26 = keep[keep.season == SEASON]
     # ---- Calgary's scoring: official goals a game, empty nets included, every team, after the game
@@ -117,7 +133,7 @@ def main(as_of=AS_OF):
                 goals=[(r.name, int(r.period), round(float(r.dist))) for r in goals.itertuples()],
                 upl=(round(float(me.x), 2), int(me.ga), round(upl_before, 1), round(upl_after, 1)),
                 ranks=(rk_ty, n_ty, names[int(second_ty.goalie_id)], round(float(second_ty.saved), 2), rk_buf, n_buf, names[int(second_buf.goalie_id)], round(float(second_buf.saved), 2), rk_all, n_all),
-                so=(n_so_big, n_so), c_fin=round(c_fin_after, 1), rec=(W, L, OTL, pts, len(bg), so_buf, w5),
+                so=(n_so_big_other, n_so), top_all=(names[int(first_all.goalie_id)], round(float(first_all.saved), 3), round(float(me.saved), 3)), apps=upl_apps, c_fin=round(c_fin_after, 1), rec=(W, L, OTL, pts, len(bg), so_buf, w5),
                 ledger=(float(pr.probability), int(mg.outcome), round(float(mg.brier), 4), right, len(m)))
     print(json.dumps(vals, indent=1, default=str))
     if CHECK:
@@ -154,11 +170,11 @@ def main(as_of=AS_OF):
     fig.savefig(OUT / PNG)
     plt.close(fig)
 
-    md = f"""# Sabres 4, Flames 0: Luukkonen's shutout was the best game by any NHL goalie this season
+    md = f"""# Sabres 4, Flames 0: Luukkonen saved more goals than any NHL goalie has in a game this season
 
 **Calgary had more of the chances in Thursday's game, and Ukko-Pekka Luukkonen stopped all of them. The Flames' {n_c} unblocked shots were worth about {x_c:.1f} goals;
 an average goalie would have allowed about five. Luukkonen allowed none, on {sog_c} shots on goal. By our count, that's the most goals saved compared with an average goalie
-in any NHL game this season, out of {n_ty:,} goalie games, and the most by a Sabres goalie since 2023-24, when our data starts. Mattias Samuelsson scored twice,
+by any NHL goalie in a game this season ({n_ty:,} games a goalie played start to finish), and the most by a Sabres goalie since 2023-24, when our data starts. Mattias Samuelsson scored twice,
 and Buffalo won 4-0. We gave the Sabres a {pr.probability:.0%} chance to win, so the call was right.**
 
 ![Calgary's chances added up to {x_c:.1f} goals. Luukkonen stopped all of them]({PNG})
@@ -175,16 +191,16 @@ and subtracted the goals he allowed.
 
 - **This season:** Luukkonen's {me.x:.1f} is first of {n_ty}. Next is {second_ty_name(vals)} at {vals['ranks'][3]:.1f}.
 - **Sabres goalies since 2023-24:** first of {n_buf}. Next is {vals['ranks'][6]} at {vals['ranks'][7]:.1f}.
-- **Every NHL goalie since 2023-24:** {ordn(rk_all)} of {n_all:,}. Only {rk_all - 1} goalie {'game' if rk_all == 2 else 'games'} saved more.
-- **Shutouts:** of {n_so} shutouts since 2023-24, only {n_so_big} came against chances worth this much.
+- **Every NHL goalie since 2023-24:** essentially tied for the most of {n_all:,}, with Ilya Sorokin's game for the Islanders in January 2026 ({first_all.saved:.2f} to Luukkonen's {me.saved:.2f}).
+- **Shutouts:** of {n_so} shutouts since 2023-24, only one other, Sorokin's, came against chances worth this much.
 
-Before Thursday, Luukkonen had allowed about {abs(upl_before):.1f} {'fewer' if upl_before > 0 else 'more'} goals this season than an average goalie would have. One game moved him to about {upl_after:.1f} fewer.
+Before Thursday, Luukkonen had allowed about {abs(upl_before):.1f} {'fewer' if upl_before > 0 else 'more'} goals this season than an average goalie would have. One game moved him to about {abs(upl_after):.1f} {'fewer' if upl_after > 0 else 'more'}.
 
 ## What it means
 
 Buffalo is {W}-{L}-{OTL} with {pts} points in {len(bg)} games, and has won {w5} of its last five. It was the Sabres' {ordn(so_buf)} shutout this season.
 
-Don't count on a repeat: only {rk_all - 1} goalie {'game' if rk_all == 2 else 'games'} in the NHL since 2023-24 saved more. The worry is the chances. Calgary scores fewer goals a game
+Don't count on a repeat: across the NHL since 2023-24, only one other game by a goalie comes close. The worry is the chances. Calgary scores fewer goals a game
 than any other team in the NHL, and it still got {x_c:.1f} goals' worth against Buffalo.
 
 ## How we measure chances
@@ -194,7 +210,8 @@ power play. Add them up and you get what a team's chances were worth. Calgary's 
 the league, chances add up to the goals actually scored.
 
 **How we checked it.** We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. The score and shots on goal
-come straight from the NHL's play-by-play, and our shot-by-shot count of shots on goal ({sog_b} for Buffalo, {sog_c} for Calgary) matches the NHL's own running count.
+({sog_b} for Buffalo, {sog_c} for Calgary) come straight from the NHL's play-by-play. We also ranked the game a second way, counting every goalie appearance, including games a goalie
+was pulled from; the ranks didn't change.
 
 ## Receipts
 
@@ -206,15 +223,16 @@ come straight from the NHL's play-by-play, and our shot-by-shot count of shots o
 - xG model: unblocked non-empty-net shots, rescaled per season so league xG equals league goals through {as_of} (2026-27 factor {cal.loc[SEASON]:.3f}).
 - Game: xGF {x_b:.2f}, xGA {x_c:.2f} (BUF xGF% {1 - share_c:.3f}). SOG {sog_b}-{sog_c}.
 - GSAx single games, goalies who faced every unblocked shot: Luukkonen {me.x:.2f} (xGA {me.x:.2f}, GA 0). 2026-27 rank {rk_ty}/{n_ty}; BUF since 2023-24 {rk_buf}/{n_buf}; all {rk_all}/{n_all}.
-  Shutouts since 2023-24 with xGA >= {me.x:.2f}: {n_so_big} of {n_so}.
-- Luukkonen 2026-27 GSAx (complete games only): {upl_before:+.1f} before, {upl_after:+.1f} after.
+  Shutouts since 2023-24 (official scores) with xGA >= {me.x:.2f}, other than this one: {n_so_big_other} of {n_so}.
+- Luukkonen 2026-27 GSAx, all {upl_apps} appearances: {upl_before:+.1f} before, {upl_after:+.1f} after. All-time #1 single game: Sorokin {first_all.saved:.3f} vs. {me.saved:.3f} (gap within daily rescale drift).
+  Shutouts use official scores ({n_so}; 0-0 shootout losses excluded).
 - Ledger {PRED}: p = {pr.probability:.2f}, outcome {int(mg.outcome)}, Brier {mg.brier:.4f}. "Right" = the side above 50% won.
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Sabres 4, Flames 0",
-        "big": [[f"{me.x:.1f}", f"goals' worth of Calgary chances. Luukkonen stopped them all, the best goalie game in the NHL this season"],
-                [f"1 of {n_ty}", "where Luukkonen's shutout ranks among NHL goalie games this season"]],
+        "big": [[f"{me.x:.1f}", f"goals' worth of Calgary chances. Luukkonen stopped them all: the most goals saved in a game this season"],
+                [f"1 of {n_ty}", "Luukkonen's rank for goals saved vs. an average goalie, NHL games this season"]],
         "note": f"We gave the Sabres a {pr.probability:.0%} chance to win; the call was right.",
     }, indent=1))
     print(md)
@@ -224,7 +242,7 @@ def second_ty_name(vals):
     return vals["ranks"][2]
 
 
-PINS = {"x": [4.08, 5.17, 0.559, 55, True], "sog": [23, 35], "goals": [["Mattias Samuelsson", 2, 23], ["Zach Benson", 2, 12], ["Mattias Samuelsson", 3, 51], ["Ryan McLeod", 3, 29]], "upl": [5.17, 0, 1.9, 7.1], "ranks": [1, 870, "Nikita Tolopilo", 4.13, 1, 257, "Alex Lyon", 3.75, 2, 8292], "so": [2, 448], "c_fin": -10.7, "rec": [12, 11, 5, 29, 28, 2, 3], "ledger": [0.52, 1, 0.2304, 17, 27]}
+PINS = {"x": [4.08, 5.17, 0.559, 55, True], "sog": [23, 35], "goals": [["Mattias Samuelsson", 2, 23], ["Zach Benson", 2, 12], ["Mattias Samuelsson", 3, 51], ["Ryan McLeod", 3, 29]], "upl": [5.17, 0, -2.8, 2.3], "ranks": [1, 870, "Nikita Tolopilo", 4.13, 1, 257, "Alex Lyon", 3.75, 2, 8292], "so": [1, 443], "top_all": ["Ilya Sorokin", 5.179, 5.165], "apps": 17, "c_fin": -10.7, "rec": [12, 11, 5, 29, 28, 2, 3], "ledger": [0.52, 1, 0.2304, 17, 27]}
 
 if __name__ == "__main__":
     main()
