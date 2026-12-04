@@ -19,6 +19,9 @@ from src.ledger.ledger import GRADE_COLS, GRADE_CSV, PRED_COLS, PRED_CSV, _read
 SITE = ROOT / "site"
 DOMAIN = "https://buffaloquant.com"
 ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
+    ("sabres-flames-postgame-dec-3", "2026-12-03-sabres-cgy-postgame.md", "2026-12-04", "Sabres &middot; Recap",
+     "Calgary's chances were worth 5.2 goals, and Ukko-Pekka Luukkonen stopped them all: the best game by any NHL goalie this season.",
+     "sabres-cgy-dec3-postgame.png"),
     ("sabres-oilers-postgame-dec-1", "2026-12-01-sabres-edm-postgame.md", "2026-12-03", "Sabres &middot; Recap",
      "Buffalo outshot Edmonton 7-0 in overtime, then lost the shootout. Since 2023-24, the team with more overtime shots on goal has won the shootout about as often as a coin flip.",
      "sabres-edm-dec1-postgame.png"),
