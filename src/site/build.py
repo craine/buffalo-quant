@@ -23,7 +23,7 @@ ARTICLES = [  # newest first: (slug, report file, date, kicker, dek, hero image)
      "Vancouver allows the most goals in the NHL: the most chances, and goalies who add to it. Our model: Sabres 56%.",
      "sabres-van-dec4-allowed.png"),
     ("sabres-flames-postgame-dec-3", "2026-12-03-sabres-cgy-postgame.md", "2026-12-04", "Sabres &middot; Recap",
-     "Calgary's chances were worth 5.2 goals, and Ukko-Pekka Luukkonen stopped them all: the best game by any NHL goalie this season.",
+     "Calgary's chances were worth 5.2 goals, and Ukko-Pekka Luukkonen let none in: the most goals saved vs. an average goalie by any NHL goalie in a game this season.",
      "sabres-cgy-dec3-postgame.png"),
     ("sabres-oilers-postgame-dec-1", "2026-12-01-sabres-edm-postgame.md", "2026-12-03", "Sabres &middot; Recap",
      "Buffalo outshot Edmonton 7-0 in overtime, then lost the shootout. Since 2023-24, the team with more overtime shots on goal has won the shootout about as often as a coin flip.",

@@ -11,7 +11,7 @@ Our model, which counts chances, not goaltending, gives Buffalo a 56% chance to 
 
 ## Our prediction: Sabres 56%, Canucks 44%
 
-**This is our model's number.** It counts once it's logged on the [Ledger](../ledger.html) before puck drop; every logged call is graded after the game, hit or miss.
+**Logged on the [Ledger](../ledger.html) at 2026-12-04 14:18:54 UTC, before puck drop.** It gets graded after the game, hit or miss.
 
 Our model expects about **3.5 goals for Buffalo and 3.1 for Vancouver**, with about a 16% chance the game goes to overtime. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Vancouver's goalies as average.

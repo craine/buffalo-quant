@@ -30,6 +30,14 @@
    "at_utc": "2026-12-04T14:11:33Z",
    "notes": "Final check PASS: San Jose per-game wording, 123 of 131 with 8 empty-net goals (two ways), two-biggest-weaknesses, carry-over, back-to-back, chart label, logger (0.5631, inputs) all verified; generator reproduces byte for byte.",
    "report": "2026-12-04-sabres-van-pregame-final.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "da6abfe34030ac52fa1bf9be0dbf2e8847cf893c2847aad71e5bff41b96a11e3",
+   "at_utc": "2026-12-04T14:22:55Z",
+   "notes": "Final check PASS (report attached). After logging P0030, the templated Ledger line switched to 'Logged ... at 2026-12-04 14:18:54 UTC'; diff confirmed that is the only change.",
+   "report": "2026-12-04-sabres-van-pregame-final.md"
   }
  ],
  "self": {
@@ -54,9 +62,9 @@
  },
  "final": {
   "verdict": "pass",
-  "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
-  "at_utc": "2026-12-04T14:11:33Z",
-  "notes": "Final check PASS: San Jose per-game wording, 123 of 131 with 8 empty-net goals (two ways), two-biggest-weaknesses, carry-over, back-to-back, chart label, logger (0.5631, inputs) all verified; generator reproduces byte for byte.",
+  "sha256": "da6abfe34030ac52fa1bf9be0dbf2e8847cf893c2847aad71e5bff41b96a11e3",
+  "at_utc": "2026-12-04T14:22:55Z",
+  "notes": "Final check PASS (report attached). After logging P0030, the templated Ledger line switched to 'Logged ... at 2026-12-04 14:18:54 UTC'; diff confirmed that is the only change.",
   "report": "2026-12-04-sabres-van-pregame-final.md"
  }
 }
