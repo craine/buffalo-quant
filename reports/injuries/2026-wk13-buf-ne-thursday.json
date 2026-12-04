@@ -1,0 +1,108 @@
+{
+ "note": "Official Week 13 injury report, Bills at Patriots, as published on patriots.com ('Week 13 Injury Report: Patriots vs. Bills'), read 2026-12-04 ~10:20 ET. Latest update Thursday, Dec. 3 (posted 5:39 PM); no Friday report or game statuses yet.",
+ "source": "https://www.patriots.com/news/week-13-injury-report-patriots-vs-bills",
+ "latest_update": "2026-12-03",
+ "game_statuses_posted": false,
+ "NE": {
+  "did_not_participate_wed_thu": [
+   [
+    "DT",
+    "Christian Barmore",
+    "Knee"
+   ],
+   [
+    "LB",
+    "Christian Elliss",
+    "Foot"
+   ],
+   [
+    "QB",
+    "Drake Maye",
+    "Fibula"
+   ]
+  ],
+  "limited_thu": [
+   [
+    "T",
+    "Will Campbell",
+    "Ankle",
+    "DNP Wed"
+   ],
+   [
+    "CB",
+    "Carlton Davis III",
+    "Knee",
+    "DNP Wed"
+   ],
+   [
+    "C",
+    "Jared Wilson",
+    "Elbow",
+    "new Thu"
+   ],
+   [
+    "WR",
+    "Romeo Doubs",
+    "Shoulder",
+    ""
+   ],
+   [
+    "FB",
+    "Reggie Gilliam",
+    "Knee",
+    ""
+   ],
+   [
+    "WR",
+    "Mack Hollins",
+    "Ankle",
+    ""
+   ],
+   [
+    "T",
+    "Morgan Moses",
+    "Foot",
+    ""
+   ],
+   [
+    "G",
+    "Alijah Vera-Tucker",
+    "Hamstring",
+    ""
+   ]
+  ]
+ },
+ "BUF": {
+  "did_not_participate_thu": [
+   [
+    "RB",
+    "James Cook III",
+    "Illness"
+   ]
+  ],
+  "limited": [
+   [
+    "CB",
+    "Christian Benford",
+    "Groin"
+   ],
+   [
+    "DL",
+    "T.J. Sanders",
+    "Shoulder"
+   ]
+  ],
+  "full": [
+   [
+    "TE",
+    "Dalton Kincaid",
+    "Thumb/Ankle"
+   ],
+   [
+    "G",
+    "O'Cyrus Torrence",
+    "Ankle"
+   ]
+  ]
+ }
+}

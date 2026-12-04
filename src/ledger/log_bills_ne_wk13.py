@@ -1,7 +1,8 @@
 """Log the Bills-at-Patriots calls (Sunday, Dec. 6, 2026, 4:25 p.m. ET) before kickoff. Run once, on Charlie's go-ahead.
 
-- Bills win: points model (points-win-v0.1), ratings from games through 2026 week 12, New England at home.
-- The Bills' passing game helps more than it hurts, and the Patriots' passing game helps more than it hurts: pass-game-v0.1
+- Bills win: points model (points-win-v0.1), ratings from games through 2026 week 12, New England at home, adjusted for New England
+  starting a backup QB (Drake Maye, fibula) with the measured 2019-2025 backup-QB effect.
+- The Bills' passing game helps more than it hurts: pass-game-v0.1
   (src/ledger/pass_game_model.py), season-to-date dropback EPA for the offense and the defense through week 12.
 """
 from datetime import datetime, timezone
@@ -22,7 +23,9 @@ def drives_complete():
     assert all(int(dw.get(w, 0)) == int(n) for w, n in sw.items()), "clean_drives is stale: run make clean"
 
 
-def win_call():
+def win_call(ne_backup_qb=True):
+    """Bills' win chance. With `ne_backup_qb`, New England starts someone other than its main QB (Maye): its projection drops by
+    qb_effect()['team'] points and Buffalo's rises by qb_effect()['opp'] (2019-2025 games, src/metrics/nfl_playoffs.py)."""
     drives_complete()
     coef, res, te, summ = pm.backtest(test={2024: 99, 2025: 99, 2026: THRU})
     g = pm._drives()
@@ -30,6 +33,10 @@ def win_call():
     rb, _, _ = pm.raw_prediction(o, d, lg, pace, lp, "BUF", "NE")
     rn, _, _ = pm.raw_prediction(o, d, lg, pace, lp, "NE", "BUF")
     pb, pn = pm.predict(coef, rb, 0), pm.predict(coef, rn, 1)       # New England at home
+    if ne_backup_qb:
+        from src.metrics.nfl_playoffs import qb_effect
+        e = qb_effect()
+        pn, pb = pn + e["team"], pb + e["opp"]
     _, pairs = pm.paired_misses()
     return 1 - pm.win_chance(pn, pb, pairs), pb, pn
 
@@ -37,16 +44,13 @@ def win_call():
 def main():
     p_win, pb, pn = win_call()
     p_bp, bo, nd = pg.call("BUF", "NE", thru=THRU)[:3]
-    p_np, no, bd = pg.call("NE", "BUF", thru=THRU)[:3]
-    assert (round(p_win, 2), round(p_bp, 2), round(p_np, 2)) == (0.60, 0.66, 0.59)
+    assert (round(p_win, 2), round(p_bp, 2)) == (0.70, 0.66)
     data = f"data through 2026 week {THRU}; story: Bills at Patriots preview"
     for subject, claim, metric, t, p, ver, note in [
         ("BUF win", "Bills beat the Patriots in Foxborough (any result; a tie counts as a miss)", "BUF_win", "win", p_win, "points-win-v0.1",
-         f"projections BUF {pb:.1f}, NE {pn:.1f}; paired training misses"),
+         f"projections BUF {pb:.1f}, NE {pn:.1f} with a backup QB starting for NE (qb_effect); paired training misses"),
         ("Bills passing game", "The Bills' passing game helps more than it hurts (average EPA per dropback above zero, every snap counted; dropbacks include sacks and QB scrambles; spikes, two-point tries and penalty no-plays don't count)",
          "BUF_pass_epa_pos", "0", p_bp, pg.VERSION, f"BUF offense {bo:+.3f}/dropback, NE defense allows {nd:+.3f}"),
-        ("Patriots passing game", "The Patriots' passing game helps more than it hurts (average EPA per dropback above zero, every snap counted; dropbacks include sacks and QB scrambles; spikes, two-point tries and penalty no-plays don't count)",
-         "NE_pass_epa_pos", "0", p_np, pg.VERSION, f"NE offense {no:+.3f}/dropback, BUF defense allows {bd:+.3f}"),
     ]:
         pid = add_prediction(game_id=GAME, subject=subject, claim_text=claim, metric=metric, threshold=t,
                              probability=round(float(p), 2), model_version=ver, sport="NFL", kickoff=KICKOFF, season="2026", week="13",

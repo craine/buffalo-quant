@@ -92,3 +92,22 @@ def grade(game_id, offense):
     assert len(d) > 0, f"no dropbacks for {offense} in {game_id}"
     v = float(d.epa.mean())
     return int(v > 0), v, len(d)
+
+
+def backup_term_test():
+    """Does a 'backup QB starting' flag improve the model? Train 2019-2024 (week 4 on) with and without the flag; score 2025.
+    Backup = the offense's starter isn't its main QB so far that season (src/metrics/nfl_playoffs._qb_games)."""
+    from src.metrics.nfl_playoffs import _qb_games
+    g = games(dropbacks())
+    q = _qb_games()[["game_id", "team", "backup"]].rename(columns={"team": "posteam"})
+    g = g.merge(q, on=["game_id", "posteam"], how="inner")
+    g["b"] = g.backup.astype(int)
+    tr, te = g[g.season.between(2019, 2024) & (g.week >= 4)], g[(g.season == 2025) & (g.week >= 4)]
+    out = {}
+    for name, cols in (("without", ["off_td", "def_td"]), ("with", ["off_td", "def_td", "b"])):
+        m = LogisticRegression().fit(tr[cols].values, tr.y.values)
+        err = (m.predict_proba(te[cols].values)[:, 1] - te.y.values) ** 2
+        out[name] = float(err.mean())
+        out[name + "_backup_games"] = float(err[te.b.values == 1].mean())
+    out.update(n=len(te), n_backup=int(te.b.sum()))
+    return out

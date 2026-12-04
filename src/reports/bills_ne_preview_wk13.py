@@ -21,12 +21,14 @@ from src.ledger import pass_game_model as pg
 from src.ledger import points_model as pm
 from src.ledger.log_bills_ne_wk13 import GAME, THRU, win_call
 from src.reports.defense_baseline import BLUE, GRAY, INK, MUTED, RED
+from src.metrics.nfl_playoffs import qb_effect
 from src.reports.wk11_postgame import finish, ordn
 
 OUT = ROOT / "reports"
 SLUG = "2026-wk13-ne-preview"
 PNG = "bills-ne-wk13-preview.png"
 FORECAST = OUT / "weather" / "2026-12-06-foxborough-nws-2026-12-04T0913Z.json"
+INJURIES = OUT / "injuries" / "2026-wk13-buf-ne-thursday.json"
 NE_NAVY = "#002244"
 MAYE, ALLEN = "00-0039851", "00-0034857"
 CHECK = True   # asserts pin every published number; set False only to explore
@@ -134,7 +136,18 @@ def main():
     maye_e, maye_l = float(dm[dm.week <= 4].epa.mean()), float(dm[dm.week >= 5].epa.mean())
 
     # ---- the calls
-    p_win, pb, pn = win_call()
+    p_win, pb, pn = win_call()                       # DeVito starting: backup-QB adjustment on
+    p_win0, pb0, pn0 = win_call(ne_backup_qb=False)  # same model if Maye played
+    qe = qb_effect()
+    inj = json.loads(INJURIES.read_text())
+    assert inj["latest_update"] == "2026-12-03" and not inj["game_statuses_posted"]
+    ne_dnp = inj["NE"]["did_not_participate_wed_thu"]
+    ne_lim = inj["NE"]["limited_thu"]
+    bt_qb = pg.backup_term_test()
+    assert bt_qb["with"] >= bt_qb["without"] - 0.0005 and bt_qb["with_backup_games"] >= bt_qb["without_backup_games"] - 0.0005   # no gain from the flag
+    sn = query("""SELECT player, AVG(offense_pct) o, AVG(defense_pct) d, COUNT(DISTINCT week) g FROM raw_snap_counts
+                   WHERE season = 2026 AND team = 'NE' AND game_type = 'REG' AND week <= 12 GROUP BY player""").set_index("player")
+    snap = {nm: round(100 * float(max(sn.loc[nm, "o"], sn.loc[nm, "d"]))) for nm in ("Christian Elliss", "Christian Barmore", "Will Campbell", "Morgan Moses", "Jared Wilson")}
     p_bp, bo, nd, m, base, g = pg.call("BUF", "NE", thru=THRU)
     p_np, no, bd = pg.call("NE", "BUF", thru=THRU)[:3]
     bt = pg.backtest(g, m, base)
@@ -163,10 +176,10 @@ def main():
     assert (len(bpos), len(nneg)) == (11, 11)
 
     led = pd.read_csv(ROOT / "ledger" / "predictions.csv")
-    lp = led[(led.game_id == GAME) & led.metric.isin(["BUF_win", "BUF_pass_epa_pos", "NE_pass_epa_pos"])]     # P0028 shares this game id
+    lp = led[(led.game_id == GAME) & led.metric.isin(["BUF_win", "BUF_pass_epa_pos"])]     # P0028 shares this game id
     if len(lp):
         lt = pd.Timestamp(lp.created_at_utc.min()).tz_convert("America/New_York")
-        ledger_status = (f"All three were logged on the [Ledger](../ledger.html) {lt.strftime('%A')} at {lt.strftime('%-I:%M %p').replace('AM', 'a.m.').replace('PM', 'p.m.')} Eastern,"
+        ledger_status = (f"Both were logged on the [Ledger](../ledger.html) {lt.strftime('%A')} at {lt.strftime('%-I:%M %p').replace('AM', 'a.m.').replace('PM', 'p.m.')} Eastern,"
                          " before kickoff. We'll grade them Monday, hit or miss.")
     else:
         ledger_status = ("These are our models' numbers. They count once they're logged on the [Ledger](../ledger.html) before kickoff; "
@@ -192,6 +205,7 @@ def main():
                 band5=(len(band5), round(float(band5.p.mean()), 3), round(float(band5.y.mean()), 3)),
                 st3={k: {kk: (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in st3.items()},
                 np_range=(round(p_np_maye, 3), round(p_np_backups, 3), dv_start[0], rnd(dv_start[1])), brier_5050=round(brier_5050, 4), brier_win=round(brier_win, 4), qb=(maye_rk, allen_rk, n_qb, rnd(maye_e), rnd(maye_l)),
+                snap=snap, bt_qb={k: (round(v, 4) if isinstance(v, float) else v) for k, v in bt_qb.items()}, win0=(round(p_win0, 3), round(float(pb0), 1), round(float(pn0), 1)), qe=(round(qe['team'], 2), round(qe['team_se'], 2), round(qe['opp'], 2), qe['n_backup']),
                 win=(round(p_win, 3), round(float(pb), 1), round(float(pn), 1), round(miss_model, 2), round(miss_lg, 2), round(fav_right, 3), n_games),
                 pass_calls=(round(p_bp, 3), round(p_np, 3), rnd(bo), rnd(nd), rnd(no), rnd(bd)),
                 pg_bt=(bt["n"], round(bt["brier"], 4), round(bt["brier_base"], 4), len(band), round(float(band.p.mean()), 3), round(float(band.y.mean()), 3), round(base, 3)),
@@ -233,17 +247,19 @@ def main():
     plt.close(fig)
 
     sw, sf = swing, swing_f
-    md = f"""# Bills at Patriots: Buffalo {p_win:.0%} in a rematch of its only loss
+    md = f"""# Bills at Patriots: Buffalo {p_win:.0%} with Drake Maye out
 
-**Our model gives the Bills a {p_win:.0%} chance to win at New England on Sunday, in a rematch of their only loss: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.**
+**Our model gives the Bills a {p_win:.0%} chance to win at New England on Sunday, in a rematch of their only loss: 29-26 in Orchard Park in Week 4, on a 23-yard Drake Maye touchdown pass with 1:55 left.
+Maye isn't expected to play this time. He has a broken fibula, hasn't practiced this week, and Tommy DeVito has been working as the starter.**
 
-What decides it: Buffalo's pass defense against New England's passing game. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
-New England's passing peaked right after that Week 4 win, then cooled.
+Maye's absence is worth about 10 points of win chance to Buffalo: with him, the same model would say {p_win0:.0%}. And he isn't the Patriots' only injury. Linebacker Christian Elliss,
+who plays {snap['Christian Elliss']}% of their defensive snaps, and defensive tackle Christian Barmore ({snap['Christian Barmore']}%) missed both practices this week. Eight more players were limited Thursday,
+including tackles Will Campbell ({snap['Will Campbell']}% of offensive snaps) and Morgan Moses ({snap['Morgan Moses']}%) and center Jared Wilson ({snap['Jared Wilson']}%). Our model doesn't count any of those, so if anything,
+{p_win:.0%} understates Buffalo's chances.
 
-The big unknown is Maye. He was hurt early in Week 10 and didn't play in Week 12. He hasn't been put on injured reserve, and our data can't tell whether he'll play: the final word on who's
-active comes about 90 minutes before kickoff.
+What decides it: Buffalo's pass defense against a backup quarterback. Since Buffalo's Week 7 bye, its pass defense has been the best in the NFL on competitive snaps.
 
-We also make two more calls: the Bills' passing game helps more than it hurts ({p_bp:.0%}), and so does the Patriots' ({p_np:.0%}).
+We also call that the Bills' passing game helps more than it hurts ({p_bp:.0%}).
 
 *Bills ({b_rec[0]}-{b_rec[1]}) at Patriots ({n_rec[0]}-{n_rec[1]}), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week {THRU}.*
 
@@ -259,8 +275,9 @@ neither team's chance of winning was below 10%, so blowouts don't skew it.
   ({st3['f_5']['bpd']:+.2f}). Since the Week 7 bye it has been {ordn(st3['f_8']['bpd_rk'])} in the league ({st3['f_8']['bpd']:+.2f}, on {st3['f_8']['bpd_n']} dropbacks).
 - **The Patriots' passing game** was {ordn(st3['f_1']['npo_rk'])} in Weeks 1-4 ({st3['f_1']['npo']:+.2f} a dropback), jumped to {ordn(st3['f_5']['npo_rk'])} in the NFL in Weeks 5-7 ({st3['f_5']['npo']:+.2f}),
   then fell to {ordn(st3['f_8']['npo_rk'])} in Weeks 8-12 ({('about zero' if abs(st3['f_8']['npo']) < 0.005 else format(st3['f_8']['npo'], '+.2f'))}). In the Week 4 win over Buffalo it gained {w4_ne_pass:+.2f} a dropback, every snap counted.
-- **Maye's status:** with Maye at quarterback this season, New England's passing has gained {ne_maye[1]:+.2f} a dropback ({ne_maye[0]} dropbacks). Without him, {ne_other[1]:+.2f}
-  ({ne_other[0]} dropbacks, too few to judge; Tommy DeVito's only start, in Week 12, went {dv_start[1]:+.2f}). Maye ranks {ordn(maye_rk)} of {n_qb} quarterbacks with 200+ dropbacks, one spot behind Josh Allen.
+- **Without Maye:** New England's passing has gained {ne_maye[1]:+.2f} a dropback with Maye this season ({ne_maye[0]} dropbacks) and {ne_other[1]:+.2f} without him
+  ({ne_other[0]} dropbacks, too few to judge on their own; DeVito's only start, in Week 12, went {dv_start[1]:+.2f}). That's why we lean on the history of backup quarterbacks below,
+  not on DeVito's 66 dropbacks.
 
 We picked the Week 8 break after looking at the numbers, and stretches of two to five games (small samples: {nmin} to {nmax} dropbacks) swing a lot by chance. So the calls below don't use them:
 they use full-season numbers. We checked that choice: on {l4['n']} calls from {l4['games']} games in 2025 and 2026 (from Week {l4['min_week']} on), season-long numbers predicted
@@ -271,24 +288,34 @@ a little better than each team's last four games did, in both seasons.
 {ledger_status}
 
 **1. Bills win, {p_win:.0%}.** Our scoring model projects points from each offense's points per drive and each defense's points allowed per drive,
-blended with last season's, plus home field. It has Buffalo {pb:.1f}, New England {pn:.1f}. To turn that into a win chance, we look at how far real scores have
-landed from its projections in past games. Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), it missed a team's score by {miss_model:.1f} points on average,
-against {miss_lg:.1f} for guessing the league average, and the team it favored won {fav_right:.0%} of {n_games} games. It doesn't know who plays quarterback.
+blended with last season's, plus home field. With Maye, it has Buffalo {pb0:.1f}, New England {pn0:.1f}, and the Bills at {p_win0:.0%}.
+
+Then we account for the quarterback. In every game from 2019 through 2025, we checked whether a team started someone other than its main quarterback that season:
+{qe['n_backup']} games. Those teams scored {abs(qe['team']):.1f} points fewer than the model expected (give or take {qe['team_se']:.1f}), and their opponents scored {qe['opp']:.1f} more.
+Applied to Sunday, that's Buffalo {pb:.1f}, New England {pn:.1f}. To turn that into a win chance, we look at how far real scores have landed from the model's projections in past games.
+Tested on seasons it never saw (2024, 2025 and 2026 so far, from Week 2 on), the model missed a team's score by {miss_model:.1f} points on average,
+against {miss_lg:.1f} for guessing the league average, and the team it favored won {fav_right:.0%} of {n_games} games.
 
 **2. The Bills' passing game helps more than it hurts, {p_bp:.0%}.** That means Buffalo's average points per dropback on Sunday, counting every snap, blowout or not, is above zero.
 It has been in {vals['bills_pos'][0]} of the Bills' {vals['bills_pos'][1]} games, and New England's defense has allowed it in {vals['ne_allowed_pos'][0]} of {vals['ne_allowed_pos'][1]}.
-The call weighs Buffalo's passing this season ({bo:+.2f} a dropback) against New England's pass defense ({nd:+.2f} allowed).
+The call weighs Buffalo's passing this season ({bo:+.2f} a dropback) against New England's pass defense ({nd:+.2f} allowed). It doesn't count the Patriots' defensive injuries.
 
-**3. The Patriots' passing game helps more than it hurts, {p_np:.0%}, whoever plays quarterback.** The same model, with New England's passing ({no:+.2f}) against
-Buffalo's pass defense ({bd:+.2f} allowed). New England's passing has been above zero in {ne_pos[0]} of {ne_pos[1]} games, and Buffalo's defense has allowed that in
-{buf_allowed[0]} of {buf_allowed[1]}. It's lower than the Bills' call for two reasons of about equal size: Buffalo passes better, and Buffalo defends the pass better.
-The model works from New England's full season, mostly Maye's dropbacks. On Maye's dropbacks alone it would say {p_np_maye:.0%}; on the other {ne_other[0]} dropbacks it would say
-{p_np_backups:.0%}. But in DeVito's one start, New England's passing gained {dv_start[1]:+.2f} a dropback, so our numbers can't tell how much a backup would change this call.
+**Why no call on the Patriots' passing?** We tested adding a "backup quarterback starting" term to the passing model. On {bt_qb['n']} calls from 2025 it predicted no better than leaving
+it out, including the {bt_qb['n_backup']} where a backup started. We won't log a number we can't stand behind.
 
 **How good is the passing model?** We built it on 2018-2024 games and tested it on {bt['n']} calls from {bt['n'] // 2} games in 2025 and 2026 that it never saw. Its calls were
 more accurate than always guessing {base:.0%}, the rate from the years it was built on. When it said 60-70%, as for the
-Bills' call, the passing game helped more than it hurt {band.y.mean():.0%} of the time ({len(band)} calls). When it said 50-60%, as for the Patriots' call, it happened
-{band5.y.mean():.0%} of the time ({len(band5)} calls). It's a modest edge, and we're treating it that way.
+Bills' call, the passing game helped more than it hurt {band.y.mean():.0%} of the time ({len(band)} calls). It's a modest edge, and we're treating it that way.
+
+## Who's hurt
+
+From the official injury report through Thursday (game statuses come out Friday):
+
+- **Patriots, missed Wednesday and Thursday practice:** {", ".join(f"{x[0]} {x[1]} ({x[2].lower()})" for x in ne_dnp)}.
+- **Patriots, limited Thursday:** {", ".join(f"{x[0]} {x[1]} ({x[2].lower()})" for x in ne_lim)}.
+- **Bills:** {", ".join(f"{x[0]} {x[1]} ({x[2].lower()})" for x in inj["BUF"]["did_not_participate_thu"])} missed Thursday; {", ".join(f"{x[0]} {x[1]} ({x[2].lower()})" for x in inj["BUF"]["limited"])} were limited.
+
+Our win call accounts only for the quarterback. We don't yet have a tested way to put a number on other injuries, so the rest of this list isn't in it.
 
 ## The rest of the matchup
 
@@ -314,8 +341,11 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
 - Full season, WP 10-90%: BUF pass off {vals['filt'][0]:+.3f} ({vals['filt'][8]}), pass def {vals['filt'][1]:+.3f} ({vals['filt'][9]}), run off {vals['filt'][2]:+.3f} ({vals['filt'][10]}),
   run def {vals['filt'][3]:+.3f} ({vals['filt'][11]}); NE pass off {vals['filt'][4]:+.3f} ({vals['filt'][12]}), pass def {vals['filt'][5]:+.3f} ({vals['filt'][13]}),
   run off {vals['filt'][6]:+.3f} ({vals['filt'][14]}), run def {vals['filt'][7]:+.3f} ({vals['filt'][15]}).
+- Injuries: patriots.com Week 13 report through Thursday, Dec. 3, saved in reports/injuries/. Not modeled beyond the QB. Snap shares: raw_snap_counts, 2026 weeks 1-12, average per game played.
+- Backup-QB term in the pass model (2025 test, {bt_qb['n']} calls): Brier {bt_qb['with']:.4f} with vs {bt_qb['without']:.4f} without; backup starts ({bt_qb['n_backup']}) {bt_qb['with_backup_games']:.4f} vs {bt_qb['without_backup_games']:.4f}.
 - NE dropbacks by QB: Maye {ne_maye[0]} at {ne_maye[1]:+.3f}; others {ne_other[0]} at {ne_other[1]:+.3f}. Maye: 5 dropbacks in Week 10, inactive Week 12 (raw_rosters_weekly INA); Week 13 shows ACT, which before game day only means not on injured reserve.
-- Win: points-win-v0.1, ratings through week {THRU} (clean_drives checked complete against raw_schedules), home = NE; projections {pb:.2f} / {pn:.2f};
+- Win: points-win-v0.1, ratings through week {THRU} (clean_drives checked complete against raw_schedules), home = NE; projections with Maye {pb0:.2f} / {pn0:.2f};
+  backup-QB adjustment (src/metrics/nfl_playoffs.qb_effect, 2019-2025): team {qe['team']:+.2f} (SE {qe['team_se']:.2f}), opponent {qe['opp']:+.2f} (SE {qe['opp_se']:.2f}), {qe['n_backup']} backup starts; adjusted {pb:.2f} / {pn:.2f};
   out-of-sample MAE {miss_model:.2f} vs {miss_lg:.2f}; Brier {brier_win:.4f} (50/50 = {brier_5050:.4f}); ties scored as half.
 - Pass calls: {pg.VERSION}, logistic on season-to-date offense EPA/dropback and defense EPA/dropback allowed (through the prior week), trained 2018-2024 from week 4;
   test {bt['n']} calls, Brier {bt['brier']:.4f} vs {bt['brier_base']:.4f} (base rate {base:.3f}). Buckets: 60-70% mean p {band.p.mean():.3f}, observed {band.y.mean():.3f} (n {len(band)});
@@ -329,15 +359,15 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
         "label": "Bills at Patriots, Sunday 4:25 p.m. ET",
-        "big": [[f"{p_win:.0%}", "Buffalo's chance to beat the only team that has beaten it, per our model"],
+        "big": [[f"{p_win:.0%}", "Buffalo's chance to win at New England with Drake Maye out, per our model"],
                 [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, blowout snaps left out"]],
-        "note": "Drake Maye was hurt in Week 10 and missed Week 12. Our data can't tell whether he plays Sunday.",
+        "note": f"With Maye, the same model would say {p_win0:.0%}. Other Patriots injuries aren't counted.",
     }, indent=1))
     print(md)
 
 
 PBP26_FINGERPRINT = (30878, -282.0167)       # 2026 weeks 1-12, as loaded Dec. 4
-PINS = {"rec": [[10, 1, 0], [6, 5, 0]], "w4": [0.278, 42], "lg": [0.009, 0.038], "b": [0.147, -0.031, 0.066, -0.028, 7, 9, 2, 18], "n": [0.093, 0.081, -0.056, -0.05, 10, 23, 19, 9], "filt": [0.159, -0.024, 0.038, -0.01, 0.112, 0.103, -0.069, -0.074, 6, 9, 9, 23, 10, 26, 19, 6], "swing": {"BUF_pass_off": [0.229, 0.1, 11, 136, 234], "NE_pass_def": [-0.038, 0.145, 29, 139, 254], "NE_pass_off": [-0.022, 0.164, 7, 148, 241], "BUF_pass_def": [0.149, -0.139, 2, 166, 277]}, "swing_f": {"BUF_pass_off": [0.218, 0.124, 9, 115, 191], "NE_pass_def": [-0.053, 0.211, 30, 115, 166], "NE_pass_off": [0.015, 0.194, 5, 128, 152], "BUF_pass_def": [0.067, -0.076, 3, 122, 215]}, "lg_late_f": 0.036, "buf_pd_early_rk": 17, "ne_qb": [323, 0.13, 66, -0.086], "l4": [576, 288, 0.2374, 0.2325, 6, True], "band5": [267, 0.555, 0.528], "st3": {"f_1": {"bpd": 0.067, "bpd_rk": 17, "bpd_n": 122, "npo": 0.015, "npo_rk": 20, "npo_n": 128, "lg": 0.061}, "f_5": {"bpd": 0.239, "bpd_rk": 30, "bpd_n": 94, "npo": 0.418, "npo_rk": 1, "npo_n": 71, "lg": 0.054}, "f_8": {"bpd": -0.321, "bpd_rk": 1, "bpd_n": 121, "npo": -0.002, "npo_rk": 19, "npo_n": 81, "lg": 0.023}, "all_1": {"bpd": 0.149, "bpd_rk": 26, "bpd_n": 166, "npo": -0.022, "npo_rk": 22, "npo_n": 148, "lg": 0.062}, "all_5": {"bpd": 0.269, "bpd_rk": 31, "bpd_n": 96, "npo": 0.405, "npo_rk": 1, "npo_n": 108, "lg": 0.047}, "all_8": {"bpd": -0.355, "bpd_rk": 1, "bpd_n": 181, "npo": -0.032, "npo_rk": 21, "npo_n": 133, "lg": 0.011}}, "np_range": [0.611, 0.455, 25, 0.226], "brier_5050": 0.2493, "brier_win": 0.2232, "qb": [9, 8, 28, -0.019, 0.246], "win": [0.601, 26.3, 23.6, 7.48, 7.93, 0.637, 673], "pass_calls": [0.656, 0.586, 0.147, 0.081, 0.093, -0.031], "pg_bt": [710, 0.2324, 0.2447, 242, 0.646, 0.686, 0.569], "bills_pos": [9, 11], "ne_pos": [7, 11], "buf_allowed": [6, 11], "ne_allowed_pos": [9, 11], "wx": [42, 43, 5, 3, 9]}
+PINS = {"rec": [[10, 1, 0], [6, 5, 0]], "w4": [0.278, 42], "lg": [0.009, 0.038], "b": [0.147, -0.031, 0.066, -0.028, 7, 9, 2, 18], "n": [0.093, 0.081, -0.056, -0.05, 10, 23, 19, 9], "filt": [0.159, -0.024, 0.038, -0.01, 0.112, 0.103, -0.069, -0.074, 6, 9, 9, 23, 10, 26, 19, 6], "swing": {"BUF_pass_off": [0.229, 0.1, 11, 136, 234], "NE_pass_def": [-0.038, 0.145, 29, 139, 254], "NE_pass_off": [-0.022, 0.164, 7, 148, 241], "BUF_pass_def": [0.149, -0.139, 2, 166, 277]}, "swing_f": {"BUF_pass_off": [0.218, 0.124, 9, 115, 191], "NE_pass_def": [-0.053, 0.211, 30, 115, 166], "NE_pass_off": [0.015, 0.194, 5, 128, 152], "BUF_pass_def": [0.067, -0.076, 3, 122, 215]}, "lg_late_f": 0.036, "buf_pd_early_rk": 17, "ne_qb": [323, 0.13, 66, -0.086], "l4": [576, 288, 0.2374, 0.2325, 6, True], "band5": [267, 0.555, 0.528], "st3": {"f_1": {"bpd": 0.067, "bpd_rk": 17, "bpd_n": 122, "npo": 0.015, "npo_rk": 20, "npo_n": 128, "lg": 0.061}, "f_5": {"bpd": 0.239, "bpd_rk": 30, "bpd_n": 94, "npo": 0.418, "npo_rk": 1, "npo_n": 71, "lg": 0.054}, "f_8": {"bpd": -0.321, "bpd_rk": 1, "bpd_n": 121, "npo": -0.002, "npo_rk": 19, "npo_n": 81, "lg": 0.023}, "all_1": {"bpd": 0.149, "bpd_rk": 26, "bpd_n": 166, "npo": -0.022, "npo_rk": 22, "npo_n": 148, "lg": 0.062}, "all_5": {"bpd": 0.269, "bpd_rk": 31, "bpd_n": 96, "npo": 0.405, "npo_rk": 1, "npo_n": 108, "lg": 0.047}, "all_8": {"bpd": -0.355, "bpd_rk": 1, "bpd_n": 181, "npo": -0.032, "npo_rk": 21, "npo_n": 133, "lg": 0.011}}, "np_range": [0.611, 0.455, 25, 0.226], "brier_5050": 0.2493, "brier_win": 0.2232, "qb": [9, 8, 28, -0.019, 0.246], "snap": {"Christian Elliss": 95, "Christian Barmore": 45, "Will Campbell": 91, "Morgan Moses": 84, "Jared Wilson": 97}, "bt_qb": {"without": 0.2334, "without_backup_games": 0.2471, "with": 0.2334, "with_backup_games": 0.2477, "n": 448, "n_backup": 105}, "win0": [0.601, 26.3, 23.6], "qe": [-2.45, 0.42, 0.85, 648], "win": [0.7, 27.2, 21.2, 7.48, 7.93, 0.637, 673], "pass_calls": [0.656, 0.586, 0.147, 0.081, 0.093, -0.031], "pg_bt": [710, 0.2324, 0.2447, 242, 0.646, 0.686, 0.569], "bills_pos": [9, 11], "ne_pos": [7, 11], "buf_allowed": [6, 11], "ne_allowed_pos": [9, 11], "wx": [42, 43, 5, 3, 9]}
 
 if __name__ == "__main__":
     main()
