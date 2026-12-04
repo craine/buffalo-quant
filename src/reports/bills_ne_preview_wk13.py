@@ -182,7 +182,7 @@ def main():
         ledger_status = (f"Both were logged on the [Ledger](../ledger.html) {lt.strftime('%A')} at {lt.strftime('%-I:%M %p').replace('AM', 'a.m.').replace('PM', 'p.m.')} Eastern,"
                          " before kickoff. We'll grade them Monday, hit or miss.")
     else:
-        ledger_status = ("These are our models' numbers. They count once they're logged on the [Ledger](../ledger.html) before kickoff; "
+        ledger_status = ("These are version 1 numbers, not yet on the [Ledger](../ledger.html). We'll log the final calls Sunday morning, before kickoff; "
                          "every logged call is graded after the game, hit or miss.")
 
     # ---- weather
@@ -262,6 +262,9 @@ What decides it: Buffalo's pass defense against a backup quarterback. Since Buff
 We also call that the Bills' passing game helps more than it hurts ({p_bp:.0%}).
 
 *Bills ({b_rec[0]}-{b_rec[1]}) at Patriots ({n_rec[0]}-{n_rec[1]}), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week {THRU}.*
+
+> **Version 1, Friday morning.** This is our first prediction, built on the injury report through Thursday. The Patriots' final injury report with game statuses
+> comes out Friday afternoon. We'll log our calls on the Ledger Sunday morning, before kickoff, and post any changes then as a separate, dated update. This version stays as it is.
 
 ![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled]({PNG})
 
@@ -358,7 +361,7 @@ and a {max(pops)}% chance of rain at most. It shouldn't matter.
 """
     (OUT / f"{SLUG}.md").write_text(md)
     (OUT / f"{SLUG}.hero.json").write_text(json.dumps({
-        "label": "Bills at Patriots, Sunday 4:25 p.m. ET",
+        "label": "Bills at Patriots, Sunday 4:25 p.m. ET (version 1)",
         "big": [[f"{p_win:.0%}", "Buffalo's chance to win at New England with Drake Maye out, per our model"],
                 [ordn(st3['f_8']['bpd_rk']), "where the Bills' pass defense ranks since its Week 7 bye, blowout snaps left out"]],
         "note": f"With Maye, the same model would say {p_win0:.0%}. Other Patriots injuries aren't counted.",

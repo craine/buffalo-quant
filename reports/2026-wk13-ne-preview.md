@@ -14,6 +14,9 @@ We also call that the Bills' passing game helps more than it hurts (66%).
 
 *Bills (10-1) at Patriots (6-5), Sunday, Dec. 6, 4:25 p.m. ET. Numbers through Week 12.*
 
+> **Version 1, Friday morning.** This is our first prediction, built on the injury report through Thursday. The Patriots' final injury report with game statuses
+> comes out Friday afternoon. We'll log our calls on the Ledger Sunday morning, before kickoff, and post any changes then as a separate, dated update. This version stays as it is.
+
 ![Bills' pass defense is the NFL's best since its bye; Patriots' passing has cooled](bills-ne-wk13-preview.png)
 
 ## What decides Sunday: Buffalo's pass defense vs. New England's passing
@@ -36,7 +39,7 @@ a little better than each team's last four games did, in both seasons.
 
 ## Our calls
 
-These are our models' numbers. They count once they're logged on the [Ledger](../ledger.html) before kickoff; every logged call is graded after the game, hit or miss.
+These are version 1 numbers, not yet on the [Ledger](../ledger.html). We'll log the final calls Sunday morning, before kickoff; every logged call is graded after the game, hit or miss.
 
 **1. Bills win, 70%.** Our scoring model projects points from each offense's points per drive and each defense's points allowed per drive,
 blended with last season's, plus home field. With Maye, it has Buffalo 26.3, New England 23.6, and the Bills at 60%.
