@@ -1,0 +1,64 @@
+{
+ "note": "National Weather Service forecast for Gillette Stadium (Foxborough, MA), captured 2026-12-04 through Chrome for Bills at Patriots (2026_13_BUF_NE), kickoff 2026-12-06 4:25 p.m. ET. Extracted from api.weather.gov (selected fields; gusts converted from km/h to mph and rounded).",
+ "source_points": "https://api.weather.gov/points/42.0909,-71.2643",
+ "forecastHourly": "https://api.weather.gov/gridpoints/BOX/67,88/forecast/hourly",
+ "forecastGridData": "https://api.weather.gov/gridpoints/BOX/67,88",
+ "updateTime": "2026-12-04T09:13:48+00:00",
+ "hourly_et": [
+  [
+   "4 PM",
+   43,
+   "5 mph",
+   "E",
+   0,
+   "Partly Sunny"
+  ],
+  [
+   "5 PM",
+   42,
+   "3 mph",
+   "E",
+   0,
+   "Partly Sunny"
+  ],
+  [
+   "6 PM",
+   42,
+   "2 mph",
+   "SE",
+   0,
+   "Mostly Cloudy"
+  ],
+  [
+   "7 PM",
+   42,
+   "2 mph",
+   "SE",
+   3,
+   "Mostly Cloudy"
+  ]
+ ],
+ "gust_mph_utc": [
+  [
+   "2026-12-06T19",
+   13
+  ],
+  [
+   "2026-12-06T20",
+   10
+  ],
+  [
+   "2026-12-06T21",
+   9
+  ],
+  [
+   "2026-12-06T22",
+   8
+  ],
+  [
+   "2026-12-06T23",
+   6
+  ]
+ ],
+ "precip_in_1pm_to_7pm_et": 0.0
+}
