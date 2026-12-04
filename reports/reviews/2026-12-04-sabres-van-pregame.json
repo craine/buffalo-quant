@@ -14,6 +14,22 @@
    "at_utc": "2026-12-04T14:06:41Z",
    "notes": "Publish with fixes; all numbers re-derived. Applied: 'most chances a game, a hair ahead of San Jose' with SJS 3.48 in matchup and stat-heads, San Jose labeled on chart, chart title 'a game'; 'one of the Canucks' two biggest weaknesses'; 'most of the gap closed'. Ledger line will update after logging.",
    "report": "2026-12-04-sabres-van-pregame-quant.md"
+  },
+  {
+   "stage": "editor",
+   "verdict": "pass",
+   "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+   "at_utc": "2026-12-04T14:08:36Z",
+   "notes": "Needs edits; applied all 7: back-to-back note in the prediction, clearer carry-over bullets, lead rewording (per-game San Jose comparison kept), headers, closing line, 'winless', and the 123-of-131 tie-in (8 empty-net goals asserted in code).",
+   "report": "2026-12-04-sabres-van-pregame-editor.md"
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+   "at_utc": "2026-12-04T14:11:33Z",
+   "notes": "Final check PASS: San Jose per-game wording, 123 of 131 with 8 empty-net goals (two ways), two-biggest-weaknesses, carry-over, back-to-back, chart label, logger (0.5631, inputs) all verified; generator reproduces byte for byte.",
+   "report": "2026-12-04-sabres-van-pregame-final.md"
   }
  ],
  "self": {
@@ -28,5 +44,19 @@
   "at_utc": "2026-12-04T14:06:41Z",
   "notes": "Publish with fixes; all numbers re-derived. Applied: 'most chances a game, a hair ahead of San Jose' with SJS 3.48 in matchup and stat-heads, San Jose labeled on chart, chart title 'a game'; 'one of the Canucks' two biggest weaknesses'; 'most of the gap closed'. Ledger line will update after logging.",
   "report": "2026-12-04-sabres-van-pregame-quant.md"
+ },
+ "editor": {
+  "verdict": "pass",
+  "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+  "at_utc": "2026-12-04T14:08:36Z",
+  "notes": "Needs edits; applied all 7: back-to-back note in the prediction, clearer carry-over bullets, lead rewording (per-game San Jose comparison kept), headers, closing line, 'winless', and the 123-of-131 tie-in (8 empty-net goals asserted in code).",
+  "report": "2026-12-04-sabres-van-pregame-editor.md"
+ },
+ "final": {
+  "verdict": "pass",
+  "sha256": "8ba679e6e95442199333ddd8bfa7b368bb37f60083a086c540c693fed1aa9e7b",
+  "at_utc": "2026-12-04T14:11:33Z",
+  "notes": "Final check PASS: San Jose per-game wording, 123 of 131 with 8 empty-net goals (two ways), two-biggest-weaknesses, carry-over, back-to-back, chart label, logger (0.5631, inputs) all verified; generator reproduces byte for byte.",
+  "report": "2026-12-04-sabres-van-pregame-final.md"
  }
 }
