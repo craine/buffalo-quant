@@ -72,6 +72,7 @@ def main(as_of=AS_OF):
     ga_all = rec.groupby("team").ga.sum() / rec.groupby("team").size()      # official goals against per game, empty nets included
     v_ga_rk = int(ga_all.rank(ascending=False, method="min")[THEM])
     v_ga_n = int(rec[rec.team == THEM].ga.sum())
+    v_en = int(s[(s.season == SEASON) & (s.opp == THEM) & (s.goal == 1) & (s.empty_net_against == 1)].shape[0])
 
     # ---- team season profile
     tg_ = team_games(g26[["game_id", "season", "game_date", "home", "away", "home_score", "away_score", "last_period_type"]], cur)
@@ -84,6 +85,7 @@ def main(as_of=AS_OF):
     b, v = tm.loc[US], tm.loc[THEM]
     lg_xga_g = float(tm.xga.sum() / tm.gp.sum())
     v_extra_chances = float(v.xga - lg_xga_g * v.gp)           # chances allowed beyond an average team in as many games
+    assert v_ga_n - int(v.nga) == v_en == 8                      # every other goal allowed went into an empty net
     v_extra_goalies = float(-v.sv_tot)                          # goals allowed beyond what those chances were worth
     second = tm.sort_values("xga_g", ascending=False).iloc[1]
     assert second.name == "SJS" and tm.xga_g.idxmax() == THEM
@@ -201,8 +203,8 @@ def main(as_of=AS_OF):
     md = f"""# Sabres at Canucks: Buffalo {p_b:.0%} against the team that allows the most goals in the NHL
 
 **Vancouver is {rstr(rec[rec.team == THEM])}, and {rstr(v_home)} at home. It has allowed {v_ga_n} goals in {int(v.gp)} games, {ga_all[THEM]:.2f} a game, the most in the NHL. Two things are behind that. The Canucks allow the most chances a game in the NHL, a hair
-ahead of San Jose: about {v_extra_chances:.0f} goals' worth more than an average team would in as many games. And their goalies have allowed about {v_extra_goalies:.0f} more goals than those
-chances were worth, {ordn(v.sv_tot_rk)} of 32. The Sabres come in off a 4-0 win in Calgary, and Vancouver comes home from a four-game road trip without a win.
+more than San Jose. Over {int(v.gp)} games, that's about {v_extra_chances:.0f} goals' worth more than an average team would allow. And their goalies have allowed about {v_extra_goalies:.0f} more goals than those
+chances were worth, {ordn(v.sv_tot_rk)} of 32. The Sabres come in off a 4-0 win in Calgary, and Vancouver comes home winless from a four-game road trip.
 Our model, which counts chances, not goaltending, gives Buffalo a {p_b:.0%} chance to win.**
 
 *Sabres at Canucks, Friday, Dec. 4, 9 p.m. ET (6 p.m. in Vancouver). Sabres {rstr(rec[rec.team == US])} ({pts(US)} points), Canucks {rstr(rec[rec.team == THEM])} ({pts(THEM)} points), through Dec. {pd.Timestamp(as_of).day}.*
@@ -215,7 +217,8 @@ Our model, which counts chances, not goaltending, gives Buffalo a {p_b:.0%} chan
 
 Our model expects about **{mu_b:.1f} goals for Buffalo and {mu_v:.1f} for Vancouver**, with about a {p_tie:.0%} chance the game goes to overtime. It works from each team's
 chances this season, blended with last season's, plus home ice. It doesn't count finishing or goaltending, so it treats Vancouver's goalies as average.
-That leaves out one of the Canucks' two biggest weaknesses this season, and on the history below, the part least likely to last.
+That leaves out one of the Canucks' two biggest weaknesses this season, though as the history below shows, it's also the one least likely to last.
+The model also doesn't account for Buffalo playing its second game in two nights.
 
 ## The matchup
 
@@ -237,25 +240,26 @@ The last column is goals saved compared with an average goalie facing the same s
 
 Ranks are among all {n_gk} goalies this season. Starters weren't confirmed when we published.
 
-## How we measure chances
+## Where the {v_extra_goalies:.0f} extra goals come from
 
 Every shot has a chance of going in, based on where it was taken, what kind of shot it was, and things like rebounds and power plays. This season, a shot
 from within 10 feet has gone in about {p10:.1%} of the time; one from 40 feet or more, about {p40:.1%}. Add those up and you get what a team's chances were worth.
 The shots come from the NHL's public play-by-play. We tested the method on a full season it wasn't built on (2025-26), and this season's shots are never used to build the model. Each
 season we adjust the values so the whole league's chances add up to the league's actual goals.
 
-Vancouver's opponents have had chances worth about {v.xga:.0f} goals. They've scored {int(v.nga)}, not counting empty nets: about {v_extra_goalies:.0f} more than the chances were worth.
+Vancouver's opponents have had chances worth about {v.xga:.0f} goals. They've scored {int(v.nga)} of the {v_ga_n} goals Vancouver has allowed (the other {v_ga_n - int(v.nga)} went into empty nets):
+about {v_extra_goalies:.0f} more than the chances were worth.
 
-## Will it last?
+## Will Vancouver's problems last?
 
 We split every NHL team's season from the last three years ({len(r)} team-seasons) into its first 41 games and its last 41.
 
-- **Bad goaltending mostly didn't last.** The quarter of teams whose goalies were worst in the first half allowed about {abs(sv_o):.0f} more goals than their chances were worth.
+- **Bad goaltending mostly didn't last.** The quarter of teams whose goalies were worst in the first half allowed about {abs(sv_o):.0f} more goals than the chances they faced were worth.
   In the second half, about {abs(sv_e):.0f} more: most of the gap closed.
-- **Allowing lots of chances mostly did.** The quarter of teams that allowed the most chances in the first half were about {xa_o:.0f} goals' worth above the league average.
-  In the second half they were still about {xa_e:.0f} above.
+- **Allowing lots of chances mostly did.** The quarter of teams that allowed the most chances in the first half gave up about {xa_o:.0f} goals' worth more than the league average.
+  In the second half they still gave up about {xa_e:.0f} more.
 
-So Vancouver's goaltending is the part most likely to improve. Its defense is the part most likely to stay as it is.
+So Vancouver's goaltending is the part most likely to improve. Giving up lots of chances is the part most likely to stay.
 
 ## For the stat-heads
 
